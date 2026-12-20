@@ -1,5 +1,10 @@
 # sicrcpp: aktuar4 zum lokalen Installieren (Übergangslösung)
 
+> **Archiviert am 2026-12-20, in [aktuar4](https://github.com/56eli/aktuar4) aufgegangen.** Das Paket `sicrcpp`
+> kommt jetzt aus aktuar4, neuer und mit fertigen Windows-Binärpaketen ohne Rtools:
+> [Paketquelle](https://56eli.github.io/aktuar4/), [neuestes Release](https://github.com/56eli/aktuar4/releases/latest).
+> Übersicht: [Projektkarte](https://github.com/56eli/aktuar4/blob/main/doku/PROJEKTKARTE.md).
+
 Dieses Repo enthält nur das R-Paket aus [56eli/aktuar4](https://github.com/56eli/aktuar4) (Stand `main` `0eaf56e`,
 2026-12-18 UTC): R-Code, C++-Kern, Daten, Hilfeseiten, Tests und Vignette, ohne Benchmarks, Skripte und Website.
 Es ist eine Übergangslösung, bis aktuar4 fertige Pakete (auch für Windows ohne Compiler) als Release anbietet.
