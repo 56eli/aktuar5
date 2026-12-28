@@ -6,7 +6,7 @@ on:
   pull_request:
     paths-ignore: ["archive/**", "docs/**", "doku/**"]
   push:
-    branches: [main]
+    branches: [cl1/standalone]
     paths-ignore: ["archive/**", "docs/**", "doku/**"]
   workflow_dispatch:
 

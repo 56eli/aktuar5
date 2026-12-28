@@ -1,6 +1,6 @@
 Package: sicr
 Title: Stochastic Individual Claims Reserving
-Version: 1.1.1.3007
+Version: 1.1.1.3008
 Authors@R: 
     person("Dirk", "Skowasch", , "d.skowasch@gmx.de", role = c("aut", "cre"))
 Description: Simulates the future payments of individual large claims by drawing from pools of historic

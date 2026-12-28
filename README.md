@@ -1,11 +1,11 @@
-# aktuar3: sicr 1.1.1 in schnellerem R
+# aktuar5: sicr 1.1.1 in schnellerem R
 
-**Status: aktiv.** Grundlage von [aktuar4](https://github.com/56eli/aktuar4) (C++-Kern); wie die
-aktuar-Repositories zusammenhängen, steht in der
-[Projektkarte](https://github.com/56eli/aktuar4/blob/main/doku/PROJEKTKARTE.md).
-Abgeglichen am 2026-12-22 (UTC) mit `main` `43b0e8d`.
+**Status: aktiv.** Neues Zuhause des R-Pakets `sicr` (vorher [aktuar3](https://github.com/56eli/aktuar3));
+Grundlage von [aktuar4](https://github.com/56eli/aktuar4) (C++-Kern). Wie die aktuar-Repositories zusammenhängen,
+steht in der [Projektkarte](https://github.com/56eli/aktuar4/blob/main/doku/PROJEKTKARTE.md).
+Abgeglichen am 2026-12-28 (UTC) mit `cl1/standalone` `880f9c2`.
 
-aktuar3 ist das R-Paket [sicr](https://github.com/dskowasch/sicr) 1.1.1 (Commit `c0ad2ad`, stochastische
+aktuar5 ist das R-Paket [sicr](https://github.com/dskowasch/sicr) 1.1.1 (Commit `c0ad2ad`, stochastische
 Einzelschadenreservierung nach Skowasch/Grabarz), in reinem R beschleunigt und von Fehlern bereinigt. Aufruf und
 Benutzung wie im Original, siehe die [Vignette](https://dskowasch.github.io/sicr/articles/sicr.html).
 
@@ -13,17 +13,18 @@ Benutzung wie im Original, siehe die [Vignette](https://dskowasch.github.io/sicr
 
 ```r
 # install.packages("remotes")
-remotes::install_github("56eli/aktuar3", dependencies = TRUE)
+remotes::install_github("56eli/aktuar5", dependencies = TRUE)
 ```
 
 Das Paket heißt wie das Original `sicr` und ersetzt es beim Installieren. Welches installiert ist, zeigt
-`packageVersion("sicr")`: `1.1.1` ist das Original oder ein älterer aktuar3-Stand, `1.1.1.3001` und höher ist aktuar3.
+`packageVersion("sicr")`: `1.1.1` ist das Original oder ein älterer aktuar3-Stand, `1.1.1.3001` und höher ist aktuar3
+oder aktuar5.
 
 ## Unterschiede zu sicr 1.1.1
 
 - **Ergebnisse:** Bei gültigen Eingaben und gleichem Seed dieselben Zahlen bis auf Rundung. Die CI vergleicht
-  40 Portfolios und den ganzen Ablauf der Vignette samt Diagrammen und Excel-Export gegen aktuar3
-  ([Differentialtest](benchmarks/differential/README.md)); die frühere Prüfung gegen sicr 1.1.1 ergab eine
+  40 Portfolios und den ganzen Ablauf der Vignette samt Diagrammen und Excel-Export gegen aktuar3 (Referenzcommit
+  `84450c2`, [Differentialtest](benchmarks/differential/README.md)); die frühere Prüfung gegen sicr 1.1.1 ergab eine
   größte relative Abweichung von 1,7e-10. Zugesagt sind höchstens 1e-4.
 - **Behobene Fehler:** Drei davon ändern Ergebnisse. Ein vertippter `Rollout_type` ergab künftige Zahlungen von 0
   und wird jetzt linear abgewickelt; Kleinschäden ohne Rückversicherung liefern eine Nullmatrix statt eines leeren
@@ -43,7 +44,7 @@ Wer sicr 1.1.1 selbst weiterpflegt und einzelne Änderungen übernehmen möchte,
 `sicr()` auf dem vollen Beispieldatensatz, Seed 12345, `summary = TRUE`, auf br1 (aarch64 Neoverse-N1, 2 Kerne),
 ein R-Prozess je Lauf mit Aufwärmlauf (n = 2), Wanduhrzeit:
 
-| Simulationen | sicr 1.1.1 | aktuar3 heute | Faktor |
+| Simulationen | sicr 1.1.1 | aktuar5 | Faktor |
 |---:|---:|---:|---:|
 | 1 | 0,56 s | 0,13 s | 4 |
 | 10 | 1,9 s | 0,19 s | 10 |
@@ -51,8 +52,10 @@ ein R-Prozess je Lauf mit Aufwärmlauf (n = 2), Wanduhrzeit:
 | 1.000 | 2 Min. 53 s | 7,2 s | 24 |
 | 10.000 | 28 Min. 30 s | 1 Min. 11 s | 24 |
 
-aktuar3 wurde am 22.12.2026 mit dem Stand nach PR #69 gemessen, Median aus 7 Läufen (1 bis 100 Simulationen) und aus 2
-Läufen (1.000 und 10.000): [`readme-br1-2026-12-22-pr69.txt`](benchmarks/speed/readme-br1-2026-12-22-pr69.txt). Die Spalte
+Gemessen am 22.12.2026 mit dem Stand nach PR #69 (aktuar3), Median aus 7 Läufen (1 bis 100 Simulationen) und aus 2
+Läufen (1.000 und 10.000): [`readme-br1-2026-12-22-pr69.txt`](benchmarks/speed/readme-br1-2026-12-22-pr69.txt).
+Der Umbau der Simulation in aktuar5 (einheitliche Schichten, eigener Serien-Loop) ändert die Ergebnisse nicht und die
+Laufzeit nur um wenige Prozent. Die Spalte
 sicr 1.1.1 stammt aus früheren Sitzungen auf demselben Rechner: 1.000 und 10.000 vom 18.12.2026, 1 bis 100 vom 19.12.2026
 ([`readme-small-n.txt`](benchmarks/speed/readme-small-n.txt), dort mehrere Läufe in einem Prozess). Die Auslastung von br1
 schwankt zwischen den Sitzungen, die Faktoren sind deshalb gerundet. Zeiten früherer Zwischenstände liegen als Rohdaten in
@@ -187,7 +190,7 @@ Fehler je Anfalljahr ist über die Jahre summiert und auf die Gesamtsumme bezoge
 | [`NEWS.md`](NEWS.md) | Versionen, behobene Fehler, strengere Eingaben |
 | [Funktionskarte](https://56eli.github.io/aktuar3/) | Jede Funktion in sicr 1.1.1 und heute |
 | [Lernseite](https://56eli.github.io/aktuar3/studie/) | Änderungen zum Übernehmen in sicr 1.1.1, je eine Anleitung mit Code, Begründung und Prüfskript |
-| [`benchmarks/`](benchmarks/README.md) | Vergleich mit sicr 1.1.1, Tests für mehrere Kerne und `exact`, Rohdaten der Tabellen oben |
+| [`benchmarks/`](benchmarks/README.md) | Vergleich mit aktuar3, Tests für mehrere Kerne und `exact`, Rohdaten der Tabellen oben |
 | [`archive/`](archive/README.md) | Abgeschlossene Geschwindigkeitsrunden (Issues #1, #10, #18), Verlauf und C++-Notiz |
 
 Lizenz wie sicr: [LICENSE.md](LICENSE.md).
