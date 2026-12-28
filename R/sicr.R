@@ -508,11 +508,8 @@ sicr <- function(n,
 
    # cores > 1: fixed blocks with their own random streams, see .sicr_parallel_sums()
    sums <- if (series) {
-      .sicr_sample_block(prepared, n, plan, progress, start_time, seed = seed,
-                         series = series, series_layers = series_layers,
-                         drop_ibnr_claims = drop_ibnr_claims,
-                         before_realisation = before_realisation,
-                         keep_realisation = keep_realisation)
+      .sicr_sample_series_block(prepared, n, plan, seed, series_layers,
+                                drop_ibnr_claims, before_realisation, keep_realisation)
    } else if (exact && !include_reinsurance && !detailed_export) {
       # nothing left to simulate
       NULL
@@ -574,8 +571,13 @@ sicr <- function(n,
    list(active_plan = if (prepared$include_active_annuities) {
            .active_rollout_plan(prepared$active_annuities_payments, prepared$active_annuities_probabilities,
                                 prepared$active_annuities, prepared$large_claims_list)
+        } else {
+           cols <- min(130L, prepared$used_columns)
+           list(payments = matrix(0, 0, cols), n = 0L, row_probs = numeric(0),
+                columns = matrix(integer(0), 0, cols),
+                group = integer(0), rows = integer(0), source = integer(0))
         },
-        ibnr_meta = if (prepared$include_ibnr) .sicr_ibnr_meta(prepared))
+        ibnr_meta = .sicr_ibnr_meta(prepared))
 }
 
 
@@ -682,7 +684,9 @@ sicr <- function(n,
 # Rolls out the new annuities of one realisation for 130 years each. Returns the rows of the claims that have
 # one and a block with their payments (one column per used year).
 .sicr_future_annuities <- function(prepared, entries) {
-   if (is.null(entries)) return(NULL)
+   if (!prepared$include_future_annuities || is.null(entries)) {
+      return(list(rows = integer(0), block = matrix(0, 0, prepared$used_columns)))
+   }
    used_columns <- prepared$used_columns
    if (max(entries$year) + 129L > used_columns) {
       stop("a future annuity runs for 130 years and must end within 250 years: end_of_tail is too large")
@@ -716,54 +720,56 @@ sicr <- function(n,
 }
 
 
+# Future xl share of one realisation: only the claims whose payments can reach the priority are computed.
+.sicr_xl_share <- function(prepared, gross, known, active_rows, active_block, future, needs_xl) {
+   if (!needs_xl) {return(list(rows = integer(0), block = matrix(0, 0, 0)))}
+   claims_count <- prepared$claims_count
+   absolute <- numeric(claims_count)
+   known_rows <- (known$cells - 1L) %% claims_count + 1L
+   absolute[unique(known_rows)] <- rowsum(abs(known$values), known_rows, reorder = FALSE)
+   absolute[active_rows] <- absolute[active_rows] + rowSums(abs(active_block))
+   absolute[future$rows] <- absolute[future$rows] + rowSums(abs(future$block))
+   rows <- .xl_rows(absolute, prepared$xl_state, gross)
+   .xl_future(gross[rows, , drop = FALSE], prepared$xl_state, prepared$xl_indices_future, rows)
+}
+
+
 # n realisations from the current random state; returns the sums over them (and the totals per realisation
-# for the summary), so blocks of realisations can be added up. With series = TRUE every realisation sets its own
-# seed and is not summed: keep_realisation(realisation, cells, values) gets the cells of its result that can
-# differ from 0.
+# for the summary), so blocks of realisations can be added up.
 # Only a few thousand of the claims x years cells of a realisation are not 0. So the matrices below are filled in
 # place and only in these cells: R changes a matrix in place only in the frame that holds it, a fresh matrix per
 # realisation costs more than everything that is written into it.
-.sicr_sample_block <- function(prepared, n, plan, progress, start_time, seed = NULL,
-                               series = FALSE, series_layers = NULL,
-                               drop_ibnr_claims = FALSE, before_realisation = NULL,
-                               keep_realisation = NULL) {
+.sicr_sample_block <- function(prepared, n, plan, progress, start_time) {
    claims_count <- prepared$claims_count
    ibnr_count <- prepared$ibnr_count
    used_columns <- prepared$used_columns
    include_active_annuities <- prepared$include_active_annuities
    include_future_annuities <- prepared$include_future_annuities
-   include_reinsurance <- prepared$include_reinsurance
    include_ibnr <- prepared$include_ibnr
    needs_xl <- plan$needs_xl
    detailed_export <- plan$detailed_export
    exact <- !is.null(plan$exact_gross)
 
-   # ----- objects computed once for all realisations -----
-   # in series mode they are built lazily on first use, so setup errors appear after the first progress line
-   # and before the seed changes, as in separate calls
-   # (cores > 1: setup comes from .sicr_parallel_sums(), which computes it once for all blocks)
    setup <- plan$setup
-   if (is.null(setup) && !series) {setup <- .sicr_block_setup(prepared)}
+   if (is.null(setup)) {setup <- .sicr_block_setup(prepared)}
 
    # ----- gross payments of the known claims of one realisation, all 0 between two realisations -----
    gross <- matrix(0, nrow = claims_count, ncol = used_columns)
-   active_cols <- seq_len(130L)
+   active_cols <- seq_len(min(130L, used_columns))
 
    # ----- objects to save sums over realisations -----
    zeros <- function(rows, columns) matrix(0, nrow = rows, ncol = columns)
-   if (!series) {
-      if (!exact) {
-         claim_sum <- zeros(claims_count, used_columns)
-         active_sum <- if (include_active_annuities) zeros(length(setup$active_plan$rows), 130L)
-         future_sum <- if (include_future_annuities) zeros(claims_count, used_columns)
-         ibnr_sum <- if (include_ibnr) zeros(ibnr_count, 250L)
-      }
-      xl_sum <- if (needs_xl) zeros(claims_count, used_columns)
-      ibnr_xl_sum <- if (include_ibnr) zeros(ibnr_count, 250L)
-      # sums for .xl_correction()
-      control <- if (exact) zeros(claims_count + ibnr_count, 4L * .control_groups)
-      group_sizes <- numeric(.control_groups)
+   if (!exact) {
+      claim_sum <- zeros(claims_count, used_columns)
+      active_sum <- zeros(length(setup$active_plan$rows), length(active_cols))
+      future_sum <- zeros(claims_count, used_columns)
+      ibnr_sum <- zeros(ibnr_count, 250L)
    }
+   xl_sum <- zeros(claims_count, used_columns)
+   ibnr_xl_sum <- zeros(ibnr_count, 250L)
+   # sums for .xl_correction()
+   control <- if (exact) zeros(claims_count + ibnr_count, 4L * .control_groups)
+   group_sizes <- numeric(.control_groups)
 
    detailed <- detailed_sum <- NULL
 
@@ -778,17 +784,8 @@ sicr <- function(n,
    ##### ---------- SAMPLING ---------- #####
    # The steps draw in the order known claims, active annuities, future annuities, ibnr.
    for (realisation in seq_len(n)) {
-      # in series mode drop_ibnr_claims skips IBNR draws except in the last realisation, whose draws leave
-      # .Random.seed where the separate calls of sicr 1.1.1 left it
-      do_ibnr <- include_ibnr && !(series && isTRUE(drop_ibnr_claims) && realisation < n)
-      if (series) {
-         if (!is.null(before_realisation)) before_realisation(realisation)
-         if (is.null(setup)) {setup <- .sicr_block_setup(prepared)}
-         # each series realisation is a separate n = 1 seed stream
-         set.seed(seed - 1 + realisation)
-      }
-      # show progress bar (series progress runs before the simulation step in the callback)
-      if (!series && progress && .progress_due(realisation, n, progress_shown_at)) {
+      # show progress bar
+      if (progress && .progress_due(realisation, n, progress_shown_at)) {
          progress_shown_at <- as.numeric(Sys.time())
          progress_percentage <- realisation / n * 100
          duration <- Sys.time() - start_time
@@ -805,94 +802,63 @@ sicr <- function(n,
       if (detailed_export) {detailed <- .sicr_detailed_state(prepared, known$draws)}
 
       # roll out active annuities; only the rows of active_plan and the first 130 columns are written
-      active_rows <- active_block <- NULL
-      if (include_active_annuities) {
-         active_rows <- setup$active_plan$rows
-         active_block <- .active_rollout_draw(setup$active_plan)
-         gross[active_rows, active_cols] <- gross[active_rows, active_cols] + active_block
-      }
+      active_rows <- setup$active_plan$rows
+      active_block <- .active_rollout_draw(setup$active_plan)
+      gross[active_rows, active_cols] <- gross[active_rows, active_cols] + active_block
 
       # roll out future annuities
-      future <- if (include_future_annuities) .sicr_future_annuities(prepared, known$entries)
-      if (!is.null(future)) {
-         gross[future$rows, ] <- gross[future$rows, ] + future$block
-      }
+      future <- .sicr_future_annuities(prepared, known$entries)
+      gross[future$rows, ] <- gross[future$rows, ] + future$block
 
       # predict reinsurance xl share
-      xl <- NULL
-      if (needs_xl) {
-         # absolute payments per claim
-         absolute <- numeric(claims_count)
-         if (length(known$cells) > 0L) {
-            known_rows <- (known$cells - 1L) %% claims_count + 1L
-            absolute[unique(known_rows)] <- rowsum(abs(known$values), known_rows, reorder = FALSE)
-         }
-         if (!is.null(active_block)) {
-            absolute[active_rows] <- absolute[active_rows] + rowSums(abs(active_block))
-         }
-         if (!is.null(future)) {
-            absolute[future$rows] <- absolute[future$rows] + rowSums(abs(future$block))
-         }
-         rows <- .xl_rows(absolute, prepared$xl_state, gross)
-         xl <- .xl_future(gross[rows, , drop = FALSE], prepared$xl_state, prepared$xl_indices_future, rows)
-      }
+      xl <- .sicr_xl_share(prepared, gross, known, active_rows, active_block, future, needs_xl)
 
       # predict ibnr
-      ibnr <- if (do_ibnr) .sicr_sample_ibnr(prepared, setup$ibnr_meta, gross)
+      ibnr <- .sicr_sample_ibnr(prepared, setup$ibnr_meta, gross, include_ibnr)
 
-      if (series) {
-         kept <- .series_layers(series_layers, prepared, known, active_rows, active_block, future, gross, xl,
-                                detailed, if (!isTRUE(drop_ibnr_claims)) ibnr)
-         keep_realisation(realisation, kept$cells, kept$values)
-      } else {
-         # add result to the sums
-         if (!exact) {
-            claim_sum[known$cells] <- claim_sum[known$cells] + known$values
-            if (include_active_annuities) {active_sum <- active_sum + active_block}
-            if (!is.null(future)) {future_sum[future$rows, ] <- future_sum[future$rows, ] + future$block}
-            if (do_ibnr) {ibnr_sum <- ibnr_sum + ibnr$payments}
-         }
-         if (!is.null(xl)) {
-            xl_cols <- seq_len(ncol(xl$block))
-            xl_sum[xl$rows, xl_cols] <- xl_sum[xl$rows, xl_cols] + xl$block
-         }
-         if (do_ibnr && include_reinsurance) {
-            xl_cols <- seq_len(ncol(ibnr$xl$block))
-            ibnr_xl_sum[ibnr$xl$rows, xl_cols] <- ibnr_xl_sum[ibnr$xl$rows, xl_cols] + ibnr$xl$block
-         }
-         if (exact && needs_xl) {
-            # gross payments and xl share per claim
-            claim_xl <- numeric(claims_count + ibnr_count)
-            claim_xl[xl$rows] <- rowSums(xl$block)
-            if (do_ibnr) {claim_xl[claims_count + ibnr$xl$rows] <- rowSums(ibnr$xl$block)}
-            claim_gross <- c(rowSums(gross), if (do_ibnr) rowSums(ibnr$payments))
-            group <- (sum(plan$realisations_before) + realisation - 1L) %% .control_groups + 1L
-            group_cols <- (group - 1L) * 4L + 1:4
-            control[, group_cols] <- control[, group_cols] +
-               c(claim_gross, claim_xl, claim_gross * claim_xl, claim_gross^2)
-            group_sizes[group] <- group_sizes[group] + 1
-         }
-         if (detailed_export) {
-            detailed_sum <- if (is.null(detailed_sum)) detailed else Map(`+`, detailed_sum, detailed)
-         }
-         # totals for the confidence intervals of the summary
-         gross_results[realisation] <- sum(known$values) + sum(active_block) + sum(future$block) +
-            sum(ibnr$payments)
-         reinsurance_results[realisation] <- sum(xl$block) + sum(ibnr$xl$block)
+      # add result to the sums
+      if (!exact) {
+         claim_sum[known$cells] <- claim_sum[known$cells] + known$values
+         active_sum <- active_sum + active_block
+         future_sum[future$rows, ] <- future_sum[future$rows, ] + future$block
+         ibnr_sum <- ibnr_sum + ibnr$payments
       }
+      xl_cols <- seq_len(ncol(xl$block))
+      xl_sum[xl$rows, xl_cols] <- xl_sum[xl$rows, xl_cols] + xl$block
+      ibnr_xl_cols <- seq_len(ncol(ibnr$xl$block))
+      ibnr_xl_sum[ibnr$xl$rows, ibnr_xl_cols] <-
+         ibnr_xl_sum[ibnr$xl$rows, ibnr_xl_cols] + ibnr$xl$block
+      if (exact && needs_xl) {
+         # gross payments and xl share per claim
+         claim_xl <- numeric(claims_count + ibnr_count)
+         claim_xl[xl$rows] <- rowSums(xl$block)
+         claim_xl[claims_count + ibnr$xl$rows] <- rowSums(ibnr$xl$block)
+         claim_gross <- c(rowSums(gross), rowSums(ibnr$payments))
+         group <- (sum(plan$realisations_before) + realisation - 1L) %% .control_groups + 1L
+         group_cols <- (group - 1L) * 4L + 1:4
+         control[, group_cols] <- control[, group_cols] +
+            c(claim_gross, claim_xl, claim_gross * claim_xl, claim_gross^2)
+         group_sizes[group] <- group_sizes[group] + 1
+      }
+      if (detailed_export) {
+         detailed_sum <- if (is.null(detailed_sum)) detailed else Map(`+`, detailed_sum, detailed)
+      }
+      # totals for the confidence intervals of the summary
+      gross_results[realisation] <- sum(known$values) + sum(active_block) + sum(future$block) +
+         sum(ibnr$payments)
+      reinsurance_results[realisation] <- sum(xl$block) + sum(ibnr$xl$block)
 
       # clear the cells for the next realisation
       gross[known$cells] <- 0
-      if (!is.null(active_block)) {gross[active_rows, active_cols] <- 0}
-      if (!is.null(future)) {gross[future$rows, ] <- 0}
+      gross[active_rows, active_cols] <- 0
+      gross[future$rows, ] <- 0
    } ##### ----- END OF SAMPLING ----- #####
-
-   if (series) {return(invisible(NULL))}
 
    totals <- list(gross_results = gross_results,
                   reinsurance_results = reinsurance_results)
    if (exact) {
-      return(c(list(xl = xl_sum, ibnr_xl = ibnr_xl_sum, control = control, group_sizes = group_sizes), totals,
+      return(c(list(xl = if (needs_xl) xl_sum else NULL, ibnr_xl = if (include_ibnr) ibnr_xl_sum else NULL,
+                    control = control, group_sizes = group_sizes), totals,
                if (detailed_export) detailed_sum))
    }
    if (include_active_annuities) {
@@ -900,15 +866,76 @@ sicr <- function(n,
       active_rows_sum <- active_sum
       active_sum <- zeros(claims_count, used_columns)
       active_sum[setup$active_plan$rows, active_cols] <- active_rows_sum
+   } else {
+      active_sum <- NULL
    }
    c(list(claim = claim_sum,
           active = active_sum,
-          future = future_sum,
-          xl = xl_sum,
-          ibnr = ibnr_sum,
-          ibnr_xl = ibnr_xl_sum),
+          future = if (include_future_annuities) future_sum else NULL,
+          xl = if (needs_xl) xl_sum else NULL,
+          ibnr = if (include_ibnr) ibnr_sum else NULL,
+          ibnr_xl = if (include_ibnr) ibnr_xl_sum else NULL),
      totals,
      if (detailed_export) detailed_sum)
+}
+
+
+# n realisations for sicr_series(): every realisation sets its own seed and is not summed;
+# keep_realisation(realisation, cells, values) gets the cells of its result that can differ from 0.
+.sicr_sample_series_block <- function(prepared, n, plan, seed, series_layers,
+                                      drop_ibnr_claims, before_realisation, keep_realisation) {
+   claims_count <- prepared$claims_count
+   used_columns <- prepared$used_columns
+   include_ibnr <- prepared$include_ibnr
+   needs_xl <- plan$needs_xl
+   detailed_export <- plan$detailed_export
+
+   setup <- plan$setup
+   gross <- matrix(0, nrow = claims_count, ncol = used_columns)
+   active_cols <- seq_len(min(130L, used_columns))
+   detailed <- NULL
+
+   ##### ---------- SAMPLING ---------- #####
+   # The steps draw in the order known claims, active annuities, future annuities, ibnr.
+   for (realisation in seq_len(n)) {
+      # drop_ibnr_claims skips IBNR draws except in the last realisation, whose draws leave .Random.seed
+      # where the separate calls of sicr 1.1.1 left it
+      do_ibnr <- include_ibnr && !(isTRUE(drop_ibnr_claims) && realisation < n)
+      if (!is.null(before_realisation)) before_realisation(realisation)
+      if (is.null(setup)) {setup <- .sicr_block_setup(prepared)}
+      # each series realisation is a separate n = 1 seed stream
+      set.seed(seed - 1 + realisation)
+
+      # known claims year by year
+      known <- .sicr_sample_known(prepared, follow_all = detailed_export)
+      gross[known$cells] <- known$values
+      if (detailed_export) {detailed <- .sicr_detailed_state(prepared, known$draws)}
+
+      # roll out active annuities; only the rows of active_plan and the first 130 columns are written
+      active_rows <- setup$active_plan$rows
+      active_block <- .active_rollout_draw(setup$active_plan)
+      gross[active_rows, active_cols] <- gross[active_rows, active_cols] + active_block
+
+      # roll out future annuities
+      future <- .sicr_future_annuities(prepared, known$entries)
+      gross[future$rows, ] <- gross[future$rows, ] + future$block
+
+      # predict reinsurance xl share
+      xl <- .sicr_xl_share(prepared, gross, known, active_rows, active_block, future, needs_xl)
+
+      # predict ibnr
+      ibnr <- .sicr_sample_ibnr(prepared, setup$ibnr_meta, gross, do_ibnr)
+
+      kept <- .series_layers(series_layers, prepared, known, active_rows, active_block, future, gross, xl,
+                             detailed, if (!isTRUE(drop_ibnr_claims)) ibnr)
+      keep_realisation(realisation, kept$cells, kept$values)
+
+      # clear the cells for the next realisation
+      gross[known$cells] <- 0
+      gross[active_rows, active_cols] <- 0
+      gross[future$rows, ] <- 0
+   } ##### ----- END OF SAMPLING ----- #####
+   invisible(NULL)
 }
 
 
@@ -916,6 +943,7 @@ sicr <- function(n,
 # simulation.
 .sicr_ibnr_meta <- function(prepared) {
    ibnr_list <- prepared$ibnr_list
+   if (NROW(ibnr_list) == 0L) {return(list(n_ibnr = 0L))}
    first_orig_year <- prepared$first_orig_year
    hist_dev_years_count <- prepared$hist_dev_years_count
    dev_years_count <- prepared$dev_years_count
@@ -959,9 +987,13 @@ sicr <- function(n,
 # One realisation of the ibnr claims: each expected ibnr claim copies the history and the sampled
 # future of a historic claim that became large in the same development year. Returns the large-claim
 # payments (n_ibnr x 250) and the xl share as in .xl_future().
-.sicr_sample_ibnr <- function(prepared, meta, gross_result_known_claims) {
-   history <- prepared$history
+.sicr_sample_ibnr <- function(prepared, meta, gross_result_known_claims, do_ibnr = TRUE) {
    n_ibnr <- meta$n_ibnr
+   if (!do_ibnr || n_ibnr == 0L) {
+      return(list(payments = matrix(0, 0, 250),
+                  xl = list(rows = integer(0), block = matrix(0, 0, 0))))
+   }
+   history <- prepared$history
 
    # sample indices of historic claims which became large at the same development year as in ibnr_list
    # Same draws as sapply(..., sample_1(pool, 1)) of sicr 1.1.1: a pool with one claim draws nothing.
@@ -998,7 +1030,7 @@ sicr <- function(n,
    ibnr_payments[(new_column[in_future] - ncol(history) - 1L) * n_ibnr + row[in_future]] <- payments[in_future]
 
    # generating xl reinsurance share
-   xl <- NULL
+   xl <- list(rows = integer(0), block = matrix(0, 0, 0))
    if (prepared$include_reinsurance) {
       in_past <- which(new_column <= ncol(history))
       ibnr_history <- matrix(0, nrow = n_ibnr, ncol = ncol(history))
