@@ -21,9 +21,10 @@ Das Paket heißt wie das Original `sicr` und ersetzt es beim Installieren. Welch
 
 ## Unterschiede zu sicr 1.1.1
 
-- **Ergebnisse:** Bei gültigen Eingaben und gleichem Seed dieselben Zahlen bis auf Rundung. Geprüft mit 40
-  Portfolios und dem ganzen Ablauf der Vignette samt Diagrammen und Excel-Export, größte relative Abweichung
-  1,7e-10 ([Differentialtest](benchmarks/differential/README.md)). Zugesagt sind höchstens 1e-4.
+- **Ergebnisse:** Bei gültigen Eingaben und gleichem Seed dieselben Zahlen bis auf Rundung. Die CI vergleicht
+  40 Portfolios und den ganzen Ablauf der Vignette samt Diagrammen und Excel-Export gegen aktuar3
+  ([Differentialtest](benchmarks/differential/README.md)); die frühere Prüfung gegen sicr 1.1.1 ergab eine
+  größte relative Abweichung von 1,7e-10. Zugesagt sind höchstens 1e-4.
 - **Behobene Fehler:** Drei davon ändern Ergebnisse. Ein vertippter `Rollout_type` ergab künftige Zahlungen von 0
   und wird jetzt linear abgewickelt; Kleinschäden ohne Rückversicherung liefern eine Nullmatrix statt eines leeren
   Vektors; Rückversicherung, Exposure und Historie werden nach Anfalljahr oder Schaden zugeordnet, eine andere

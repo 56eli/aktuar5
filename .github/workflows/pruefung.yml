@@ -1,5 +1,5 @@
 # Prüft das Paket (R CMD check mit Testsuite und Vignette) unter Linux und Windows
-# und vergleicht die Ergebnisse mit sicr 1.1.1 (benchmarks/differential/README.md).
+# und vergleicht die Ergebnisse mit aktuar3 (benchmarks/differential/README.md).
 name: Prüfung
 
 on:
@@ -47,8 +47,8 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     env:
-      # sicr 1.1.1
-      REFERENZ: 84014856a61ba36bab255d11fbbf1dcc43a441ee
+      # aktuar3 (Basis)
+      REFERENZ: 84450c2f55bf03737ba935036eaf15c75ff90bc4
     steps:
       - uses: actions/checkout@v4
         with:

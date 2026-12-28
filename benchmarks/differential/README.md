@@ -1,7 +1,7 @@
-# Differentialgeschirr: sicr 1.1.1 (Referenz) gegen diesen Stand
+# Differentialgeschirr: aktuar3 (Referenz) gegen diesen Stand
 
-Prüft, ob beliebige Datenbestände dieses Pakets in `sicr` 1.1.1 (Referenzcommit
-`84014856a61ba36bab255d11fbbf1dcc43a441ee`) und im Kandidatenstand dieselben
+Prüft, ob beliebige Datenbestände dieses Pakets in aktuar3 (Referenzcommit
+`84450c2f55bf03737ba935036eaf15c75ff90bc4`) und im Kandidatenstand dieselben
 Pipeline-Zwischenergebnisse und `sicr()`-Resultate liefern. Daten und Szenarien
 entstehen ausschließlich aus Basis-R und den Beispieldatensätzen des Pakets.
 
