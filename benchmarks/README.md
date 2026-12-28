@@ -4,7 +4,7 @@ Nichts hier gehört zum gebauten Paket (`.Rbuildignore`). Libraries bauen: `R CM
 
 | Ort | Inhalt |
 |---|---|
-| [`differential/`](differential/README.md) | Vergleich mit aktuar3 auf 40 Portfolios; läuft in der CI |
+| [`differential/`](differential/README.md) | Vergleich mit aktuar3 (Referenzcommit `84450c2`) auf 40 Portfolios; läuft in der CI |
 | [`exact/`](exact/README.md) | `sicr(exact = TRUE)` gegen die Simulation |
 | [`multicore/`](multicore/README.md) | Testsatz, Zeiten, Speicher und Konvergenz mit mehreren Kernen |
 | `speed/` | Rohdaten der Geschwindigkeitstabellen im [README](../README.md) |

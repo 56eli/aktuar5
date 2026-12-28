@@ -1,3 +1,11 @@
+# sicr 1.1.1.3008 (aktuar5)
+
+Gleiche Ergebnisse wie 1.1.1.3007.
+
+* aktuar5 ist das neue Zuhause des Pakets (vorher aktuar3).
+* Die Simulation ist umgebaut: einheitliche Schichten und ein eigener Serien-Loop. Komplexität 854 → 838, größte
+  Funktion 52 → 25 Punkte; `.sicr_sample_block()` 52 → 23 Punkte und 186 → 116 Zeilen.
+
 # sicr 1.1.1.3007 (aktuar3)
 
 * Neues Argument `sicr(exact = TRUE)`: Bruttozahlungen und Quotenanteil werden als exakte Erwartungswerte gerechnet, ohne
