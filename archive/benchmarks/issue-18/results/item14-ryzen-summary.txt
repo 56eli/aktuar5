@@ -1,0 +1,13 @@
+Benchmark: Rscript benchmarks/issue-18/ryzen.R --base=1d95502 --cand=3e59f8b --out=../ry-14 --rounds=7 --progress
+Run from checkout 3e59f8b; exit 0; git status --short after: empty; finished 2026-12-20 09:55 UTC
+IDENTICAL: sicr_full_n100=TRUE sicr_noann_n100=TRUE sicr_full_n100_detailed=TRUE sicr_full_n1000=TRUE sicr_noann_n1000=TRUE sicr_series_full_n100=TRUE sicr_series_full_n100_detail=TRUE sicr_series_full_n1000=TRUE sicr_full_n10000=TRUE 
+SUMMARY (median CPU seconds; gain = 1 - cand/base; nonGC = cpu - gc)
+sicr_full_n100                 cpu base    2.050 cand    1.994 gain   +2.7 % | nonGC base    1.495 cand    1.460 gain   +2.3 %
+sicr_noann_n100                cpu base    1.095 cand    1.051 gain   +4.0 % | nonGC base    0.819 cand    0.787 gain   +3.9 %
+sicr_full_n100_detailed        cpu base    2.396 cand    2.341 gain   +2.3 % | nonGC base    1.701 cand    1.669 gain   +1.9 %
+sicr_full_n1000                cpu base   19.917 cand   19.409 gain   +2.6 % | nonGC base   14.972 cand   14.675 gain   +2.0 %
+sicr_noann_n1000               cpu base   10.374 cand   10.092 gain   +2.7 % | nonGC base    8.455 cand    8.193 gain   +3.1 %
+sicr_series_full_n100          cpu base    2.505 cand    2.488 gain   +0.7 % | nonGC base    2.037 cand    2.024 gain   +0.6 %
+sicr_series_full_n100_detail   cpu base    4.342 cand    4.440 gain   -2.3 % | nonGC base    3.675 cand    3.751 gain   -2.1 %
+sicr_series_full_n1000         cpu base   21.502 cand   21.143 gain   +1.7 % | nonGC base   20.786 cand   20.254 gain   +2.6 %
+sicr_full_n10000               cpu base  152.296 cand  149.083 gain   +2.1 % | nonGC base  147.771 cand  144.471 gain   +2.2 %

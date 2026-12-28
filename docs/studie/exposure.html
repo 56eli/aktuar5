@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Die Reihenfolge im Exposure darf keine Rolle spielen – sicr 1.1.1</title>
+<style>
+:root{--ink:#1c2430;--mute:#5b6675;--line:#dbe0e6;--acc:#1b5fa8;--weg:#fdebe8;--neu:#e5f4e8;--leiste:#f6f7f9}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:#fff;display:grid;grid-template-columns:300px minmax(0,1fr)}
+a{color:var(--acc)}p,li,dd{overflow-wrap:break-word}p{margin:0 0 14px}
+h1{font-size:32px;line-height:1.2;margin:0 0 16px}h2{font-size:27px;line-height:1.25;margin:0 0 8px}h4{font-size:18px;line-height:1.35;margin:0 0 8px}h3.titel{font-size:25px;line-height:1.25;margin:0 0 8px}
+p+h4,table+h4,dl+h4,ul+h4{margin-top:26px}.text ul{margin:0 0 14px;padding-left:20px}.text li{margin-bottom:6px}.klein{font-size:14.5px;color:var(--mute)}
+code,pre,.z{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+code{font-size:.9em}pre{font-size:13px;line-height:1.5;overflow:auto;background:var(--leiste);border:1px solid var(--line);padding:12px;border-radius:4px;margin:0 0 14px}
+nav{position:sticky;top:0;height:100vh;overflow-y:auto;background:var(--leiste);border-right:1px solid var(--line);padding:26px 0 40px;font-size:14.5px;line-height:1.4}
+nav p{margin:0;padding:0 22px;color:var(--mute)}nav h2{margin:20px 0 2px;font-size:14.5px;line-height:1.4}nav h2 a{font-weight:700;padding-left:22px}
+
+nav ul{list-style:none;margin:0;padding:0}
+nav a{display:block;padding:5px 22px 5px 34px;color:var(--ink);text-decoration:none;position:relative}nav a.oben{padding-left:22px;font-weight:600}
+nav a:hover{background:#e9edf2}nav a[aria-current]{background:#dfe8f3;color:#103f74}
+main{padding:40px 48px 120px;max-width:2200px}
+.spalten{display:grid;grid-template-columns:minmax(380px,5fr) minmax(0,7fr);gap:0 48px;align-items:start}
+.text{max-width:760px}.quelle{min-width:0;container-type:inline-size}
+.b{border-top:1px solid #9aa5b3;margin-top:64px;padding-top:24px}.gruppe{border-top:4px solid var(--ink);margin-top:96px;padding-top:24px}nav .ende{margin-top:20px}
+.fazit{font-size:17px;margin:0 0 22px;padding:12px 18px;background:#eef4fb;border-radius:4px}
+.stufe{white-space:nowrap}.stufe i{font-style:normal;letter-spacing:1px;margin-right:8px}.stufe u{text-decoration:none;color:#d3d9e0}.nutzen i{color:#2f8a4a}.aufwand i{color:#5b6675}
+.balken{margin:0 0 10px}.balken div{margin-bottom:12px}.balken dt{font-size:15px}.balken dd{margin:2px 0 0;display:flex;align-items:center;gap:10px}.balken i{display:block;height:22px;background:#8fa3ba;border-radius:2px}.balken div:last-child i{background:#2f8a4a}.balken b{white-space:nowrap;font-variant-numeric:tabular-nums}.balken dd{padding-right:70px}
+.pakete{width:100%}.pakete th,.pakete td{text-align:left}.pakete td:first-child{width:28%;font-weight:600}.pakete td:last-child{width:28%}#anfang>.kurz{max-width:1000px}#anfang details{margin-top:30px}#anfang details p{max-width:1000px}
+.b>header{max-width:1000px}.gruppe>.kurz{max-width:1000px}.ort{color:var(--mute);margin:0 0 4px;font-size:15px}.kurz{font-size:19px;line-height:1.5;margin:0 0 20px}
+.werte{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);margin:0 0 28px;border-block:1px solid var(--line)}
+.werte div{padding:12px 20px}.werte div+div{border-left:1px solid var(--line)}.werte div:first-child{padding-left:0}
+.werte dt{color:var(--mute);font-size:14px}.werte dd{margin:2px 0 0;font-size:14.5px;line-height:1.45;color:var(--mute)}.werte dd b{display:block;font-size:17px;color:var(--ink)}
+.schritt{display:grid;grid-template-columns:minmax(380px,5fr) minmax(0,7fr);gap:0 48px;align-items:start;border-top:1px solid var(--line);padding:28px 0 22px}
+.schritt h2{font-size:21px;margin-bottom:12px;display:flex;gap:12px}.schritt h2 span{color:var(--mute);font-weight:400;min-width:1.1em}.text ol{padding-left:20px;margin:0 0 14px}
+.code pre{border:0;border-radius:0;margin:0;background:#fff}.quelle>.code{margin-bottom:12px}.ende{border-top:1px solid var(--line);padding-top:14px}main>.ende details p{max-width:1000px}nav a.hier{font-weight:700}
+.nachbarn{display:flex;justify-content:space-between;gap:30px;margin-top:44px}nav a.hier{font-weight:700}
+.paar{display:grid;gap:10px;margin:0 0 18px}.code{min-width:0;border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.kopf{font-size:14px;padding:6px 12px;background:var(--leiste);border-bottom:1px solid var(--line)}
+.z{overflow-x:auto;font-size:13px;line-height:1.55;padding:6px 0}
+.l{display:flex;width:max-content;min-width:100%;white-space:pre}.l b{flex:none;width:44px;padding-right:12px;text-align:right;color:#6d7886;font-weight:400;user-select:none}
+.l span{padding-right:14px}.l i{color:#4c6b52;font-style:normal}.l.weg{background:var(--weg)}.l.neu{background:var(--neu)}.l.leer{display:none}
+@container (min-width:1300px){.paar{grid-template-columns:1fr 1fr}.l.leer{display:flex}}
+details{border-top:1px solid var(--line);padding:10px 0}details:last-of-type{border-bottom:1px solid var(--line)}
+details[open] summary{margin-bottom:10px}summary{cursor:pointer;font-weight:600}
+:focus-visible{outline:3px solid #7fb0e6;outline-offset:2px}
+table{border-collapse:collapse;font-size:15px;line-height:1.45;margin:0 0 16px}th,td{padding:7px 18px 7px 0;text-align:right;vertical-align:top;border-bottom:1px solid var(--line)}th{vertical-align:bottom}th:first-child,td:first-child{text-align:left}
+.text td,.zeiten td{font-variant-numeric:tabular-nums}.zeiten{width:100%}
+.rang,.karte{width:100%}.rang th,.rang td,.karte th,.karte td{text-align:left}
+.rang td:first-child{color:var(--mute);width:34px}.rang td:nth-child(2){width:30%}.rang td:nth-child(3),.rang td:nth-child(4){width:165px}
+.karte td:first-child{width:27%}.karte td:last-child{width:30%}.karte td:last-child a{display:block}
+.karte .datei th{padding-top:20px;color:var(--mute);font-weight:600}
+@media(max-width:1600px){body{grid-template-columns:270px minmax(0,1fr)}main{padding:36px 32px 120px}.spalten,.schritt{grid-template-columns:minmax(350px,2fr) minmax(0,3fr);gap:0 36px}.z,pre{font-size:12.5px}}
+@media(max-width:1150px){.karte{table-layout:fixed}.karte td,.karte th{overflow-wrap:anywhere}.spalten,.schritt{grid-template-columns:minmax(0,1fr)}.quelle{margin-top:28px}}
+@media(max-width:800px){body{display:block}nav{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)}main{padding:24px 16px 80px}
+.werte{grid-auto-flow:row}.werte div{padding-left:0}.werte div+div{border-left:0;border-top:1px solid var(--line)}
+.spalten,.schritt{grid-template-columns:minmax(0,1fr)}table{font-size:14px}th,td{padding-right:8px;overflow-wrap:anywhere}.rang th:last-child,.rang td:last-child{display:none}.karte{table-layout:fixed}nav a{min-height:44px}}
+</style></head><body>
+<nav aria-label="Abschnitte"><a class="oben" href="index.html">Überblick</a>
+<h2><a href="#anfang">Auf dieser Seite</a></h2><ul><li><a href="#s1">1. Den Fehler zeigen</a></li><li><a href="#s2">2. Ursache und Lösung</a></li><li><a href="#s3">3. Das Exposure sortieren</a></li><li><a href="#s4">4. Neu installieren und prüfen</a></li></ul><h2><a href="index.html#sofort">Zuerst: viel Nutzen für wenig Aufwand</a></h2><ul><li><a href="pause.html">1. Die Fortschrittsanzeige kommt ohne Pause aus</a></li><li><a href="quote.html">2. Die Quote muss zum Anfalljahr passen</a></li><li><a href="exposure.html" class=hier>3. Die Reihenfolge im Exposure darf keine Rolle spielen</a></li><li><a href="history.html">4. Jeder Schaden soll seine eigene Historie bekommen</a></li><li><a href="rollout.html">5. Bei einem vertippten Rollout_type verschwindet die Reserve</a></li><li><a href="excel.html">6. Der Excel-Export bleibt bei vielen Blättern hängen</a></li><li><a href="xl.html">7. Den XL nur rechnen, wo er greifen kann</a></li></ul><h2><a href="index.html#umbau">Danach: der große Umbau</a></h2><ul><li><a href="aufteilen.html">8. Zuerst sicr() in zwei Teile zerlegen</a></li><li><a href="cores.html">9. Mehrere Kerne gleichzeitig rechnen lassen</a></li><li><a href="schleife.html">10. Die Schleife nur das rechnen lassen, was sich ändert</a></li><li><a href="exact.html">11. Erwartungswerte ausrechnen statt simulieren</a></li></ul><h2><a href="index.html#absichern">Bei Gelegenheit: kleine Absicherungen</a></h2><ul><li><a href="n.html">12. n muss eine ganze Zahl sein</a></li><li><a href="mortality.html">13. Ein Tippfehler legt die Prüfung der Sterbetafel lahm</a></li><li><a href="kleinnull.html">14. Kleinschäden ohne Rückversicherung: Nullen statt nichts</a></li><li><a href="tail.html">15. Ein Tail ab Jahr 2 führt zu falschen Pools</a></li><li><a href="backtesting.html">16. Backtesting braucht mindestens ein neues Jahr</a></li><li><a href="output.html">17. xl_cashflow() tut nicht, was die Warnung ankündigt</a></li></ul><h2><a href="index.html#tempo">Nur ohne den Umbau: kleine Beschleunigungen</a></h2><ul><li><a href="renten.html">18. Nach dem Tail entstehen keine neuen Renten mehr</a></li><li><a href="cum2inc.html">19. cum2inc() muss die Matrix nicht drehen</a></li><li><a href="ibnrxl.html">20. XL-Indizes der IBNR-Schäden nur einmal berechnen</a></li><li><a href="ibnrzahlung.html">21. Zahlungen für IBNR-Schäden direkt in eine Matrix schreiben</a></li></ul>
+<ul class="ende"><li><a class="oben" href="index.html#funktionen">Alle Funktionen</a></li></ul></nav>
+<main>
+<header id="anfang"><p class="ort">Großschäden vorbereiten · <code>prepare_ibnr()</code></p><h1>3. Die Reihenfolge im Exposure darf keine Rolle spielen</h1><p class="kurz">Ist <code>exposure</code> nicht nach Anfalljahr sortiert, landen IBNR-Schäden ohne Meldung im falschen Jahr.</p>
+</header>
+<dl class="werte"><div><dt>Nutzen</dt><dd><b><span class="stufe nutzen"><i aria-hidden="true">●●●<u>●</u></i>hoch</span></b>Sind 2022 und 2023 vertauscht, rechnet sicr 1.1.1 für 2022 mit 11 statt 7 IBNR-Schäden.</dd></div><div><dt>Aufwand</dt><dd><b><span class="stufe aufwand"><i aria-hidden="true">●<u>●●●</u></i>sehr klein</span></b>3 neue Zeilen</dd></div><div><dt>Ergebnisse</dt><dd><b>werden berichtigt</b>nur bei unsortiertem <code>exposure</code></dd></div></dl><section class="schritt" id="s1"><div class="text"><h2><span>1</span>Den Fehler zeigen</h2><p>Beide Tabellen müssten gleich sein.</p></div><div class="quelle"><div class="code"><div class="kopf">exposure.R · <a download="exposure.R" href="data:text/plain;charset=utf-8,library%28sicr%29%0Aexample%28sicr%2C%20echo%20%3D%20FALSE%29%20%20%20%23%20legt%20die%20Objekte%20des%20Beispiels%20an%0A%0Aspaetschaeden%20%3C-%20function%28exposure%29%20%7B%0A%20%20%20liste%20%3C-%20prepare_ibnr%28large_claims_list%2C%201989%2C%202023%2C%20exposure%2C%202014%3A2023%29%5B%5B1%5D%5D%0A%20%20%20table%28liste%24Origin_year%29%0A%7D%0Avertauscht%20%3C-%20exposure_xmpl%5Bc%281%3A33%2C%2035%2C%2034%29%2C%20%5D%20%20%20%23%202023%20steht%20vor%202022%0Aexposure_ok%28vertauscht%2C%201989%2C%202023%29%0A%0Aspaetschaeden%28exposure_xmpl%29%0Aspaetschaeden%28vertauscht%29">herunterladen</a></div><pre>library(sicr)
+example(sicr, echo = FALSE)   # legt die Objekte des Beispiels an
+
+spaetschaeden &lt;- function(exposure) {
+   liste &lt;- prepare_ibnr(large_claims_list, 1989, 2023, exposure, 2014:2023)[[1]]
+   table(liste$Origin_year)
+}
+vertauscht &lt;- exposure_xmpl[c(1:33, 35, 34), ]   # 2023 steht vor 2022
+exposure_ok(vertauscht, 1989, 2023)
+
+spaetschaeden(exposure_xmpl)
+spaetschaeden(vertauscht)</pre></div><div class="code"><div class="kopf">Ausgabe mit sicr 1.1.1</div><pre>[1] TRUE
+
+2009 2010 2011 2012 2013 2014 2015 2016 2017 2018 2019 2020 2021 2022 2023 
+   1    1    1    1    1    1    1    1    2    2    3    4    5    7   12 
+
+2009 2010 2011 2012 2013 2014 2015 2016 2017 2018 2019 2020 2021 2022 2023 
+   1    1    1    1    1    1    1    1    2    2    3    4    5   11    7 </pre></div></div></section><section class="schritt" id="s2"><div class="text"><h2><span>2</span>Ursache und Lösung</h2><p><code>get_expected_ibnr_numbers()</code> setzt die Vergangenheit auf 0 und erkennt sie an der Zeilennummer statt am Anfalljahr.</p>
+<table><tr><th>IBNR-Schäden</th><th>sortiert</th><th>2022 und 2023 vertauscht, sicr 1.1.1</th><th>vertauscht, mit Änderung</th></tr>
+<tr><td>Anfalljahr 2022</td><td>7</td><td>11</td><td>7</td></tr>
+<tr><td>Anfalljahr 2023</td><td>12</td><td>7</td><td>12</td></tr>
+<tr><td>alle Anfalljahre</td><td>43</td><td>42</td><td>43</td></tr>
+<tr><td>Zahlungen, n = 100</td><td>18.537.106</td><td>18.314.069</td><td>18.537.106</td></tr></table>
+<p>Ist die Tabelle ganz umgedreht, bricht <code>sicr()</code> mit „invalid 'times' argument“ ab.</p></div><div class="quelle"><p>Dieselbe Technik mit drei Anfalljahren:</p><div class="code"><div class="kopf">Beispiel in der Konsole</div><pre>&gt; exposure &lt;- data.frame(Origin_year = c(2021, 2023, 2022), Exposure = c(100, 120, 110))
+&gt; exposure[match(2021:2023, exposure$Origin_year), ]
+  Origin_year Exposure
+1        2021      100
+3        2022      110
+2        2023      120</pre></div></div></section><section class="schritt" id="s3"><div class="text"><h2><span>3</span>Das Exposure sortieren</h2><p>Die neue Zeile steht in <code>prepare_ibnr()</code>, bevor <code>exposure</code> zum ersten Mal verwendet wird. Danach gibt es genau eine Zeile je Anfalljahr, aufsteigend sortiert. Ein fehlendes Anfalljahr würde zu einer Zeile mit <code>NA</code>.</p></div><div class="quelle"><div class="paar"><div class="code"><div class="kopf">sicr 1.1.1 · <a href="https://github.com/dskowasch/sicr/blob/c0ad2ade80dad83b1d6faec1bd4e34bd20233c92/R/ibnr.R#L367-L375">R/ibnr.R, Zeile 367–375</a></div><div class="z"><div class="l "><b>367</b><span>                      exposure = NULL,</span></div><div class="l "><b>368</b><span>                      years_for_ibnr_pools = NULL) {</span></div><div class="l "><b>369</b><span> </span></div><div class="l "><b>370</b><span><i># if no exposure is given, a constant exposure is assumed:</i></span></div><div class="l "><b>371</b><span>if (is.null(exposure)) {exposure &lt;- data.frame(Origin_year = first_orig_year:last_orig_year,</span></div><div class="l "><b>372</b><span>                                               Exposure = 1)}</span></div><div class="l leer"><b></b><span> </span></div><div class="l leer"><b></b><span> </span></div><div class="l leer"><b></b><span> </span></div><div class="l "><b>373</b><span><i># if years_for_ibnr_pools is not given, all years will be used</i></span></div><div class="l "><b>374</b><span>if (is.null(years_for_ibnr_pools)) {years_for_ibnr_pools &lt;- first_orig_year:last_orig_year}</span></div><div class="l "><b>375</b><span> </span></div></div></div><div class="code"><div class="kopf">mit der Änderung</div><div class="z"><div class="l "><b>367</b><span>                      exposure = NULL,</span></div><div class="l "><b>368</b><span>                      years_for_ibnr_pools = NULL) {</span></div><div class="l "><b>369</b><span> </span></div><div class="l "><b>370</b><span><i># if no exposure is given, a constant exposure is assumed:</i></span></div><div class="l "><b>371</b><span>if (is.null(exposure)) {exposure &lt;- data.frame(Origin_year = first_orig_year:last_orig_year,</span></div><div class="l "><b>372</b><span>                                               Exposure = 1)}</span></div><div class="l neu"><b>373</b><span><i># one row per origin year in ascending order, because get_expected_ibnr_numbers() relies on it</i></span></div><div class="l neu"><b>374</b><span>exposure &lt;- exposure[match(first_orig_year:last_orig_year, exposure$Origin_year),]</span></div><div class="l neu"><b>375</b><span> </span></div><div class="l "><b>376</b><span><i># if years_for_ibnr_pools is not given, all years will be used</i></span></div><div class="l "><b>377</b><span>if (is.null(years_for_ibnr_pools)) {years_for_ibnr_pools &lt;- first_orig_year:last_orig_year}</span></div><div class="l "><b>378</b><span> </span></div></div></div></div></div></section><section class="schritt" id="s4"><div class="text"><h2><span>4</span>Neu installieren und prüfen</h2><p>Im Quellordner von sicr neu installieren und R neu starten:</p><pre>devtools::install()</pre><p>Danach das Skript noch einmal ausführen.</p></div><div class="quelle"><div class="code"><div class="kopf">Ausgabe mit der Änderung</div><pre>[1] TRUE
+
+2009 2010 2011 2012 2013 2014 2015 2016 2017 2018 2019 2020 2021 2022 2023 
+   1    1    1    1    1    1    1    1    2    2    3    4    5    7   12 
+
+2009 2010 2011 2012 2013 2014 2015 2016 2017 2018 2019 2020 2021 2022 2023 
+   1    1    1    1    1    1    1    1    2    2    3    4    5    7   12 </pre></div></div></section><div class="ende"><details><summary>Fertiger Patch statt Handarbeit</summary><p><a download="exposure.patch" href="data:text/plain;charset=utf-8,diff%20--git%20a/R/ibnr.R%20b/R/ibnr.R%0Aindex%20a080e7c..9f66980%20100644%0A---%20a/R/ibnr.R%0A%2B%2B%2B%20b/R/ibnr.R%0A%40%40%20-370%2C6%20%2B370%2C9%20%40%40%20prepare_ibnr%20%3C-%20function%28large_claims_list%2C%0A%20%20%20%20%23%20if%20no%20exposure%20is%20given%2C%20a%20constant%20exposure%20is%20assumed%3A%0A%20%20%20%20if%20%28is.null%28exposure%29%29%20%7Bexposure%20%3C-%20data.frame%28Origin_year%20%3D%20first_orig_year%3Alast_orig_year%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20Exposure%20%3D%201%29%7D%0A%2B%20%20%20%23%20one%20row%20per%20origin%20year%20in%20ascending%20order%2C%20because%20get_expected_ibnr_numbers%28%29%20relies%20on%20it%0A%2B%20%20%20exposure%20%3C-%20exposure%5Bmatch%28first_orig_year%3Alast_orig_year%2C%20exposure%24Origin_year%29%2C%5D%0A%2B%0A%20%20%20%20%23%20if%20years_for_ibnr_pools%20is%20not%20given%2C%20all%20years%20will%20be%20used%0A%20%20%20%20if%20%28is.null%28years_for_ibnr_pools%29%29%20%7Byears_for_ibnr_pools%20%3C-%20first_orig_year%3Alast_orig_year%7D%0A%20%0A">Patchdatei herunterladen</a>
+und im Quellordner von sicr 1.1.1 einspielen: <code>git apply exposure.patch</code>.</p><pre>diff --git a/R/ibnr.R b/R/ibnr.R
+index a080e7c..9f66980 100644
+--- a/R/ibnr.R
++++ b/R/ibnr.R
+@@ -370,6 +370,9 @@ prepare_ibnr &lt;- function(large_claims_list,
+    # if no exposure is given, a constant exposure is assumed:
+    if (is.null(exposure)) {exposure &lt;- data.frame(Origin_year = first_orig_year:last_orig_year,
+                                                   Exposure = 1)}
++   # one row per origin year in ascending order, because get_expected_ibnr_numbers() relies on it
++   exposure &lt;- exposure[match(first_orig_year:last_orig_year, exposure$Origin_year),]
++
+    # if years_for_ibnr_pools is not given, all years will be used
+    if (is.null(years_for_ibnr_pools)) {years_for_ibnr_pools &lt;- first_orig_year:last_orig_year}
+ 
+</pre></details>
+<details><summary>So sieht es in aktuar3 aus</summary><p>aktuar3 nennt zusätzlich fehlende Anfalljahre in der Meldung.</p><div class="code"><div class="kopf">aktuar3 · <a href="https://github.com/56eli/aktuar3/blob/223d937f320337a5d47bc39f639ddd6d4fc1392b/R/ibnr.R#L412-L419">R/ibnr.R, Zeile 412–419</a></div><div class="z"><div class="l "><b>412</b><span>   <i># exactly one row per origin year in ascending order; other origin years are not simulated</i></span></div><div class="l "><b>413</b><span>   orig_years &lt;- first_orig_year:last_orig_year</span></div><div class="l "><b>414</b><span>   exposure_rows &lt;- match(orig_years, exposure$Origin_year)</span></div><div class="l "><b>415</b><span>   if (anyNA(exposure_rows)) {</span></div><div class="l "><b>416</b><span>      stop(paste("No row in dataframe exposure for origin year", orig_years[is.na(exposure_rows)][1]))</span></div><div class="l "><b>417</b><span>   }</span></div><div class="l "><b>418</b><span>   exposure &lt;- exposure[exposure_rows, , drop = FALSE]</span></div><div class="l "><b>419</b><span> </span></div></div></div></details></div><p class="nachbarn"><a href="quote.html">← 2. Die Quote muss zum Anfalljahr passen</a><a href="history.html">4. Jeder Schaden soll seine eigene Historie bekommen →</a></p><!--ENDE--></main><script>
+// alte Links auf einen Abschnitt führen zur Anleitung
+const IDS=[];
+if(IDS.includes(location.hash.slice(1)))location.replace(location.hash.slice(1)+".html");
+// markiert links den Abschnitt, der gerade gelesen wird
+const links=[...document.querySelectorAll('nav a[href^="#"]')],leiste=document.querySelector("nav");let jetzt;
+function markieren(){let a=links[0];for(const l of links){const z=document.getElementById(l.hash.slice(1));if(z&&z.getBoundingClientRect().top<innerHeight*.35)if(a===links[0]||z.getBoundingClientRect().top>=document.getElementById(a.hash.slice(1)).getBoundingClientRect().top)a=l}
+ if(a===jetzt)return;jetzt&&jetzt.removeAttribute("aria-current");(jetzt=a).setAttribute("aria-current","true");
+ if(getComputedStyle(leiste).position==="sticky"){const r=a.getBoundingClientRect();if(r.top<60||r.bottom>innerHeight-40)leiste.scrollTop+=r.top-innerHeight/2}}
+addEventListener("scroll",markieren,{passive:true});addEventListener("resize",markieren);markieren();
+</script></body></html>

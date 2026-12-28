@@ -1,0 +1,5 @@
+Run A: Rscript benchmarks/issue-18/ryzen.R --base=1d95502 --cand=3e59f8b --out=../ry-14s --rounds=11 --progress --only=sicr_series_full_n100,sicr_series_full_n100_detail
+IDENTICAL: sicr_series_full_n100=TRUE sicr_series_full_n100_detail=TRUE 
+SUMMARY (median CPU seconds; gain = 1 - cand/base; nonGC = cpu - gc)
+sicr_series_full_n100          cpu base    2.634 cand    2.567 gain   +2.5 % | nonGC base    2.142 cand    2.093 gain   +2.3 %
+sicr_series_full_n100_detail   cpu base    4.796 cand    4.794 gain   +0.0 % | nonGC base    4.049 cand    4.056 gain   -0.2 %

@@ -1,0 +1,14 @@
+Run A: Rscript benchmarks/issue-18/ryzen.R --base=1d95502 --cand=b2076f8 --out=../ry-30b --rounds=7
+IDENTICAL: sicr_full_n100=TRUE sicr_noann_n100=TRUE sicr_full_n100_detailed=TRUE sicr_full_n1000=TRUE sicr_noann_n1000=TRUE sicr_series_full_n100=TRUE sicr_series_full_n100_detail=TRUE sicr_series_full_n1000=TRUE sicr_full_n10000=TRUE 
+SUMMARY (median CPU seconds; gain = 1 - cand/base; nonGC = cpu - gc)
+sicr_full_n100                 cpu base    2.005 cand    1.961 gain   +2.2 % | nonGC base    1.458 cand    1.446 gain   +0.8 %
+sicr_noann_n100                cpu base    1.055 cand    0.873 gain  +17.3 % | nonGC base    0.773 cand    0.705 gain   +8.8 %
+sicr_full_n100_detailed        cpu base    2.318 cand    2.291 gain   +1.2 % | nonGC base    1.667 cand    1.642 gain   +1.5 %
+sicr_full_n1000                cpu base   19.301 cand   18.769 gain   +2.8 % | nonGC base   14.704 cand   14.461 gain   +1.7 %
+sicr_noann_n1000               cpu base   10.044 cand    8.832 gain  +12.1 % | nonGC base    8.182 cand    7.444 gain   +9.0 %
+sicr_series_full_n100          cpu base    2.481 cand    2.123 gain  +14.4 % | nonGC base    2.025 cand    1.608 gain  +20.6 %
+sicr_series_full_n100_detail   cpu base    4.285 cand    3.909 gain   +8.8 % | nonGC base    3.664 cand    3.306 gain   +9.8 %
+sicr_series_full_n1000         cpu base   21.356 cand   16.938 gain  +20.7 % | nonGC base   20.583 cand   16.281 gain  +20.9 %
+sicr_full_n10000               cpu base  148.129 cand  146.544 gain   +1.1 % | nonGC base  143.435 cand  141.949 gain   +1.0 %
+Wrote /tmp/claude-1000/s/995183227617/scratchpad/bench2/ry-30b/result.json 
+exit 0

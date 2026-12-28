@@ -1,0 +1,12 @@
+diff --git a/R/sicr.R b/R/sicr.R
+index d9c5a83..6fb46a5 100644
+--- a/R/sicr.R
++++ b/R/sicr.R
+@@ -434,7 +434,6 @@ sicr <- function(n,
+              nice_format(duration / (realisation - 1) * (n - realisation + 1)), "          "
+              , sep = "")
+          flush.console()
+-         Sys.sleep(0.1)
+       }
+ 
+ 

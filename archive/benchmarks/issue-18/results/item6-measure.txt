@@ -1,0 +1,20 @@
+# Zusammenfassung, nicht die volle Ausgabe: nur die letzten 15 Zeilen von
+# Rscript benchmarks/issue-18/measure.R --base=<lib main 40a405c> --cand=<lib 7f7bc4b> --rounds=5
+# (RAW-Zeilen je Runde und die ersten Wanduhr-Zeilen wurden beim Lauf abgeschnitten).
+sicr_noann_n200                  base med 6.577 min 4.071 | cand med 3.930 min 3.109 | Gewinn med +40.2 % min +23.6 %
+sicr_minimal_n200                base med 1.871 min 1.380 | cand med 1.875 min 1.386 | Gewinn med -0.2 % min -0.4 %
+sicr_minimaldata_n200            base med 0.173 min 0.104 | cand med 0.129 min 0.104 | Gewinn med +25.4 % min +0.0 %
+sicr_full_n50_detailed           base med 2.593 min 2.025 | cand med 2.040 min 1.570 | Gewinn med +21.3 % min +22.5 %
+sicr_series_full_n50             base med 4.167 min 3.424 | cand med 5.573 min 3.154 | Gewinn med -33.7 % min +7.9 %
+sicr_series_full_n20_detail      base med 2.712 min 1.905 | cand med 2.754 min 2.465 | Gewinn med -1.5 % min -29.4 %
+-- CPU (user+sys)
+sicr_full_n200                   base med 6.723 min 6.639 | cand med 5.842 min 5.718 | Gewinn med +13.1 % min +13.9 %
+sicr_full_n200_seed42            base med 6.848 min 6.625 | cand med 5.904 min 5.767 | Gewinn med +13.8 % min +13.0 %
+sicr_noann_n200                  base med 3.987 min 3.902 | cand med 3.076 min 3.009 | Gewinn med +22.8 % min +22.9 %
+sicr_minimal_n200                base med 1.426 min 1.379 | cand med 1.436 min 1.380 | Gewinn med -0.7 % min -0.1 %
+sicr_minimaldata_n200            base med 0.108 min 0.103 | cand med 0.109 min 0.104 | Gewinn med -0.9 % min -1.0 %
+sicr_full_n50_detailed           base med 2.015 min 1.989 | cand med 1.571 min 1.547 | Gewinn med +22.0 % min +22.2 %
+sicr_series_full_n50             base med 3.477 min 3.406 | cand med 3.159 min 3.050 | Gewinn med +9.1 % min +10.5 %
+sicr_series_full_n20_detail      base med 1.985 min 1.905 | cand med 2.030 min 1.992 | Gewinn med -2.3 % min -4.6 %
+
+[exited with code 0]

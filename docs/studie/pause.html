@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Die Fortschrittsanzeige kommt ohne Pause aus – sicr 1.1.1</title>
+<style>
+:root{--ink:#1c2430;--mute:#5b6675;--line:#dbe0e6;--acc:#1b5fa8;--weg:#fdebe8;--neu:#e5f4e8;--leiste:#f6f7f9}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:#fff;display:grid;grid-template-columns:300px minmax(0,1fr)}
+a{color:var(--acc)}p,li,dd{overflow-wrap:break-word}p{margin:0 0 14px}
+h1{font-size:32px;line-height:1.2;margin:0 0 16px}h2{font-size:27px;line-height:1.25;margin:0 0 8px}h4{font-size:18px;line-height:1.35;margin:0 0 8px}h3.titel{font-size:25px;line-height:1.25;margin:0 0 8px}
+p+h4,table+h4,dl+h4,ul+h4{margin-top:26px}.text ul{margin:0 0 14px;padding-left:20px}.text li{margin-bottom:6px}.klein{font-size:14.5px;color:var(--mute)}
+code,pre,.z{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+code{font-size:.9em}pre{font-size:13px;line-height:1.5;overflow:auto;background:var(--leiste);border:1px solid var(--line);padding:12px;border-radius:4px;margin:0 0 14px}
+nav{position:sticky;top:0;height:100vh;overflow-y:auto;background:var(--leiste);border-right:1px solid var(--line);padding:26px 0 40px;font-size:14.5px;line-height:1.4}
+nav p{margin:0;padding:0 22px;color:var(--mute)}nav h2{margin:20px 0 2px;font-size:14.5px;line-height:1.4}nav h2 a{font-weight:700;padding-left:22px}
+
+nav ul{list-style:none;margin:0;padding:0}
+nav a{display:block;padding:5px 22px 5px 34px;color:var(--ink);text-decoration:none;position:relative}nav a.oben{padding-left:22px;font-weight:600}
+nav a:hover{background:#e9edf2}nav a[aria-current]{background:#dfe8f3;color:#103f74}
+main{padding:40px 48px 120px;max-width:2200px}
+.spalten{display:grid;grid-template-columns:minmax(380px,5fr) minmax(0,7fr);gap:0 48px;align-items:start}
+.text{max-width:760px}.quelle{min-width:0;container-type:inline-size}
+.b{border-top:1px solid #9aa5b3;margin-top:64px;padding-top:24px}.gruppe{border-top:4px solid var(--ink);margin-top:96px;padding-top:24px}nav .ende{margin-top:20px}
+.fazit{font-size:17px;margin:0 0 22px;padding:12px 18px;background:#eef4fb;border-radius:4px}
+.stufe{white-space:nowrap}.stufe i{font-style:normal;letter-spacing:1px;margin-right:8px}.stufe u{text-decoration:none;color:#d3d9e0}.nutzen i{color:#2f8a4a}.aufwand i{color:#5b6675}
+.balken{margin:0 0 10px}.balken div{margin-bottom:12px}.balken dt{font-size:15px}.balken dd{margin:2px 0 0;display:flex;align-items:center;gap:10px}.balken i{display:block;height:22px;background:#8fa3ba;border-radius:2px}.balken div:last-child i{background:#2f8a4a}.balken b{white-space:nowrap;font-variant-numeric:tabular-nums}.balken dd{padding-right:70px}
+.pakete{width:100%}.pakete th,.pakete td{text-align:left}.pakete td:first-child{width:28%;font-weight:600}.pakete td:last-child{width:28%}#anfang>.kurz{max-width:1000px}#anfang details{margin-top:30px}#anfang details p{max-width:1000px}
+.b>header{max-width:1000px}.gruppe>.kurz{max-width:1000px}.ort{color:var(--mute);margin:0 0 4px;font-size:15px}.kurz{font-size:19px;line-height:1.5;margin:0 0 20px}
+.werte{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);margin:0 0 28px;border-block:1px solid var(--line)}
+.werte div{padding:12px 20px}.werte div+div{border-left:1px solid var(--line)}.werte div:first-child{padding-left:0}
+.werte dt{color:var(--mute);font-size:14px}.werte dd{margin:2px 0 0;font-size:14.5px;line-height:1.45;color:var(--mute)}.werte dd b{display:block;font-size:17px;color:var(--ink)}
+.schritt{display:grid;grid-template-columns:minmax(380px,5fr) minmax(0,7fr);gap:0 48px;align-items:start;border-top:1px solid var(--line);padding:28px 0 22px}
+.schritt h2{font-size:21px;margin-bottom:12px;display:flex;gap:12px}.schritt h2 span{color:var(--mute);font-weight:400;min-width:1.1em}.text ol{padding-left:20px;margin:0 0 14px}
+.code pre{border:0;border-radius:0;margin:0;background:#fff}.quelle>.code{margin-bottom:12px}.ende{border-top:1px solid var(--line);padding-top:14px}main>.ende details p{max-width:1000px}nav a.hier{font-weight:700}
+.nachbarn{display:flex;justify-content:space-between;gap:30px;margin-top:44px}nav a.hier{font-weight:700}
+.paar{display:grid;gap:10px;margin:0 0 18px}.code{min-width:0;border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.kopf{font-size:14px;padding:6px 12px;background:var(--leiste);border-bottom:1px solid var(--line)}
+.z{overflow-x:auto;font-size:13px;line-height:1.55;padding:6px 0}
+.l{display:flex;width:max-content;min-width:100%;white-space:pre}.l b{flex:none;width:44px;padding-right:12px;text-align:right;color:#6d7886;font-weight:400;user-select:none}
+.l span{padding-right:14px}.l i{color:#4c6b52;font-style:normal}.l.weg{background:var(--weg)}.l.neu{background:var(--neu)}.l.leer{display:none}
+@container (min-width:1300px){.paar{grid-template-columns:1fr 1fr}.l.leer{display:flex}}
+details{border-top:1px solid var(--line);padding:10px 0}details:last-of-type{border-bottom:1px solid var(--line)}
+details[open] summary{margin-bottom:10px}summary{cursor:pointer;font-weight:600}
+:focus-visible{outline:3px solid #7fb0e6;outline-offset:2px}
+table{border-collapse:collapse;font-size:15px;line-height:1.45;margin:0 0 16px}th,td{padding:7px 18px 7px 0;text-align:right;vertical-align:top;border-bottom:1px solid var(--line)}th{vertical-align:bottom}th:first-child,td:first-child{text-align:left}
+.text td,.zeiten td{font-variant-numeric:tabular-nums}.zeiten{width:100%}
+.rang,.karte{width:100%}.rang th,.rang td,.karte th,.karte td{text-align:left}
+.rang td:first-child{color:var(--mute);width:34px}.rang td:nth-child(2){width:30%}.rang td:nth-child(3),.rang td:nth-child(4){width:165px}
+.karte td:first-child{width:27%}.karte td:last-child{width:30%}.karte td:last-child a{display:block}
+.karte .datei th{padding-top:20px;color:var(--mute);font-weight:600}
+@media(max-width:1600px){body{grid-template-columns:270px minmax(0,1fr)}main{padding:36px 32px 120px}.spalten,.schritt{grid-template-columns:minmax(350px,2fr) minmax(0,3fr);gap:0 36px}.z,pre{font-size:12.5px}}
+@media(max-width:1150px){.karte{table-layout:fixed}.karte td,.karte th{overflow-wrap:anywhere}.spalten,.schritt{grid-template-columns:minmax(0,1fr)}.quelle{margin-top:28px}}
+@media(max-width:800px){body{display:block}nav{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)}main{padding:24px 16px 80px}
+.werte{grid-auto-flow:row}.werte div{padding-left:0}.werte div+div{border-left:0;border-top:1px solid var(--line)}
+.spalten,.schritt{grid-template-columns:minmax(0,1fr)}table{font-size:14px}th,td{padding-right:8px;overflow-wrap:anywhere}.rang th:last-child,.rang td:last-child{display:none}.karte{table-layout:fixed}nav a{min-height:44px}}
+</style></head><body>
+<nav aria-label="Abschnitte"><a class="oben" href="index.html">Überblick</a>
+<h2><a href="#anfang">Auf dieser Seite</a></h2><ul><li><a href="#s1">1. Die Wartezeit messen</a></li><li><a href="#s2">2. Ursache und Lösung</a></li><li><a href="#s3">3. Die Pause löschen</a></li><li><a href="#s4">4. Neu installieren und prüfen</a></li></ul><h2><a href="index.html#sofort">Zuerst: viel Nutzen für wenig Aufwand</a></h2><ul><li><a href="pause.html" class=hier>1. Die Fortschrittsanzeige kommt ohne Pause aus</a></li><li><a href="quote.html">2. Die Quote muss zum Anfalljahr passen</a></li><li><a href="exposure.html">3. Die Reihenfolge im Exposure darf keine Rolle spielen</a></li><li><a href="history.html">4. Jeder Schaden soll seine eigene Historie bekommen</a></li><li><a href="rollout.html">5. Bei einem vertippten Rollout_type verschwindet die Reserve</a></li><li><a href="excel.html">6. Der Excel-Export bleibt bei vielen Blättern hängen</a></li><li><a href="xl.html">7. Den XL nur rechnen, wo er greifen kann</a></li></ul><h2><a href="index.html#umbau">Danach: der große Umbau</a></h2><ul><li><a href="aufteilen.html">8. Zuerst sicr() in zwei Teile zerlegen</a></li><li><a href="cores.html">9. Mehrere Kerne gleichzeitig rechnen lassen</a></li><li><a href="schleife.html">10. Die Schleife nur das rechnen lassen, was sich ändert</a></li><li><a href="exact.html">11. Erwartungswerte ausrechnen statt simulieren</a></li></ul><h2><a href="index.html#absichern">Bei Gelegenheit: kleine Absicherungen</a></h2><ul><li><a href="n.html">12. n muss eine ganze Zahl sein</a></li><li><a href="mortality.html">13. Ein Tippfehler legt die Prüfung der Sterbetafel lahm</a></li><li><a href="kleinnull.html">14. Kleinschäden ohne Rückversicherung: Nullen statt nichts</a></li><li><a href="tail.html">15. Ein Tail ab Jahr 2 führt zu falschen Pools</a></li><li><a href="backtesting.html">16. Backtesting braucht mindestens ein neues Jahr</a></li><li><a href="output.html">17. xl_cashflow() tut nicht, was die Warnung ankündigt</a></li></ul><h2><a href="index.html#tempo">Nur ohne den Umbau: kleine Beschleunigungen</a></h2><ul><li><a href="renten.html">18. Nach dem Tail entstehen keine neuen Renten mehr</a></li><li><a href="cum2inc.html">19. cum2inc() muss die Matrix nicht drehen</a></li><li><a href="ibnrxl.html">20. XL-Indizes der IBNR-Schäden nur einmal berechnen</a></li><li><a href="ibnrzahlung.html">21. Zahlungen für IBNR-Schäden direkt in eine Matrix schreiben</a></li></ul>
+<ul class="ende"><li><a class="oben" href="index.html#funktionen">Alle Funktionen</a></li></ul></nav>
+<main>
+<header id="anfang"><p class="ort">Großschäden simulieren · <code>sicr()</code>, in der Schleife über die Realisierungen</p><h1>1. Die Fortschrittsanzeige kommt ohne Pause aus</h1><p class="kurz">Bei eingeschalteter Anzeige wartet <code>sicr()</code> nach jeder Realisierung eine Zehntelsekunde.</p>
+</header>
+<dl class="werte"><div><dt>Nutzen</dt><dd><b><span class="stufe nutzen"><i aria-hidden="true">●●●●<u></u></i>sehr hoch</span></b>100 Realisierungen dauern mit Anzeige 11,5 statt 21,6 s (−47 %).</dd></div><div><dt>Aufwand</dt><dd><b><span class="stufe aufwand"><i aria-hidden="true">●<u>●●●</u></i>sehr klein</span></b>1 entfallene Zeile</dd></div><div><dt>Ergebnisse</dt><dd><b>bleiben gleich</b>bis zur letzten Nachkommastelle</dd></div></dl><section class="schritt" id="s1"><div class="text"><h2><span>1</span>Die Wartezeit messen</h2><p>Das Skript misst 50 Realisierungen mit und ohne Anzeige. In sicr 1.1.1 liegen rund 5 Sekunden dazwischen.</p></div><div class="quelle"><div class="code"><div class="kopf">pause.R · <a download="pause.R" href="data:text/plain;charset=utf-8,library%28sicr%29%0Aexample%28sicr%2C%20echo%20%3D%20FALSE%29%20%20%20%23%20legt%20die%20Objekte%20des%20Beispiels%20an%0A%0Arechnen%20%3C-%20function%28progress%29%20%7B%0A%20%20%20sicr%28n%20%3D%2050%2C%20large_claims_list%20%3D%20large_claims_list%2C%0A%20%20%20%20%20%20%20%20first_orig_year%20%3D%201989%2C%20last_orig_year%20%3D%202023%2C%0A%20%20%20%20%20%20%20%20pools%20%3D%20pools%2C%20indices%20%3D%20indices_xmpl%2C%20history%20%3D%20history%2C%0A%20%20%20%20%20%20%20%20progress%20%3D%20progress%2C%20summary%20%3D%20FALSE%29%0A%7D%0Asystem.time%28mit_anzeige%20%3C-%20rechnen%28TRUE%29%29%0Asystem.time%28ohne_anzeige%20%3C-%20rechnen%28FALSE%29%29%0Aidentical%28mit_anzeige%2C%20ohne_anzeige%29">herunterladen</a></div><pre>library(sicr)
+example(sicr, echo = FALSE)   # legt die Objekte des Beispiels an
+
+rechnen &lt;- function(progress) {
+   sicr(n = 50, large_claims_list = large_claims_list,
+        first_orig_year = 1989, last_orig_year = 2023,
+        pools = pools, indices = indices_xmpl, history = history,
+        progress = progress, summary = FALSE)
+}
+system.time(mit_anzeige &lt;- rechnen(TRUE))
+system.time(ohne_anzeige &lt;- rechnen(FALSE))
+identical(mit_anzeige, ohne_anzeige)</pre></div><div class="code"><div class="kopf">Ausgabe mit sicr 1.1.1</div><pre>   user  system elapsed 
+  2.708   0.000   7.721 
+   user  system elapsed 
+  1.805   0.011   1.823 
+[1] TRUE</pre></div></div></section><section class="schritt" id="s2"><div class="text"><h2><span>2</span>Ursache und Lösung</h2><p>Die Anzeige braucht <code>Sys.sleep(0.1)</code> nicht, weil <code>flush.console()</code> sie bereits aktualisiert. Bei 10.000 Realisierungen kostet die Pause knapp 17 Minuten.</p></div><div class="quelle"></div></section><section class="schritt" id="s3"><div class="text"><h2><span>3</span>Die Pause löschen</h2><p>Zeile 437 entfällt. <code>flush.console()</code> in der Zeile davor bleibt stehen.</p></div><div class="quelle"><div class="paar"><div class="code"><div class="kopf">sicr 1.1.1 · <a href="https://github.com/dskowasch/sicr/blob/c0ad2ade80dad83b1d6faec1bd4e34bd20233c92/R/sicr.R#L426-L438">R/sicr.R, Zeile 426–438</a></div><div class="z"><div class="l "><b>426</b><span>known_claims_realisation &lt;- start_array</span></div><div class="l "><b>427</b><span> </span></div><div class="l "><b>428</b><span><i># show progress bar</i></span></div><div class="l "><b>429</b><span>if (progress) {</span></div><div class="l "><b>430</b><span>   progress_percentage &lt;- realisation / n * 100</span></div><div class="l "><b>431</b><span>   duration &lt;- Sys.time() - start_time</span></div><div class="l "><b>432</b><span>   cat("\r", " ", realisation, " of ", n, " (", progress_percentage, "%", ")",</span></div><div class="l "><b>433</b><span>       " --- remaining time approx. " ,</span></div><div class="l "><b>434</b><span>       nice_format(duration / (realisation - 1) * (n - realisation + 1)), "          "</span></div><div class="l "><b>435</b><span>       , sep = "")</span></div><div class="l "><b>436</b><span>   flush.console()</span></div><div class="l weg"><b>437</b><span>   Sys.sleep(0.1)</span></div><div class="l "><b>438</b><span>}</span></div></div></div><div class="code"><div class="kopf">mit der Änderung</div><div class="z"><div class="l "><b>426</b><span>known_claims_realisation &lt;- start_array</span></div><div class="l "><b>427</b><span> </span></div><div class="l "><b>428</b><span><i># show progress bar</i></span></div><div class="l "><b>429</b><span>if (progress) {</span></div><div class="l "><b>430</b><span>   progress_percentage &lt;- realisation / n * 100</span></div><div class="l "><b>431</b><span>   duration &lt;- Sys.time() - start_time</span></div><div class="l "><b>432</b><span>   cat("\r", " ", realisation, " of ", n, " (", progress_percentage, "%", ")",</span></div><div class="l "><b>433</b><span>       " --- remaining time approx. " ,</span></div><div class="l "><b>434</b><span>       nice_format(duration / (realisation - 1) * (n - realisation + 1)), "          "</span></div><div class="l "><b>435</b><span>       , sep = "")</span></div><div class="l "><b>436</b><span>   flush.console()</span></div><div class="l leer"><b></b><span> </span></div><div class="l "><b>437</b><span>}</span></div></div></div></div></div></section><section class="schritt" id="s4"><div class="text"><h2><span>4</span>Neu installieren und prüfen</h2><p>Im Quellordner von sicr neu installieren und R neu starten:</p><pre>devtools::install()</pre><p>Danach das Skript noch einmal ausführen.</p></div><div class="quelle"><div class="code"><div class="kopf">Ausgabe mit der Änderung</div><pre>   user  system elapsed 
+  2.459   0.000   2.463 
+   user  system elapsed 
+  1.828   0.000   1.833 
+[1] TRUE</pre></div></div></section><div class="ende"><details><summary>Fertiger Patch statt Handarbeit</summary><p><a download="pause.patch" href="data:text/plain;charset=utf-8,diff%20--git%20a/R/sicr.R%20b/R/sicr.R%0Aindex%20d9c5a83..6fb46a5%20100644%0A---%20a/R/sicr.R%0A%2B%2B%2B%20b/R/sicr.R%0A%40%40%20-434%2C7%20%2B434%2C6%20%40%40%20sicr%20%3C-%20function%28n%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20nice_format%28duration%20/%20%28realisation%20-%201%29%20%2A%20%28n%20-%20realisation%20%2B%201%29%29%2C%20%22%20%20%20%20%20%20%20%20%20%20%22%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%2C%20sep%20%3D%20%22%22%29%0A%20%20%20%20%20%20%20%20%20%20flush.console%28%29%0A-%20%20%20%20%20%20%20%20%20Sys.sleep%280.1%29%0A%20%20%20%20%20%20%20%7D%0A%20%0A%20%0A">Patchdatei herunterladen</a>
+und im Quellordner von sicr 1.1.1 einspielen: <code>git apply pause.patch</code>.</p><pre>diff --git a/R/sicr.R b/R/sicr.R
+index d9c5a83..6fb46a5 100644
+--- a/R/sicr.R
++++ b/R/sicr.R
+@@ -434,7 +434,6 @@ sicr &lt;- function(n,
+              nice_format(duration / (realisation - 1) * (n - realisation + 1)), &quot;          &quot;
+              , sep = &quot;&quot;)
+          flush.console()
+-         Sys.sleep(0.1)
+       }
+ 
+ 
+</pre></details>
+<details><summary>So sieht es in aktuar3 aus</summary><p>aktuar3 aktualisiert die Anzeige höchstens einmal pro Sekunde. Das lohnt sich erst nach dem großen Umbau.</p><div class="code"><div class="kopf">aktuar3 · <a href="https://github.com/56eli/aktuar3/blob/223d937f320337a5d47bc39f639ddd6d4fc1392b/R/basic.R#L490-L494">R/basic.R, Zeile 490–494</a></div><div class="z"><div class="l "><b>490</b><span><i># Item 14 (issue #18): one progress line costs about 0.2 ms (br1, 2026-12-20 UTC), so redraw at most once a</i></span></div><div class="l "><b>491</b><span><i># second, plus the first and the last realisation.</i></span></div><div class="l "><b>492</b><span>.progress_due &lt;- function(realisation, n, shown_at) {</span></div><div class="l "><b>493</b><span>   realisation == 1L || realisation == n || as.numeric(Sys.time()) - shown_at &gt;= 1</span></div><div class="l "><b>494</b><span>}</span></div></div></div></details></div><p class="nachbarn"><span></span><a href="quote.html">2. Die Quote muss zum Anfalljahr passen →</a></p><!--ENDE--></main><script>
+// alte Links auf einen Abschnitt führen zur Anleitung
+const IDS=[];
+if(IDS.includes(location.hash.slice(1)))location.replace(location.hash.slice(1)+".html");
+// markiert links den Abschnitt, der gerade gelesen wird
+const links=[...document.querySelectorAll('nav a[href^="#"]')],leiste=document.querySelector("nav");let jetzt;
+function markieren(){let a=links[0];for(const l of links){const z=document.getElementById(l.hash.slice(1));if(z&&z.getBoundingClientRect().top<innerHeight*.35)if(a===links[0]||z.getBoundingClientRect().top>=document.getElementById(a.hash.slice(1)).getBoundingClientRect().top)a=l}
+ if(a===jetzt)return;jetzt&&jetzt.removeAttribute("aria-current");(jetzt=a).setAttribute("aria-current","true");
+ if(getComputedStyle(leiste).position==="sticky"){const r=a.getBoundingClientRect();if(r.top<60||r.bottom>innerHeight-40)leiste.scrollTop+=r.top-innerHeight/2}}
+addEventListener("scroll",markieren,{passive:true});addEventListener("resize",markieren);markieren();
+</script></body></html>

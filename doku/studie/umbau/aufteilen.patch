@@ -1,0 +1,87 @@
+diff --git a/R/sicr.R b/R/sicr.R
+index d9c5a83..8f79a1d 100644
+--- a/R/sicr.R
++++ b/R/sicr.R
+@@ -128,6 +128,17 @@ sicr <- function(n,
+                  summary = TRUE,
+                  detailed_export = FALSE) {
+ 
++   prepared <- .sicr_prepare(large_claims_list, first_orig_year, last_orig_year, pools, indices, history,
++                             exposure, years_for_ibnr_pools, active_annuities, age_shift, mortality,
++                             reinsurance)
++   .sicr_simulate(prepared, n, seed, progress, summary, detailed_export)
++}
++
++
++# everything that does not depend on the random numbers; returns all objects of this function as a list
++.sicr_prepare <- function(large_claims_list, first_orig_year, last_orig_year, pools, indices, history,
++                          exposure, years_for_ibnr_pools, active_annuities, age_shift, mortality,
++                          reinsurance) {
+ 
+    ##### ---------- INITIATE NECESSARY OBJECTS - Part 1 ---------- #####
+    # ----- Number of known claims and dev years -----
+@@ -347,22 +358,9 @@ sicr <- function(n,
+               This may lead to wrong results.")
+    }
+ 
+-   set.seed(seed)
+-
+ 
+    ##### ---------- INITIATE NECESSARY OBJECTS ---------- #####
+ 
+-   # ----- Arrays to save sum over realisations -----
+-   known_claims_array <- array(data = 0,
+-                               dim = c(claims_count, 250, 12))
+-   reinsurance_xl_array <- array(data = 0,
+-                                 dim = c(claims_count, 250))
+-
+-   if (include_ibnr) {
+-      ibnr_count <- NROW(ibnr_list)
+-      ibnr_array <- ibnr_reinsurance_xl_array <- array(data = 0,
+-                                                       dim = c(ibnr_count, 250))}
+-
+    # ----- start array -----
+    # start_array is the starting point for the simulation with Exit_reserve_class and Dev_year_since_large
+    # as first two columns. These can be used to sample the next year for each claim. start_array is filled up
+@@ -373,10 +371,6 @@ sicr <- function(n,
+    start_array[, 1, 2] <- large_claims_list$Dev_year_since_large
+ 
+ 
+-   # ----- results vector to calculate standard error and confidence interval -----
+-   gross_results <- c()
+-   reinsurance_results <- c()
+-
+    # ----- objects for active annuities -----
+    if (include_active_annuities) {
+       # filter active annuities to those belonging to large claims
+@@ -416,6 +410,30 @@ sicr <- function(n,
+    }
+ 
+ 
++   mget(ls())
++}
++
++
++# simulates n realisations with the objects of .sicr_prepare()
++.sicr_simulate <- function(prepared, n, seed, progress, summary, detailed_export) {
++   list2env(prepared, environment())
++   set.seed(seed)
++
++   # ----- Arrays to save sum over realisations -----
++   known_claims_array <- array(data = 0,
++                               dim = c(claims_count, 250, 12))
++   reinsurance_xl_array <- array(data = 0,
++                                 dim = c(claims_count, 250))
++
++   if (include_ibnr) {
++      ibnr_count <- NROW(ibnr_list)
++      ibnr_array <- ibnr_reinsurance_xl_array <- array(data = 0,
++                                                       dim = c(ibnr_count, 250))}
++
++   # ----- results vector to calculate standard error and confidence interval -----
++   gross_results <- c()
++   reinsurance_results <- c()
++
+    # ----- progress bar and time stop -----
+    if (progress) {start_time <- Sys.time()}
+ 

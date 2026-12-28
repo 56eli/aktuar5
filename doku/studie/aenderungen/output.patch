@@ -1,0 +1,13 @@
+diff --git a/R/reinsurance.R b/R/reinsurance.R
+index 066a7a1..27b7eaa 100644
+--- a/R/reinsurance.R
++++ b/R/reinsurance.R
+@@ -308,7 +308,7 @@ xl_cashflow <- function(future_payments,
+                        0))
+ 
+    if (!output %in% c("future", "history", "total")) {
+-      output == "future"
++      output <- "future"
+       warning("Parameter 'output' not valid and set to 'future'")
+    }
+ 

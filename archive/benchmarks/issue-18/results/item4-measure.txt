@@ -1,0 +1,42 @@
+RAW
+ round label             scenario seconds   cpu
+     1  base       sicr_full_n200   8.599 8.140
+     1  base      sicr_noann_n200   5.376 5.063
+     1  base sicr_series_full_n50   3.604 3.524
+     1  cand       sicr_full_n200   8.915 6.910
+     1  cand      sicr_noann_n200   5.671 4.225
+     1  cand sicr_series_full_n50   5.159 3.702
+     2  cand       sicr_full_n200  11.437 7.426
+     2  cand      sicr_noann_n200   5.772 4.198
+     2  cand sicr_series_full_n50   6.393 3.784
+     2  base       sicr_full_n200  12.445 8.460
+     2  base      sicr_noann_n200   8.570 5.482
+     2  base sicr_series_full_n50   5.998 3.855
+     3  base       sicr_full_n200   9.540 8.091
+     3  base      sicr_noann_n200   5.182 4.885
+     3  base sicr_series_full_n50   3.608 3.534
+     3  cand       sicr_full_n200   6.858 6.596
+     3  cand      sicr_noann_n200   3.958 3.888
+     3  cand sicr_series_full_n50   3.434 3.422
+     4  cand       sicr_full_n200  11.047 6.909
+     4  cand      sicr_noann_n200   6.652 4.152
+     4  cand sicr_series_full_n50   6.681 3.769
+     4  base       sicr_full_n200  12.834 8.757
+     4  base      sicr_noann_n200   9.689 5.281
+     4  base sicr_series_full_n50   6.280 3.679
+     5  base       sicr_full_n200  12.208 8.710
+     5  base      sicr_noann_n200   6.115 4.959
+     5  base sicr_series_full_n50   4.412 3.566
+     5  cand       sicr_full_n200   6.976 6.662
+     5  cand      sicr_noann_n200   5.145 4.033
+     5  cand sicr_series_full_n50   4.363 3.552
+
+SUMMARY (Median und Minimum in Sekunden; Gewinn = 1 - cand/base)
+-- Wanduhr
+sicr_full_n200                   base med 12.208 min 8.599 | cand med 8.915 min 6.858 | Gewinn med +27.0 % min +20.2 %
+sicr_noann_n200                  base med 6.115 min 5.182 | cand med 5.671 min 3.958 | Gewinn med +7.3 % min +23.6 %
+sicr_series_full_n50             base med 4.412 min 3.604 | cand med 5.159 min 3.434 | Gewinn med -16.9 % min +4.7 %
+-- CPU (user+sys)
+sicr_full_n200                   base med 8.460 min 8.091 | cand med 6.909 min 6.596 | Gewinn med +18.3 % min +18.5 %
+sicr_noann_n200                  base med 5.063 min 4.885 | cand med 4.152 min 3.888 | Gewinn med +18.0 % min +20.4 %
+sicr_series_full_n50             base med 3.566 min 3.524 | cand med 3.702 min 3.422 | Gewinn med -3.8 % min +2.9 %

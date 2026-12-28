@@ -1,0 +1,35 @@
+Package: sicr
+Title: Stochastic Individual Claims Reserving
+Version: 1.1.1.3007
+Authors@R: 
+    person("Dirk", "Skowasch", , "d.skowasch@gmx.de", role = c("aut", "cre"))
+Description: Simulates the future payments of individual large claims by drawing from pools of historic
+    claims developments, including active and future annuities, IBNR claims and reinsurance (quota share and
+    excess of loss). Provides functions for data preparation, pools, small claims, plots, backtesting and an
+    Excel export.
+License: GPL (>= 3)
+URL: https://dskowasch.github.io/sicr
+Encoding: UTF-8
+Roxygen: list(markdown = TRUE)
+RoxygenNote: 7.3.3
+Suggests: 
+    knitr,
+    rmarkdown,
+    testthat (>= 3.1.7),
+    ggrepel,
+    gridExtra,
+    DT,
+    ps
+Config/testthat/edition: 3
+Depends: 
+    R (>= 3.5)
+LazyData: true
+Imports: 
+    data.table,
+    dplyr,
+    parallel,
+    stats,
+    tidyr,
+    openxlsx2,
+    ggplot2
+VignetteBuilder: knitr

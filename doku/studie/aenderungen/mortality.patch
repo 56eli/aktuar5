@@ -1,0 +1,13 @@
+diff --git a/R/data_checks.R b/R/data_checks.R
+index 52480cc..e643c8b 100644
+--- a/R/data_checks.R
++++ b/R/data_checks.R
+@@ -682,7 +682,7 @@ mortality_ok <- function(mortality) {
+    }
+ 
+    # check Probability
+-   if (any(df$Probabilty < 0 | df$Probabilty > 1)) {
++   if (any(df$Probability < 0 | df$Probability > 1)) {
+       cat("At least one Probability in mortality is not between 0 and 1.\n")
+       p <- FALSE
+    }

@@ -1,0 +1,114 @@
+# 2026-12-22T08:35:58Z commit 34a3ba26b21aefe14cea915aa5913489731794b0, Intel(R) Xeon(R) Processor @ 2.10GHz, 4 cores, R 4.3.3
+n=1 cores=1 elapsed=0.117 load=1.23 started before 2026-12-22 08:36:01 UTC
+n=1 cores=2 elapsed=0.123 load=1.21 started before 2026-12-22 08:36:03 UTC
+n=1 cores=3 elapsed=0.123 load=1.21 started before 2026-12-22 08:36:05 UTC
+n=1 cores=4 elapsed=0.119 load=1.21 started before 2026-12-22 08:36:07 UTC
+n=1 cores=2 elapsed=0.122 load=1.19 started before 2026-12-22 08:36:09 UTC
+n=1 cores=3 elapsed=0.120 load=1.19 started before 2026-12-22 08:36:11 UTC
+n=1 cores=4 elapsed=0.117 load=1.26 started before 2026-12-22 08:36:14 UTC
+n=1 cores=1 elapsed=0.119 load=1.26 started before 2026-12-22 08:36:16 UTC
+n=1 cores=3 elapsed=0.118 load=1.24 started before 2026-12-22 08:36:18 UTC
+n=1 cores=4 elapsed=0.118 load=1.24 started before 2026-12-22 08:36:20 UTC
+n=1 cores=1 elapsed=0.120 load=1.24 started before 2026-12-22 08:36:22 UTC
+n=1 cores=2 elapsed=0.115 load=1.22 started before 2026-12-22 08:36:24 UTC
+n=1 cores=4 elapsed=0.120 load=1.22 started before 2026-12-22 08:36:26 UTC
+n=1 cores=1 elapsed=0.116 load=1.20 started before 2026-12-22 08:36:28 UTC
+n=1 cores=2 elapsed=0.118 load=1.20 started before 2026-12-22 08:36:30 UTC
+n=1 cores=3 elapsed=0.120 load=1.18 started before 2026-12-22 08:36:33 UTC
+n=1 cores=1 elapsed=0.121 load=1.18 started before 2026-12-22 08:36:35 UTC
+n=1 cores=2 elapsed=0.170 load=1.18 started before 2026-12-22 08:36:37 UTC
+n=1 cores=3 elapsed=0.126 load=1.17 started before 2026-12-22 08:36:39 UTC
+n=1 cores=4 elapsed=0.122 load=1.17 started before 2026-12-22 08:36:42 UTC
+n=1 cores=2 elapsed=0.131 load=1.16 started before 2026-12-22 08:36:44 UTC
+n=1 cores=3 elapsed=0.118 load=1.16 started before 2026-12-22 08:36:46 UTC
+n=1 cores=4 elapsed=0.119 load=1.14 started before 2026-12-22 08:36:48 UTC
+n=1 cores=1 elapsed=0.120 load=1.14 started before 2026-12-22 08:36:50 UTC
+n=1 cores=3 elapsed=0.136 load=1.13 started before 2026-12-22 08:36:53 UTC
+n=1 cores=4 elapsed=0.142 load=1.13 started before 2026-12-22 08:36:55 UTC
+n=1 cores=1 elapsed=0.122 load=1.13 started before 2026-12-22 08:36:57 UTC
+n=1 cores=2 elapsed=0.122 load=1.12 started before 2026-12-22 08:37:00 UTC
+n=10 cores=1 elapsed=0.234 load=1.12 started before 2026-12-22 08:37:02 UTC
+n=10 cores=2 elapsed=0.262 load=1.11 started before 2026-12-22 08:37:04 UTC
+n=10 cores=3 elapsed=0.322 load=1.11 started before 2026-12-22 08:37:07 UTC
+n=10 cores=4 elapsed=0.326 load=1.10 started before 2026-12-22 08:37:09 UTC
+n=10 cores=2 elapsed=0.267 load=1.10 started before 2026-12-22 08:37:12 UTC
+n=10 cores=3 elapsed=0.268 load=1.09 started before 2026-12-22 08:37:14 UTC
+n=10 cores=4 elapsed=0.320 load=1.09 started before 2026-12-22 08:37:17 UTC
+n=10 cores=1 elapsed=0.226 load=1.09 started before 2026-12-22 08:37:19 UTC
+n=10 cores=3 elapsed=0.260 load=1.09 started before 2026-12-22 08:37:22 UTC
+n=10 cores=4 elapsed=0.252 load=1.08 started before 2026-12-22 08:37:24 UTC
+n=10 cores=1 elapsed=0.216 load=1.08 started before 2026-12-22 08:37:26 UTC
+n=10 cores=2 elapsed=0.270 load=1.07 started before 2026-12-22 08:37:29 UTC
+n=10 cores=4 elapsed=0.283 load=1.07 started before 2026-12-22 08:37:32 UTC
+n=10 cores=1 elapsed=0.221 load=1.07 started before 2026-12-22 08:37:34 UTC
+n=10 cores=2 elapsed=0.288 load=1.07 started before 2026-12-22 08:37:36 UTC
+n=10 cores=3 elapsed=0.251 load=1.06 started before 2026-12-22 08:37:39 UTC
+n=10 cores=1 elapsed=0.227 load=1.06 started before 2026-12-22 08:37:41 UTC
+n=10 cores=2 elapsed=0.279 load=1.06 started before 2026-12-22 08:37:43 UTC
+n=10 cores=3 elapsed=0.261 load=1.06 started before 2026-12-22 08:37:46 UTC
+n=10 cores=4 elapsed=0.276 load=1.05 started before 2026-12-22 08:37:48 UTC
+n=10 cores=2 elapsed=0.302 load=1.05 started before 2026-12-22 08:37:50 UTC
+n=10 cores=3 elapsed=0.266 load=1.05 started before 2026-12-22 08:37:53 UTC
+n=10 cores=4 elapsed=0.255 load=1.05 started before 2026-12-22 08:37:55 UTC
+n=10 cores=1 elapsed=0.222 load=1.05 started before 2026-12-22 08:37:58 UTC
+n=10 cores=3 elapsed=0.243 load=1.04 started before 2026-12-22 08:38:00 UTC
+n=10 cores=4 elapsed=0.291 load=1.04 started before 2026-12-22 08:38:03 UTC
+n=10 cores=1 elapsed=0.243 load=1.04 started before 2026-12-22 08:38:05 UTC
+n=10 cores=2 elapsed=0.371 load=1.04 started before 2026-12-22 08:38:08 UTC
+n=100 cores=1 elapsed=1.314 load=1.04 started before 2026-12-22 08:38:12 UTC
+n=100 cores=2 elapsed=1.336 load=1.03 started before 2026-12-22 08:38:16 UTC
+n=100 cores=3 elapsed=1.354 load=1.11 started before 2026-12-22 08:38:19 UTC
+n=100 cores=4 elapsed=1.085 load=1.11 started before 2026-12-22 08:38:22 UTC
+n=100 cores=2 elapsed=1.573 load=1.10 started before 2026-12-22 08:38:26 UTC
+n=100 cores=3 elapsed=1.445 load=1.17 started before 2026-12-22 08:38:30 UTC
+n=100 cores=4 elapsed=0.974 load=1.17 started before 2026-12-22 08:38:34 UTC
+n=100 cores=1 elapsed=1.368 load=1.16 started before 2026-12-22 08:38:37 UTC
+n=100 cores=3 elapsed=1.530 load=1.15 started before 2026-12-22 08:38:41 UTC
+n=100 cores=4 elapsed=1.052 load=1.29 started before 2026-12-22 08:38:44 UTC
+n=100 cores=1 elapsed=1.479 load=1.29 started before 2026-12-22 08:38:48 UTC
+n=100 cores=2 elapsed=1.390 load=1.27 started before 2026-12-22 08:38:52 UTC
+n=100 cores=4 elapsed=1.135 load=1.25 started before 2026-12-22 08:38:55 UTC
+n=100 cores=1 elapsed=1.375 load=1.23 started before 2026-12-22 08:38:59 UTC
+n=100 cores=2 elapsed=1.531 load=1.23 started before 2026-12-22 08:39:04 UTC
+n=100 cores=3 elapsed=1.330 load=1.21 started before 2026-12-22 08:39:08 UTC
+n=100 cores=1 elapsed=1.741 load=1.19 started before 2026-12-22 08:39:12 UTC
+n=100 cores=2 elapsed=1.617 load=1.18 started before 2026-12-22 08:39:16 UTC
+n=100 cores=3 elapsed=1.572 load=1.24 started before 2026-12-22 08:39:20 UTC
+n=100 cores=4 elapsed=1.052 load=1.24 started before 2026-12-22 08:39:24 UTC
+n=100 cores=2 elapsed=1.344 load=1.22 started before 2026-12-22 08:39:28 UTC
+n=100 cores=3 elapsed=1.339 load=1.21 started before 2026-12-22 08:39:31 UTC
+n=100 cores=4 elapsed=0.950 load=1.35 started before 2026-12-22 08:39:34 UTC
+n=100 cores=1 elapsed=1.302 load=1.35 started before 2026-12-22 08:39:38 UTC
+n=100 cores=3 elapsed=1.320 load=1.32 started before 2026-12-22 08:39:41 UTC
+n=100 cores=4 elapsed=1.163 load=1.46 started before 2026-12-22 08:39:45 UTC
+n=100 cores=1 elapsed=1.618 load=1.46 started before 2026-12-22 08:39:49 UTC
+n=100 cores=2 elapsed=1.627 load=1.42 started before 2026-12-22 08:39:52 UTC
+n=1000 cores=1 elapsed=12.426 load=1.39 started before 2026-12-22 08:40:07 UTC
+n=1000 cores=2 elapsed=7.537 load=1.30 started before 2026-12-22 08:40:17 UTC
+n=1000 cores=3 elapsed=5.203 load=1.41 started before 2026-12-22 08:40:24 UTC
+n=1000 cores=4 elapsed=4.636 load=1.54 started before 2026-12-22 08:40:31 UTC
+n=1000 cores=2 elapsed=8.256 load=1.77 started before 2026-12-22 08:40:42 UTC
+n=1000 cores=3 elapsed=6.016 load=1.81 started before 2026-12-22 08:40:50 UTC
+n=1000 cores=4 elapsed=4.613 load=1.83 started before 2026-12-22 08:40:57 UTC
+n=1000 cores=1 elapsed=12.462 load=2.01 started before 2026-12-22 08:41:12 UTC
+n=1000 cores=3 elapsed=5.923 load=1.78 started before 2026-12-22 08:41:21 UTC
+n=1000 cores=4 elapsed=4.604 load=1.81 started before 2026-12-22 08:41:28 UTC
+n=1000 cores=1 elapsed=13.946 load=1.99 started before 2026-12-22 08:41:44 UTC
+n=1000 cores=2 elapsed=8.670 load=1.77 started before 2026-12-22 08:41:55 UTC
+n=10000 cores=1 elapsed=130.699 load=1.73 started before 2026-12-22 08:44:08 UTC
+n=10000 cores=2 elapsed=68.967 load=1.07 started before 2026-12-22 08:45:20 UTC
+n=10000 cores=3 elapsed=44.549 load=1.69 started before 2026-12-22 08:46:07 UTC
+n=10000 cores=4 elapsed=38.594 load=2.27 started before 2026-12-22 08:46:48 UTC
+n=10000 cores=2 elapsed=76.209 load=2.96 started before 2026-12-22 08:48:06 UTC
+n=10000 cores=3 elapsed=55.698 load=2.17 started before 2026-12-22 08:49:04 UTC
+n=10000 cores=4 elapsed=44.018 load=2.52 started before 2026-12-22 08:49:51 UTC
+n=10000 cores=1 elapsed=145.485 load=3.05 started before 2026-12-22 08:52:19 UTC
+
+Median seconds
+       cores
+n            1     2     3     4
+  1       0.12  0.12  0.12  0.12
+  10      0.23  0.28  0.26  0.28
+  100     1.38  1.53  1.35  1.05
+  1000   12.46  8.26  5.92  4.61
+  10000 138.09 72.59 50.12 41.31

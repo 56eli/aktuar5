@@ -1,0 +1,105 @@
+# Note: the first and last lines are `uptime` output in box local time (Europe/Berlin, UTC+1 on 2026-12-19): subtract 1 h for UTC.
+ 16:41:25 up 27 days, 17:05,  2 users,  load average: 0.79, 1.25, 4.93
+RAW
+ round label                    scenario seconds   cpu
+     1  base              sicr_full_n200   6.003 5.851
+     1  base       sicr_full_n200_seed42   5.727 5.716
+     1  base             sicr_noann_n200   2.987 2.978
+     1  base           sicr_minimal_n200   1.341 1.341
+     1  base       sicr_minimaldata_n200   0.105 0.104
+     1  base      sicr_full_n50_detailed   1.518 1.516
+     1  base        sicr_series_full_n50   3.019 2.993
+     1  base sicr_series_full_n20_detail   1.997 1.952
+     1  cand              sicr_full_n200   5.466 5.427
+     1  cand       sicr_full_n200_seed42   5.466 5.449
+     1  cand             sicr_noann_n200   2.807 2.780
+     1  cand           sicr_minimal_n200   1.096 1.096
+     1  cand       sicr_minimaldata_n200   0.104 0.104
+     1  cand      sicr_full_n50_detailed   1.451 1.450
+     1  cand        sicr_series_full_n50   3.094 3.087
+     1  cand sicr_series_full_n20_detail   1.891 1.839
+     2  cand              sicr_full_n200   5.524 5.459
+     2  cand       sicr_full_n200_seed42   5.479 5.464
+     2  cand             sicr_noann_n200   2.810 2.805
+     2  cand           sicr_minimal_n200   1.099 1.098
+     2  cand       sicr_minimaldata_n200   0.104 0.104
+     2  cand      sicr_full_n50_detailed   1.464 1.464
+     2  cand        sicr_series_full_n50   3.175 3.128
+     2  cand sicr_series_full_n20_detail   1.912 1.879
+     2  base              sicr_full_n200   5.724 5.683
+     2  base       sicr_full_n200_seed42   5.689 5.676
+     2  base             sicr_noann_n200   2.989 2.988
+     2  base           sicr_minimal_n200   1.354 1.347
+     2  base       sicr_minimaldata_n200   0.114 0.104
+     2  base      sicr_full_n50_detailed   1.514 1.513
+     2  base        sicr_series_full_n50   3.026 3.022
+     2  base sicr_series_full_n20_detail   1.951 1.949
+     3  base              sicr_full_n200   5.921 5.733
+     3  base       sicr_full_n200_seed42   6.091 5.704
+     3  base             sicr_noann_n200   3.099 2.995
+     3  base           sicr_minimal_n200   1.353 1.350
+     3  base       sicr_minimaldata_n200   0.121 0.112
+     3  base      sicr_full_n50_detailed   1.538 1.503
+     3  base        sicr_series_full_n50   3.158 3.016
+     3  base sicr_series_full_n20_detail   2.199 1.976
+     3  cand              sicr_full_n200   5.580 5.484
+     3  cand       sicr_full_n200_seed42   5.568 5.499
+     3  cand             sicr_noann_n200   2.808 2.804
+     3  cand           sicr_minimal_n200   1.103 1.100
+     3  cand       sicr_minimaldata_n200   0.113 0.106
+     3  cand      sicr_full_n50_detailed   1.477 1.475
+     3  cand        sicr_series_full_n50   3.086 3.079
+     3  cand sicr_series_full_n20_detail   1.934 1.868
+     4  cand              sicr_full_n200   6.222 5.490
+     4  cand       sicr_full_n200_seed42   9.123 5.717
+     4  cand             sicr_noann_n200   3.905 2.857
+     4  cand           sicr_minimal_n200   2.148 1.153
+     4  cand       sicr_minimaldata_n200   0.106 0.104
+     4  cand      sicr_full_n50_detailed   1.599 1.486
+     4  cand        sicr_series_full_n50   3.351 3.135
+     4  cand sicr_series_full_n20_detail   1.991 1.831
+     4  base              sicr_full_n200   5.928 5.878
+     4  base       sicr_full_n200_seed42   6.033 5.917
+     4  base             sicr_noann_n200   3.458 3.045
+     4  base           sicr_minimal_n200   1.389 1.378
+     4  base       sicr_minimaldata_n200   0.106 0.107
+     4  base      sicr_full_n50_detailed   1.526 1.515
+     4  base        sicr_series_full_n50   3.066 3.018
+     4  base sicr_series_full_n20_detail   1.949 1.936
+     5  base              sicr_full_n200   5.866 5.781
+     5  base       sicr_full_n200_seed42   6.564 5.843
+     5  base             sicr_noann_n200   4.737 3.106
+     5  base           sicr_minimal_n200   2.743 1.427
+     5  base       sicr_minimaldata_n200   0.242 0.107
+     5  base      sicr_full_n50_detailed   2.326 1.559
+     5  base        sicr_series_full_n50   3.788 3.048
+     5  base sicr_series_full_n20_detail   2.185 1.967
+     5  cand              sicr_full_n200   6.571 5.500
+     5  cand       sicr_full_n200_seed42   5.569 5.518
+     5  cand             sicr_noann_n200   2.785 2.783
+     5  cand           sicr_minimal_n200   1.109 1.098
+     5  cand       sicr_minimaldata_n200   0.134 0.110
+     5  cand      sicr_full_n50_detailed   2.038 1.508
+     5  cand        sicr_series_full_n50   7.741 3.263
+     5  cand sicr_series_full_n20_detail   3.010 1.916
+
+SUMMARY (Median und Minimum in Sekunden; Gewinn = 1 - cand/base)
+-- Wanduhr
+sicr_full_n200                   base med 5.921 min 5.724 | cand med 5.580 min 5.466 | Gewinn med +5.8 % min +4.5 %
+sicr_full_n200_seed42            base med 6.033 min 5.689 | cand med 5.568 min 5.466 | Gewinn med +7.7 % min +3.9 %
+sicr_noann_n200                  base med 3.099 min 2.987 | cand med 2.808 min 2.785 | Gewinn med +9.4 % min +6.8 %
+sicr_minimal_n200                base med 1.354 min 1.341 | cand med 1.103 min 1.096 | Gewinn med +18.5 % min +18.3 %
+sicr_minimaldata_n200            base med 0.114 min 0.105 | cand med 0.106 min 0.104 | Gewinn med +7.0 % min +1.0 %
+sicr_full_n50_detailed           base med 1.526 min 1.514 | cand med 1.477 min 1.451 | Gewinn med +3.2 % min +4.2 %
+sicr_series_full_n50             base med 3.066 min 3.019 | cand med 3.175 min 3.086 | Gewinn med -3.6 % min -2.2 %
+sicr_series_full_n20_detail      base med 1.997 min 1.949 | cand med 1.934 min 1.891 | Gewinn med +3.2 % min +3.0 %
+-- CPU (user+sys)
+sicr_full_n200                   base med 5.781 min 5.683 | cand med 5.484 min 5.427 | Gewinn med +5.1 % min +4.5 %
+sicr_full_n200_seed42            base med 5.716 min 5.676 | cand med 5.499 min 5.449 | Gewinn med +3.8 % min +4.0 %
+sicr_noann_n200                  base med 2.995 min 2.978 | cand med 2.804 min 2.780 | Gewinn med +6.4 % min +6.6 %
+sicr_minimal_n200                base med 1.350 min 1.341 | cand med 1.098 min 1.096 | Gewinn med +18.7 % min +18.3 %
+sicr_minimaldata_n200            base med 0.107 min 0.104 | cand med 0.104 min 0.104 | Gewinn med +2.8 % min +0.0 %
+sicr_full_n50_detailed           base med 1.515 min 1.503 | cand med 1.475 min 1.450 | Gewinn med +2.6 % min +3.5 %
+sicr_series_full_n50             base med 3.018 min 2.993 | cand med 3.128 min 3.079 | Gewinn med -3.6 % min -2.9 %
+sicr_series_full_n20_detail      base med 1.952 min 1.936 | cand med 1.868 min 1.831 | Gewinn med +4.3 % min +5.4 %
+ 16:47:05 up 27 days, 17:11,  2 users,  load average: 2.79, 1.92, 4.06

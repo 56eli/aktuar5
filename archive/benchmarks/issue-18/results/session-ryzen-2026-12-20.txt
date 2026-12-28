@@ -1,0 +1,395 @@
+ry-sess benchmark: 56eli/aktuar3 benchmarks/issue-18/session.R (pc1)
+git rev-parse HEAD: 6301a3fc0a389d6acf588b783fa9a479816ee26a
+
+Commands (run in the aktuar3 clone):
+  smoke:   Rscript benchmarks/issue-18/session.R --out=../ry-sess-smoke --rounds=1 --scale=0.02
+  session: Rscript benchmarks/issue-18/session.R --out=../ry-sess --rounds=7
+
+Smoke: 11:57:30-12:21:23 UTC, exit 0, no FAILED, GAIN table + 'Wrote .../session.tsv' present.
+  Finding: pr20 (0d8a35a -> 40a405c) IDENTICAL=FALSE in all 8 non-series scenarios; 'round' carries the same marks.
+
+Attempt 1: start 2026-12-20 12:21:34 UTC, end 16:03:25 UTC, exit 1.
+  Cause: /tmp is a 2 GB tmpfs and filled to 100 %. pr32 untar of base.tar failed (no space left); pr31, round FAILED after it; session.tsv write failed.
+  pr19..pr30 (7 pairs) finished and were kept. To free space, deleted: older run folders ry-9, ry-30b, ry-14, ry-14s, ry-14c (results already on Desktop);
+  build dirs (src-*, lib-*, res-*, deps, *.tar) of ry-sess-smoke (logs/summary/result.json kept); half-built ry-sess/pr31, pr32, round and the empty session.tsv.
+Attempt 2 (same command, finished pairs skipped): start So 20. Dez 16:06:19 UTC 2026, end So 20. Dez 17:25:23 UTC 2026, exit 0, FAILED count 0.
+
+cat /proc/loadavg before attempt 1 (load-sess.txt):
+So 20. Dez 12:21:30 UTC 2026
+0.90 1.01 1.09 1/1108 113970
+6301a3fc0a389d6acf588b783fa9a479816ee26a
+cat /proc/loadavg before attempt 2 (load-sess2.txt):
+So 20. Dez 16:06:16 UTC 2026
+0.23 0.67 0.95 1/1121 214177
+6301a3fc0a389d6acf588b783fa9a479816ee26a
+
+== STDOUT attempt 1
+So 20. Dez 12:21:34 UTC 2026
+2026-12-20 12:21:34 UTC pr19 f7b5c16 -> 0d8a35a 
+2026-12-20 13:03:49 UTC pr20 0d8a35a -> 40a405c 
+2026-12-20 13:40:22 UTC pr21 40a405c -> b32e95c 
+2026-12-20 14:12:09 UTC pr22 b32e95c -> 29c3a47 
+2026-12-20 14:41:30 UTC pr23 29c3a47 -> 8375cdf 
+2026-12-20 15:11:52 UTC pr27 bcc6843 -> 87a74d8 
+2026-12-20 15:38:37 UTC pr30 1d95502 -> 5f0f7ee 
+2026-12-20 16:03:15 UTC pr32 b28aaad -> ac57e25 
+pr32 FAILED (exit 1 ), see /tmp/claude-1000/s/995183227617/scratchpad/bench2/ry-sess/pr32/run.log 
+2026-12-20 16:03:22 UTC pr31 ac57e25 -> f628890 
+pr31 FAILED (exit 1 ), see /tmp/claude-1000/s/995183227617/scratchpad/bench2/ry-sess/pr31/run.log 
+2026-12-20 16:03:23 UTC round f7b5c16 -> f628890 
+round FAILED (exit 1 ), see /tmp/claude-1000/s/995183227617/scratchpad/bench2/ry-sess/round/run.log 
+Error in write.table(all, file.path(out, "session.tsv"), sep = "\t", quote = FALSE,  : 
+  Error writing to connection:  No space left on device
+Execution halted
+exit 1
+So 20. Dez 16:03:25 UTC 2026
+
+== STDOUT attempt 2
+So 20. Dez 16:06:19 UTC 2026
+pr19 done earlier, skipped
+pr20 done earlier, skipped
+pr21 done earlier, skipped
+pr22 done earlier, skipped
+pr23 done earlier, skipped
+pr27 done earlier, skipped
+pr30 done earlier, skipped
+2026-12-20 16:06:20 UTC pr32 b28aaad -> ac57e25 
+2026-12-20 16:30:29 UTC pr31 ac57e25 -> f628890 
+2026-12-20 16:54:24 UTC round f7b5c16 -> f628890 
+
+GAIN % (CPU per call, median; + = merge faster). * = results not identical
+                             pr19  pr20   pr21  pr22  pr23  pr27  pr30  pr32
+sicr_full_n1                 +4.9  +7.5*  -1.7  +18.0 -0.5  +0.6  +0.4  -3.2
+sicr_full_n10                +13.2 +15.9* +4.4  -5.2  -1.0  -0.7  +3.5  +7.3
+sicr_series_full_n10         +3.7  -4.5   -10.1 +2.7  +14.3 +7.7  +15.3 +5.8
+sicr_full_n100               +7.9  +14.2* +15.8 +8.7  -1.3  -8.1  +4.5  +6.0
+sicr_noann_n100              +18.5 +24.2* +27.7 +0.7  -1.2  -11.2 +11.4 -8.0
+sicr_full_n100_detailed      +5.8  +13.7* +13.6 +1.7  -1.0  -15.1 -10.2 +4.9
+sicr_full_n1000              +8.3  +16.7* +14.6 +3.1  -1.1  -12.4 -8.8  +7.4
+sicr_noann_n1000             +17.0 +21.0* +24.2 +5.3  -2.5  -6.1  +6.2  -0.3
+sicr_series_full_n100        +2.7  +13.0  +7.1  +18.2 +7.4  +30.7 +15.6 +7.9
+sicr_series_full_n100_detail +5.6  +4.1   -1.6  +4.9  +9.7  +12.6 +7.4  +1.9
+sicr_series_full_n1000       +8.9  +8.8   +6.0  +0.8  +10.1 +30.4 +20.5 +6.0
+sicr_full_n10000             +15.8 +14.7* +13.4 +2.6  -0.4  -0.4  +1.0  +6.6
+                             pr31 round 
+sicr_full_n1                 +0.3 +26.6*
+sicr_full_n10                +1.0 +26.0*
+sicr_series_full_n10         +0.1 +50.2 
+sicr_full_n100               -0.3 +36.5*
+sicr_noann_n100              +2.8 +57.9*
+sicr_full_n100_detailed      +3.0 +31.5*
+sicr_full_n1000              -0.5 +36.7*
+sicr_noann_n1000             +0.4 +56.7*
+sicr_series_full_n100        +1.2 +65.8 
+sicr_series_full_n100_detail +1.6 +41.7 
+sicr_series_full_n1000       -0.1 +63.8 
+sicr_full_n10000             -0.3 +43.0*
+Wrote /tmp/claude-1000/s/995183227617/scratchpad/bench2/ry-sess/session.tsv 
+exit 0
+So 20. Dez 17:25:23 UTC 2026
+
+== session.tsv
+pair	scenario	reps	base_cpu	cand_cpu	gain_pct	nongc_gain_pct	identical
+pr19	sicr_full_n1	23	0.1445652	0.1374783	4.9022171310938	0.811789853619838	TRUE
+pr19	sicr_full_n10	4	0.3875	0.3365	13.1612903225806	10.1492537313433	TRUE
+pr19	sicr_series_full_n10	3	0.6	0.5776667	3.72221666666667	4.83173467055519	TRUE
+pr19	sicr_full_n100	1	2.8	2.579	7.89285714285714	13.6860515959773	TRUE
+pr19	sicr_noann_n100	1	2.072	1.688	18.5328185328185	21.4327657075749	TRUE
+pr19	sicr_full_n100_detailed	1	3.08	2.9	5.84415584415585	13.5499207606973	TRUE
+pr19	sicr_full_n1000	1	27.906	25.595	8.28137318139468	13.8018920903711	TRUE
+pr19	sicr_noann_n1000	1	20.106	16.698	16.9501641301104	20.5884039685726	TRUE
+pr19	sicr_series_full_n100	1	5.738	5.584	2.68386197281284	7.32878443265102	TRUE
+pr19	sicr_series_full_n100_detail	1	6.68	6.309	5.55389221556886	3.30188679245284	TRUE
+pr19	sicr_series_full_n1000	1	43.79	39.897	8.89015757022151	8.26702362360874	TRUE
+pr19	sicr_full_n10000	1	247.436	208.236	15.8424804798008	16.0021143884132	TRUE
+pr20	sicr_full_n1	22	0.1384545	0.1280455	7.5179932757693	5.41984043121326	FALSE
+pr20	sicr_full_n10	6	0.3686667	0.3101667	15.867991332008	11.8364384974352	FALSE
+pr20	sicr_series_full_n10	3	0.595	0.6216667	-4.48179831932773	8.6642336339561	TRUE
+pr20	sicr_full_n100	1	2.572	2.208	14.1524105754277	13.8281647178444	FALSE
+pr20	sicr_noann_n100	1	1.693	1.284	24.1582988777318	19.7456993268512	FALSE
+pr20	sicr_full_n100_detailed	1	2.852	2.462	13.6746143057503	13.3090246125798	FALSE
+pr20	sicr_full_n1000	1	25.657	21.378	16.6777097868028	13.8029438269751	FALSE
+pr20	sicr_noann_n1000	1	16.698	13.19	21.0085040124566	19.1039607531924	FALSE
+pr20	sicr_series_full_n100	1	5.527	4.81	12.9726795730053	7.49104929771413	TRUE
+pr20	sicr_series_full_n100_detail	1	6.297	6.036	4.14483087184374	3.85799673972107	TRUE
+pr20	sicr_series_full_n1000	1	39.808	36.307	8.79471463022508	7.69251597530597	TRUE
+pr20	sicr_full_n10000	1	207.633	177.04	14.7341703871735	12.9271729194968	FALSE
+pr21	sicr_full_n1	24	0.1254167	0.1275	-1.66110254854419	-3.12035457213073	TRUE
+pr21	sicr_full_n10	6	0.311	0.2973333	4.39443729903536	10.4404859900535	TRUE
+pr21	sicr_series_full_n10	3	0.5123333	0.5643333	-10.1496428204062	5.19999051999906	TRUE
+pr21	sicr_full_n100	1	2.129	1.793	15.7820573038985	13.3610451306413	TRUE
+pr21	sicr_noann_n100	2	1.4095	1.0195	27.6693863072011	24.2914979757085	TRUE
+pr21	sicr_full_n100_detailed	1	2.468	2.132	13.614262560778	11.7986366019927	TRUE
+pr21	sicr_full_n1000	1	21.169	18.075	14.6157116538334	13.0647985989492	TRUE
+pr21	sicr_noann_n1000	1	13.108	9.93	24.2447360390601	23.7541677930972	TRUE
+pr21	sicr_series_full_n100	1	5.105	4.742	7.11067580803135	6.44391408114559	TRUE
+pr21	sicr_series_full_n100_detail	1	5.86	5.952	-1.56996587030716	4.08281733746129	TRUE
+pr21	sicr_series_full_n1000	1	36.416	34.241	5.97264938488575	6.27126598615511	TRUE
+pr21	sicr_full_n10000	1	175.698	152.218	13.3638402258421	13.700935562477	TRUE
+pr22	sicr_full_n1	24	0.12725	0.1043333	18.0091944990177	3.7437062634989	TRUE
+pr22	sicr_full_n10	7	0.2952857	0.3107143	-5.22497364416903	0.856015697434354	TRUE
+pr22	sicr_series_full_n10	4	0.5075	0.49375	2.70935960591132	-0.796812749004006	TRUE
+pr22	sicr_full_n100	1	1.928	1.761	8.66182572614108	2.53424657534246	TRUE
+pr22	sicr_noann_n100	2	1.0245	1.0175	0.683260126891161	4.01653868871826	TRUE
+pr22	sicr_full_n100_detailed	1	2.12	2.084	1.69811320754717	1.19617224880383	TRUE
+pr22	sicr_full_n1000	1	17.93	17.376	3.08979364194087	1.73005721979131	TRUE
+pr22	sicr_noann_n1000	1	9.821	9.299	5.31514102433561	4.03598058941887	TRUE
+pr22	sicr_series_full_n100	1	4.883	3.994	18.2060208887979	0.192061459667103	TRUE
+pr22	sicr_series_full_n100_detail	1	5.73	5.448	4.92146596858639	2.42979486158137	TRUE
+pr22	sicr_series_full_n1000	1	34.223	33.957	0.777255062384941	0.78930059197545	TRUE
+pr22	sicr_full_n10000	1	153.348	149.318	2.62800949474398	2.49370192469183	TRUE
+pr23	sicr_full_n1	22	0.1049091	0.1054545	-0.519878637792148	-1.3979223754784	TRUE
+pr23	sicr_full_n10	8	0.292625	0.2955	-0.98248611704399	-1.30763936682723	TRUE
+pr23	sicr_series_full_n10	3	0.5116667	0.4386667	14.2671000477459	11.2310823393266	TRUE
+pr23	sicr_full_n100	1	1.757	1.78	-1.30904951622084	-1.056338028169	TRUE
+pr23	sicr_noann_n100	2	1.021	1.0335	-1.22428991185115	-0.369913686806389	TRUE
+pr23	sicr_full_n100_detailed	1	2.076	2.096	-0.96339113680155	-0.364963503649651	TRUE
+pr23	sicr_full_n1000	1	17.433	17.623	-1.08988699592727	-0.254243111385977	TRUE
+pr23	sicr_noann_n1000	1	9.359	9.593	-2.50026712255582	-0.296406076324551	TRUE
+pr23	sicr_series_full_n100	1	4.054	3.755	7.37543167242231	11.4927768860353	TRUE
+pr23	sicr_series_full_n100_detail	1	5.47	4.939	9.70749542961609	8.67533522958146	TRUE
+pr23	sicr_series_full_n1000	1	34.124	30.689	10.066229047005	9.95978383812995	TRUE
+pr23	sicr_full_n10000	1	148.883	149.527	-0.432554421928621	-0.420191297617056	TRUE
+pr27	sicr_full_n1	23	0.1036957	0.103087	0.587006018571656	0.627055871024196	TRUE
+pr27	sicr_full_n10	6	0.3235	0.3258333	-0.721267387944358	-1.48977653631284	TRUE
+pr27	sicr_series_full_n10	4	0.39775	0.367	7.73098680075425	23.1514084507042	TRUE
+pr27	sicr_full_n100	1	1.823	1.97	-8.06363137685135	0	TRUE
+pr27	sicr_noann_n100	2	0.989	1.0995	-11.1729019211324	0	TRUE
+pr27	sicr_full_n100_detailed	1	2.079	2.393	-15.1034151034151	0.0606428138265835	TRUE
+pr27	sicr_full_n1000	1	17.382	19.531	-12.363364399954	-0.143766687204749	TRUE
+pr27	sicr_noann_n1000	1	9.396	9.966	-6.06641123882501	-0.209179278946725	TRUE
+pr27	sicr_series_full_n100	1	3.661	2.537	30.7019939907129	25.3419726421886	TRUE
+pr27	sicr_series_full_n100_detail	1	4.936	4.316	12.5607779578606	18.040780141844	TRUE
+pr27	sicr_series_full_n1000	1	30.501	21.22	30.428510540638	28.3008942661757	TRUE
+pr27	sicr_full_n10000	1	149.259	149.906	-0.433474698343161	0.0723833421801601	TRUE
+pr30	sicr_full_n1	18	0.1103333	0.1099444	0.352477447878385	-0.302730825670317	TRUE
+pr30	sicr_full_n10	8	0.31975	0.308625	3.47928068803753	0.206185567010297	TRUE
+pr30	sicr_series_full_n10	6	0.3743333	0.3171667	15.2715774952429	17.5766817616577	TRUE
+pr30	sicr_full_n100	1	1.972	1.883	4.5131845841785	0.697836706210764	TRUE
+pr30	sicr_noann_n100	2	1.0885	0.964	11.437758383096	7.5925925925926	TRUE
+pr30	sicr_full_n100_detailed	1	2.023	2.23	-10.2323282254078	0.663449939686378	TRUE
+pr30	sicr_full_n1000	1	17.505	19.038	-8.75749785775493	0.479879344621914	TRUE
+pr30	sicr_noann_n1000	1	9.367	8.783	6.23465357104731	7.97280593325094	TRUE
+pr30	sicr_series_full_n100	1	2.464	2.08	15.5844155844156	17.4776564051638	TRUE
+pr30	sicr_series_full_n100_detail	1	4.388	4.065	7.3609845031905	9.87523228032916	TRUE
+pr30	sicr_series_full_n1000	1	21.04	16.718	20.541825095057	20.7152695789059	TRUE
+pr30	sicr_full_n10000	1	149.465	147.909	1.04104639882248	0.899382451680641	TRUE
+pr32	sicr_full_n1	19	0.1082632	0.1117368	-3.20847711872547	1.12898881288696	TRUE
+pr32	sicr_full_n10	7	0.2981429	0.2764286	7.28318534501408	4.39640498628534	TRUE
+pr32	sicr_series_full_n10	8	0.30075	0.283375	5.77722360764755	4.28954423592494	TRUE
+pr32	sicr_full_n100	1	1.938	1.821	6.03715170278638	7.07714083510262	TRUE
+pr32	sicr_noann_n100	2	0.9305	1.0045	-7.95271359484149	0.666222518321125	TRUE
+pr32	sicr_full_n100_detailed	1	2.218	2.109	4.91433724075744	6.21951219512196	TRUE
+pr32	sicr_full_n1000	1	18.849	17.461	7.36378587723487	7.41303147432356	TRUE
+pr32	sicr_noann_n1000	1	8.671	8.694	-0.265251989389936	0.403171616718179	TRUE
+pr32	sicr_series_full_n100	1	2.122	1.955	7.86993402450518	3.98257622899811	TRUE
+pr32	sicr_series_full_n100_detail	1	3.905	3.83	1.92061459667093	2.15151515151515	TRUE
+pr32	sicr_series_full_n1000	1	16.899	15.891	5.96484999112374	5.72361530404782	TRUE
+pr32	sicr_full_n10000	1	147.513	137.731	6.63127995498702	6.80036335685837	TRUE
+pr31	sicr_full_n1	26	0.1021154	0.1017692	0.339028197509872	0.0692373491595677	TRUE
+pr31	sicr_full_n10	8	0.305875	0.30275	1.02165917449938	0.731528895391365	TRUE
+pr31	sicr_series_full_n10	8	0.291375	0.291	0.128700128700132	0.280701754385981	TRUE
+pr31	sicr_full_n100	1	1.763	1.769	-0.34032898468519	-0.761614623000773	TRUE
+pr31	sicr_noann_n100	2	0.998	0.97	2.80561122244489	0.334001336005341	TRUE
+pr31	sicr_full_n100_detailed	1	2.173	2.107	3.03727565577542	0.389610389610373	TRUE
+pr31	sicr_full_n1000	1	17.628	17.724	-0.544588155207615	0.0818087163468872	TRUE
+pr31	sicr_noann_n1000	1	8.871	8.838	0.37199864727766	-0.364175883463713	TRUE
+pr31	sicr_series_full_n100	1	1.971	1.948	1.16692034500254	0.58708414872799	TRUE
+pr31	sicr_series_full_n100_detail	1	3.959	3.896	1.59131093710534	1.60714285714286	TRUE
+pr31	sicr_series_full_n1000	1	15.924	15.943	-0.119316754584275	0.058885108610307	TRUE
+pr31	sicr_full_n10000	1	137.091	137.451	-0.262599295358545	-0.1649605676451	TRUE
+round	sicr_full_n1	23	0.1405652	0.1032174	26.5697341874091	0.156904963900872	FALSE
+round	sicr_full_n10	4	0.38475	0.28475	25.9909031838856	35.0806451612903	FALSE
+round	sicr_series_full_n10	3	0.5913333	0.2946667	50.1691009114488	56.2774401863529	TRUE
+round	sicr_full_n100	1	2.78	1.764	36.5467625899281	42.1029476462824	FALSE
+round	sicr_noann_n100	1	2.057	0.866	57.8998541565386	58.6350148367952	FALSE
+round	sicr_full_n100_detailed	1	3.065	2.099	31.5171288743882	38.8089528377298	FALSE
+round	sicr_full_n1000	1	27.773	17.579	36.7047132106722	41.6456795484151	FALSE
+round	sicr_noann_n1000	1	20.009	8.661	56.7144784846819	57.1807437301816	FALSE
+round	sicr_series_full_n100	1	5.705	1.951	65.8019281332165	61.4405701196233	TRUE
+round	sicr_series_full_n100_detail	1	6.65	3.874	41.7443609022556	42.6563598032326	TRUE
+round	sicr_series_full_n1000	1	43.749	15.841	63.7911723696542	62.3537286790956	TRUE
+round	sicr_full_n10000	1	241.052	137.376	43.0098070125948	42.1658585753263	FALSE
+
+== pr19 run.log (from IDENTICAL:)
+IDENTICAL: sicr_full_n1=TRUE sicr_full_n10=TRUE sicr_series_full_n10=TRUE sicr_full_n100=TRUE sicr_noann_n100=TRUE sicr_full_n100_detailed=TRUE sicr_full_n1000=TRUE sicr_noann_n1000=TRUE sicr_series_full_n100=TRUE sicr_series_full_n100_detail=TRUE sicr_series_full_n1000=TRUE sicr_full_n10000=TRUE 
+SUMMARY (median CPU seconds per call; gain = 1 - cand/base; nonGC = cpu - gc; reps = calls per timing)
+sicr_full_n1                   cpu base   0.1446 cand   0.1375 gain   +4.9 % | nonGC base   0.0589 cand   0.0584 gain   +0.8 % | reps 23
+sicr_full_n10                  cpu base   0.3875 cand   0.3365 gain  +13.2 % | nonGC base   0.2512 cand   0.2258 gain  +10.1 % | reps 4
+sicr_series_full_n10           cpu base   0.6000 cand   0.5777 gain   +3.7 % | nonGC base   0.3863 cand   0.3677 gain   +4.8 % | reps 3
+sicr_full_n100                 cpu base   2.8000 cand   2.5790 gain   +7.9 % | nonGC base   2.2870 cand   1.9740 gain  +13.7 % | reps 1
+sicr_noann_n100                cpu base   2.0720 cand   1.6880 gain  +18.5 % | nonGC base   1.7030 cand   1.3380 gain  +21.4 % | reps 1
+sicr_full_n100_detailed        cpu base   3.0800 cand   2.9000 gain   +5.8 % | nonGC base   2.5240 cand   2.1820 gain  +13.5 % | reps 1
+sicr_full_n1000                cpu base  27.9060 cand  25.5950 gain   +8.3 % | nonGC base  23.1490 cand  19.9540 gain  +13.8 % | reps 1
+sicr_noann_n1000               cpu base  20.1060 cand  16.6980 gain  +17.0 % | nonGC base  17.4370 cand  13.8470 gain  +20.6 % | reps 1
+sicr_series_full_n100          cpu base   5.7380 cand   5.5840 gain   +2.7 % | nonGC base   3.9570 cand   3.6670 gain   +7.3 % | reps 1
+sicr_series_full_n100_detail   cpu base   6.6800 cand   6.3090 gain   +5.6 % | nonGC base   5.7240 cand   5.5350 gain   +3.3 % | reps 1
+sicr_series_full_n1000         cpu base  43.7900 cand  39.8970 gain   +8.9 % | nonGC base  40.3410 cand  37.0060 gain   +8.3 % | reps 1
+sicr_full_n10000               cpu base 247.4360 cand 208.2360 gain  +15.8 % | nonGC base 236.4750 cand 198.6340 gain  +16.0 % | reps 1
+LOAD GATE: limit 0.25 cores; other processes during a timed scenario: median 0.203, max 0.249; re-runs 15; still above the limit after 3 re-runs: 0
+Wrote /tmp/claude-1000/s/995183227617/scratchpad/bench2/ry-sess/pr19/result.json 
+
+== pr20 run.log (from IDENTICAL:)
+IDENTICAL: sicr_full_n1=FALSE sicr_full_n10=FALSE sicr_series_full_n10=TRUE sicr_full_n100=FALSE sicr_noann_n100=FALSE sicr_full_n100_detailed=FALSE sicr_full_n1000=FALSE sicr_noann_n1000=FALSE sicr_series_full_n100=TRUE sicr_series_full_n100_detail=TRUE sicr_series_full_n1000=TRUE sicr_full_n10000=FALSE 
+SUMMARY (median CPU seconds per call; gain = 1 - cand/base; nonGC = cpu - gc; reps = calls per timing)
+sicr_full_n1                   cpu base   0.1385 cand   0.1280 gain   +7.5 % | nonGC base   0.0595 cand   0.0563 gain   +5.4 % | reps 22
+sicr_full_n10                  cpu base   0.3687 cand   0.3102 gain  +15.9 % | nonGC base   0.2323 cand   0.2048 gain  +11.8 % | reps 6
+sicr_series_full_n10           cpu base   0.5950 cand   0.6217 gain   -4.5 % | nonGC base   0.3693 cand   0.3373 gain   +8.7 % | reps 3
+sicr_full_n100                 cpu base   2.5720 cand   2.2080 gain  +14.2 % | nonGC base   1.9670 cand   1.6950 gain  +13.8 % | reps 1
+sicr_noann_n100                cpu base   1.6930 cand   1.2840 gain  +24.2 % | nonGC base   1.3370 cand   1.0730 gain  +19.7 % | reps 1
+sicr_full_n100_detailed        cpu base   2.8520 cand   2.4620 gain  +13.7 % | nonGC base   2.1940 cand   1.9020 gain  +13.3 % | reps 1
+sicr_full_n1000                cpu base  25.6570 cand  21.3780 gain  +16.7 % | nonGC base  19.9740 cand  17.2170 gain  +13.8 % | reps 1
+sicr_noann_n1000               cpu base  16.6980 cand  13.1900 gain  +21.0 % | nonGC base  13.8610 cand  11.2130 gain  +19.1 % | reps 1
+sicr_series_full_n100          cpu base   5.5270 cand   4.8100 gain  +13.0 % | nonGC base   3.6310 cand   3.3590 gain   +7.5 % | reps 1
+sicr_series_full_n100_detail   cpu base   6.2970 cand   6.0360 gain   +4.1 % | nonGC base   5.5210 cand   5.3080 gain   +3.9 % | reps 1
+sicr_series_full_n1000         cpu base  39.8080 cand  36.3070 gain   +8.8 % | nonGC base  36.9320 cand  34.0910 gain   +7.7 % | reps 1
+sicr_full_n10000               cpu base 207.6330 cand 177.0400 gain  +14.7 % | nonGC base 198.0170 cand 172.4190 gain  +12.9 % | reps 1
+LOAD GATE: limit 0.25 cores; other processes during a timed scenario: median 0.189, max 0.248; re-runs 10; still above the limit after 3 re-runs: 0
+Wrote /tmp/claude-1000/s/995183227617/scratchpad/bench2/ry-sess/pr20/result.json 
+
+== pr21 run.log (from IDENTICAL:)
+IDENTICAL: sicr_full_n1=TRUE sicr_full_n10=TRUE sicr_series_full_n10=TRUE sicr_full_n100=TRUE sicr_noann_n100=TRUE sicr_full_n100_detailed=TRUE sicr_full_n1000=TRUE sicr_noann_n1000=TRUE sicr_series_full_n100=TRUE sicr_series_full_n100_detail=TRUE sicr_series_full_n1000=TRUE sicr_full_n10000=TRUE 
+SUMMARY (median CPU seconds per call; gain = 1 - cand/base; nonGC = cpu - gc; reps = calls per timing)
+sicr_full_n1                   cpu base   0.1254 cand   0.1275 gain   -1.7 % | nonGC base   0.0561 cand   0.0578 gain   -3.1 % | reps 24
+sicr_full_n10                  cpu base   0.3110 cand   0.2973 gain   +4.4 % | nonGC base   0.2043 cand   0.1830 gain  +10.4 % | reps 6
+sicr_series_full_n10           cpu base   0.5123 cand   0.5643 gain  -10.1 % | nonGC base   0.3333 cand   0.3160 gain   +5.2 % | reps 3
+sicr_full_n100                 cpu base   2.1290 cand   1.7930 gain  +15.8 % | nonGC base   1.6840 cand   1.4590 gain  +13.4 % | reps 1
+sicr_noann_n100                cpu base   1.4095 cand   1.0195 gain  +27.7 % | nonGC base   1.1115 cand   0.8415 gain  +24.3 % | reps 2
+sicr_full_n100_detailed        cpu base   2.4680 cand   2.1320 gain  +13.6 % | nonGC base   1.9070 cand   1.6820 gain  +11.8 % | reps 1
+sicr_full_n1000                cpu base  21.1690 cand  18.0750 gain  +14.6 % | nonGC base  17.1300 cand  14.8920 gain  +13.1 % | reps 1
+sicr_noann_n1000               cpu base  13.1080 cand   9.9300 gain  +24.2 % | nonGC base  11.0970 cand   8.4610 gain  +23.8 % | reps 1
+sicr_series_full_n100          cpu base   5.1050 cand   4.7420 gain   +7.1 % | nonGC base   3.3520 cand   3.1360 gain   +6.4 % | reps 1
+sicr_series_full_n100_detail   cpu base   5.8600 cand   5.9520 gain   -1.6 % | nonGC base   5.1680 cand   4.9570 gain   +4.1 % | reps 1
+sicr_series_full_n1000         cpu base  36.4160 cand  34.2410 gain   +6.0 % | nonGC base  34.0920 cand  31.9540 gain   +6.3 % | reps 1
+sicr_full_n10000               cpu base 175.6980 cand 152.2180 gain  +13.4 % | nonGC base 171.1270 cand 147.6810 gain  +13.7 % | reps 1
+LOAD GATE: limit 0.25 cores; other processes during a timed scenario: median 0.152, max 0.223; re-runs 2; still above the limit after 3 re-runs: 0
+Wrote /tmp/claude-1000/s/995183227617/scratchpad/bench2/ry-sess/pr21/result.json 
+
+== pr22 run.log (from IDENTICAL:)
+IDENTICAL: sicr_full_n1=TRUE sicr_full_n10=TRUE sicr_series_full_n10=TRUE sicr_full_n100=TRUE sicr_noann_n100=TRUE sicr_full_n100_detailed=TRUE sicr_full_n1000=TRUE sicr_noann_n1000=TRUE sicr_series_full_n100=TRUE sicr_series_full_n100_detail=TRUE sicr_series_full_n1000=TRUE sicr_full_n10000=TRUE 
+SUMMARY (median CPU seconds per call; gain = 1 - cand/base; nonGC = cpu - gc; reps = calls per timing)
+sicr_full_n1                   cpu base   0.1273 cand   0.1043 gain  +18.0 % | nonGC base   0.0579 cand   0.0557 gain   +3.7 % | reps 24
+sicr_full_n10                  cpu base   0.2953 cand   0.3107 gain   -5.2 % | nonGC base   0.1836 cand   0.1820 gain   +0.9 % | reps 7
+sicr_series_full_n10           cpu base   0.5075 cand   0.4938 gain   +2.7 % | nonGC base   0.3137 cand   0.3163 gain   -0.8 % | reps 4
+sicr_full_n100                 cpu base   1.9280 cand   1.7610 gain   +8.7 % | nonGC base   1.4600 cand   1.4230 gain   +2.5 % | reps 1
+sicr_noann_n100                cpu base   1.0245 cand   1.0175 gain   +0.7 % | nonGC base   0.8465 cand   0.8125 gain   +4.0 % | reps 2
+sicr_full_n100_detailed        cpu base   2.1200 cand   2.0840 gain   +1.7 % | nonGC base   1.6720 cand   1.6520 gain   +1.2 % | reps 1
+sicr_full_n1000                cpu base  17.9300 cand  17.3760 gain   +3.1 % | nonGC base  14.8550 cand  14.5980 gain   +1.7 % | reps 1
+sicr_noann_n1000               cpu base   9.8210 cand   9.2990 gain   +5.3 % | nonGC base   8.4490 cand   8.1080 gain   +4.0 % | reps 1
+sicr_series_full_n100          cpu base   4.8830 cand   3.9940 gain  +18.2 % | nonGC base   3.1240 cand   3.1180 gain   +0.2 % | reps 1
+sicr_series_full_n100_detail   cpu base   5.7300 cand   5.4480 gain   +4.9 % | nonGC base   5.0210 cand   4.8990 gain   +2.4 % | reps 1
+sicr_series_full_n1000         cpu base  34.2230 cand  33.9570 gain   +0.8 % | nonGC base  31.9270 cand  31.6750 gain   +0.8 % | reps 1
+sicr_full_n10000               cpu base 153.3480 cand 149.3180 gain   +2.6 % | nonGC base 148.8550 cand 145.1430 gain   +2.5 % | reps 1
+LOAD GATE: limit 0.25 cores; other processes during a timed scenario: median 0.157, max 0.232; re-runs 1; still above the limit after 3 re-runs: 0
+Wrote /tmp/claude-1000/s/995183227617/scratchpad/bench2/ry-sess/pr22/result.json 
+
+== pr23 run.log (from IDENTICAL:)
+IDENTICAL: sicr_full_n1=TRUE sicr_full_n10=TRUE sicr_series_full_n10=TRUE sicr_full_n100=TRUE sicr_noann_n100=TRUE sicr_full_n100_detailed=TRUE sicr_full_n1000=TRUE sicr_noann_n1000=TRUE sicr_series_full_n100=TRUE sicr_series_full_n100_detail=TRUE sicr_series_full_n1000=TRUE sicr_full_n10000=TRUE 
+SUMMARY (median CPU seconds per call; gain = 1 - cand/base; nonGC = cpu - gc; reps = calls per timing)
+sicr_full_n1                   cpu base   0.1049 cand   0.1055 gain   -0.5 % | nonGC base   0.0553 cand   0.0560 gain   -1.4 % | reps 22
+sicr_full_n10                  cpu base   0.2926 cand   0.2955 gain   -1.0 % | nonGC base   0.1816 cand   0.1840 gain   -1.3 % | reps 8
+sicr_series_full_n10           cpu base   0.5117 cand   0.4387 gain  +14.3 % | nonGC base   0.3087 cand   0.2740 gain  +11.2 % | reps 3
+sicr_full_n100                 cpu base   1.7570 cand   1.7800 gain   -1.3 % | nonGC base   1.4200 cand   1.4350 gain   -1.1 % | reps 1
+sicr_noann_n100                cpu base   1.0210 cand   1.0335 gain   -1.2 % | nonGC base   0.8110 cand   0.8140 gain   -0.4 % | reps 2
+sicr_full_n100_detailed        cpu base   2.0760 cand   2.0960 gain   -1.0 % | nonGC base   1.6440 cand   1.6500 gain   -0.4 % | reps 1
+sicr_full_n1000                cpu base  17.4330 cand  17.6230 gain   -1.1 % | nonGC base  14.5530 cand  14.5900 gain   -0.3 % | reps 1
+sicr_noann_n1000               cpu base   9.3590 cand   9.5930 gain   -2.5 % | nonGC base   8.0970 cand   8.1210 gain   -0.3 % | reps 1
+sicr_series_full_n100          cpu base   4.0540 cand   3.7550 gain   +7.4 % | nonGC base   3.1150 cand   2.7570 gain  +11.5 % | reps 1
+sicr_series_full_n100_detail   cpu base   5.4700 cand   4.9390 gain   +9.7 % | nonGC base   4.9220 cand   4.4950 gain   +8.7 % | reps 1
+sicr_series_full_n1000         cpu base  34.1240 cand  30.6890 gain  +10.1 % | nonGC base  31.8280 cand  28.6580 gain  +10.0 % | reps 1
+sicr_full_n10000               cpu base 148.8830 cand 149.5270 gain   -0.4 % | nonGC base 144.6960 cand 145.3040 gain   -0.4 % | reps 1
+LOAD GATE: limit 0.25 cores; other processes during a timed scenario: median 0.159, max 0.238; re-runs 5; still above the limit after 3 re-runs: 0
+Wrote /tmp/claude-1000/s/995183227617/scratchpad/bench2/ry-sess/pr23/result.json 
+
+== pr27 run.log (from IDENTICAL:)
+IDENTICAL: sicr_full_n1=TRUE sicr_full_n10=TRUE sicr_series_full_n10=TRUE sicr_full_n100=TRUE sicr_noann_n100=TRUE sicr_full_n100_detailed=TRUE sicr_full_n1000=TRUE sicr_noann_n1000=TRUE sicr_series_full_n100=TRUE sicr_series_full_n100_detail=TRUE sicr_series_full_n1000=TRUE sicr_full_n10000=TRUE 
+SUMMARY (median CPU seconds per call; gain = 1 - cand/base; nonGC = cpu - gc; reps = calls per timing)
+sicr_full_n1                   cpu base   0.1037 cand   0.1031 gain   +0.6 % | nonGC base   0.0555 cand   0.0551 gain   +0.6 % | reps 23
+sicr_full_n10                  cpu base   0.3235 cand   0.3258 gain   -0.7 % | nonGC base   0.1790 cand   0.1817 gain   -1.5 % | reps 6
+sicr_series_full_n10           cpu base   0.3977 cand   0.3670 gain   +7.7 % | nonGC base   0.2840 cand   0.2183 gain  +23.2 % | reps 4
+sicr_full_n100                 cpu base   1.8230 cand   1.9700 gain   -8.1 % | nonGC base   1.4290 cand   1.4290 gain   +0.0 % | reps 1
+sicr_noann_n100                cpu base   0.9890 cand   1.0995 gain  -11.2 % | nonGC base   0.8155 cand   0.8155 gain   +0.0 % | reps 2
+sicr_full_n100_detailed        cpu base   2.0790 cand   2.3930 gain  -15.1 % | nonGC base   1.6490 cand   1.6480 gain   +0.1 % | reps 1
+sicr_full_n1000                cpu base  17.3820 cand  19.5310 gain  -12.4 % | nonGC base  14.6070 cand  14.6280 gain   -0.1 % | reps 1
+sicr_noann_n1000               cpu base   9.3960 cand   9.9660 gain   -6.1 % | nonGC base   8.1270 cand   8.1440 gain   -0.2 % | reps 1
+sicr_series_full_n100          cpu base   3.6610 cand   2.5370 gain  +30.7 % | nonGC base   2.7780 cand   2.0740 gain  +25.3 % | reps 1
+sicr_series_full_n100_detail   cpu base   4.9360 cand   4.3160 gain  +12.6 % | nonGC base   4.5120 cand   3.6980 gain  +18.0 % | reps 1
+sicr_series_full_n1000         cpu base  30.5010 cand  21.2200 gain  +30.4 % | nonGC base  28.5150 cand  20.4450 gain  +28.3 % | reps 1
+sicr_full_n10000               cpu base 149.2590 cand 149.9060 gain   -0.4 % | nonGC base 145.0610 cand 144.9560 gain   +0.1 % | reps 1
+LOAD GATE: limit 0.25 cores; other processes during a timed scenario: median 0.160, max 0.243; re-runs 1; still above the limit after 3 re-runs: 0
+Wrote /tmp/claude-1000/s/995183227617/scratchpad/bench2/ry-sess/pr27/result.json 
+
+== pr30 run.log (from IDENTICAL:)
+IDENTICAL: sicr_full_n1=TRUE sicr_full_n10=TRUE sicr_series_full_n10=TRUE sicr_full_n100=TRUE sicr_noann_n100=TRUE sicr_full_n100_detailed=TRUE sicr_full_n1000=TRUE sicr_noann_n1000=TRUE sicr_series_full_n100=TRUE sicr_series_full_n100_detail=TRUE sicr_series_full_n1000=TRUE sicr_full_n10000=TRUE 
+SUMMARY (median CPU seconds per call; gain = 1 - cand/base; nonGC = cpu - gc; reps = calls per timing)
+sicr_full_n1                   cpu base   0.1103 cand   0.1099 gain   +0.4 % | nonGC base   0.0551 cand   0.0552 gain   -0.3 % | reps 18
+sicr_full_n10                  cpu base   0.3197 cand   0.3086 gain   +3.5 % | nonGC base   0.1819 cand   0.1815 gain   +0.2 % | reps 8
+sicr_series_full_n10           cpu base   0.3743 cand   0.3172 gain  +15.3 % | nonGC base   0.2228 cand   0.1837 gain  +17.6 % | reps 6
+sicr_full_n100                 cpu base   1.9720 cand   1.8830 gain   +4.5 % | nonGC base   1.4330 cand   1.4230 gain   +0.7 % | reps 1
+sicr_noann_n100                cpu base   1.0885 cand   0.9640 gain  +11.4 % | nonGC base   0.8100 cand   0.7485 gain   +7.6 % | reps 2
+sicr_full_n100_detailed        cpu base   2.0230 cand   2.2300 gain  -10.2 % | nonGC base   1.6580 cand   1.6470 gain   +0.7 % | reps 1
+sicr_full_n1000                cpu base  17.5050 cand  19.0380 gain   -8.8 % | nonGC base  14.5870 cand  14.5170 gain   +0.5 % | reps 1
+sicr_noann_n1000               cpu base   9.3670 cand   8.7830 gain   +6.2 % | nonGC base   8.0900 cand   7.4450 gain   +8.0 % | reps 1
+sicr_series_full_n100          cpu base   2.4640 cand   2.0800 gain  +15.6 % | nonGC base   2.0140 cand   1.6620 gain  +17.5 % | reps 1
+sicr_series_full_n100_detail   cpu base   4.3880 cand   4.0650 gain   +7.4 % | nonGC base   3.7670 cand   3.3950 gain   +9.9 % | reps 1
+sicr_series_full_n1000         cpu base  21.0400 cand  16.7180 gain  +20.5 % | nonGC base  20.3280 cand  16.1170 gain  +20.7 % | reps 1
+sicr_full_n10000               cpu base 149.4650 cand 147.9090 gain   +1.0 % | nonGC base 144.7660 cand 143.4640 gain   +0.9 % | reps 1
+LOAD GATE: limit 0.25 cores; other processes during a timed scenario: median 0.164, max 0.248; re-runs 1; still above the limit after 3 re-runs: 0
+Wrote /tmp/claude-1000/s/995183227617/scratchpad/bench2/ry-sess/pr30/result.json 
+
+== pr32 run.log (from IDENTICAL:)
+IDENTICAL: sicr_full_n1=TRUE sicr_full_n10=TRUE sicr_series_full_n10=TRUE sicr_full_n100=TRUE sicr_noann_n100=TRUE sicr_full_n100_detailed=TRUE sicr_full_n1000=TRUE sicr_noann_n1000=TRUE sicr_series_full_n100=TRUE sicr_series_full_n100_detail=TRUE sicr_series_full_n1000=TRUE sicr_full_n10000=TRUE 
+SUMMARY (median CPU seconds per call; gain = 1 - cand/base; nonGC = cpu - gc; reps = calls per timing)
+sicr_full_n1                   cpu base   0.1083 cand   0.1117 gain   -3.2 % | nonGC base   0.0559 cand   0.0553 gain   +1.1 % | reps 19
+sicr_full_n10                  cpu base   0.2981 cand   0.2764 gain   +7.3 % | nonGC base   0.1787 cand   0.1709 gain   +4.4 % | reps 7
+sicr_series_full_n10           cpu base   0.3008 cand   0.2834 gain   +5.8 % | nonGC base   0.1865 cand   0.1785 gain   +4.3 % | reps 8
+sicr_full_n100                 cpu base   1.9380 cand   1.8210 gain   +6.0 % | nonGC base   1.4130 cand   1.3130 gain   +7.1 % | reps 1
+sicr_noann_n100                cpu base   0.9305 cand   1.0045 gain   -8.0 % | nonGC base   0.7505 cand   0.7455 gain   +0.7 % | reps 2
+sicr_full_n100_detailed        cpu base   2.2180 cand   2.1090 gain   +4.9 % | nonGC base   1.6400 cand   1.5380 gain   +6.2 % | reps 1
+sicr_full_n1000                cpu base  18.8490 cand  17.4610 gain   +7.4 % | nonGC base  14.4880 cand  13.4140 gain   +7.4 % | reps 1
+sicr_noann_n1000               cpu base   8.6710 cand   8.6940 gain   -0.3 % | nonGC base   7.4410 cand   7.4110 gain   +0.4 % | reps 1
+sicr_series_full_n100          cpu base   2.1220 cand   1.9550 gain   +7.9 % | nonGC base   1.6070 cand   1.5430 gain   +4.0 % | reps 1
+sicr_series_full_n100_detail   cpu base   3.9050 cand   3.8300 gain   +1.9 % | nonGC base   3.3000 cand   3.2290 gain   +2.2 % | reps 1
+sicr_series_full_n1000         cpu base  16.8990 cand  15.8910 gain   +6.0 % | nonGC base  16.2310 cand  15.3020 gain   +5.7 % | reps 1
+sicr_full_n10000               cpu base 147.5130 cand 137.7310 gain   +6.6 % | nonGC base 143.1100 cand 133.3780 gain   +6.8 % | reps 1
+LOAD GATE: limit 0.25 cores; other processes during a timed scenario: median 0.167, max 0.244; re-runs 3; still above the limit after 3 re-runs: 0
+Wrote /tmp/claude-1000/s/995183227617/scratchpad/bench2/ry-sess/pr32/result.json 
+
+== pr31 run.log (from IDENTICAL:)
+IDENTICAL: sicr_full_n1=TRUE sicr_full_n10=TRUE sicr_series_full_n10=TRUE sicr_full_n100=TRUE sicr_noann_n100=TRUE sicr_full_n100_detailed=TRUE sicr_full_n1000=TRUE sicr_noann_n1000=TRUE sicr_series_full_n100=TRUE sicr_series_full_n100_detail=TRUE sicr_series_full_n1000=TRUE sicr_full_n10000=TRUE 
+SUMMARY (median CPU seconds per call; gain = 1 - cand/base; nonGC = cpu - gc; reps = calls per timing)
+sicr_full_n1                   cpu base   0.1021 cand   0.1018 gain   +0.3 % | nonGC base   0.0556 cand   0.0555 gain   +0.1 % | reps 26
+sicr_full_n10                  cpu base   0.3059 cand   0.3028 gain   +1.0 % | nonGC base   0.1709 cand   0.1696 gain   +0.7 % | reps 8
+sicr_series_full_n10           cpu base   0.2914 cand   0.2910 gain   +0.1 % | nonGC base   0.1781 cand   0.1776 gain   +0.3 % | reps 8
+sicr_full_n100                 cpu base   1.7630 cand   1.7690 gain   -0.3 % | nonGC base   1.3130 cand   1.3230 gain   -0.8 % | reps 1
+sicr_noann_n100                cpu base   0.9980 cand   0.9700 gain   +2.8 % | nonGC base   0.7485 cand   0.7460 gain   +0.3 % | reps 2
+sicr_full_n100_detailed        cpu base   2.1730 cand   2.1070 gain   +3.0 % | nonGC base   1.5400 cand   1.5340 gain   +0.4 % | reps 1
+sicr_full_n1000                cpu base  17.6280 cand  17.7240 gain   -0.5 % | nonGC base  13.4460 cand  13.4350 gain   +0.1 % | reps 1
+sicr_noann_n1000               cpu base   8.8710 cand   8.8380 gain   +0.4 % | nonGC base   7.4140 cand   7.4410 gain   -0.4 % | reps 1
+sicr_series_full_n100          cpu base   1.9710 cand   1.9480 gain   +1.2 % | nonGC base   1.5330 cand   1.5240 gain   +0.6 % | reps 1
+sicr_series_full_n100_detail   cpu base   3.9590 cand   3.8960 gain   +1.6 % | nonGC base   3.3600 cand   3.3060 gain   +1.6 % | reps 1
+sicr_series_full_n1000         cpu base  15.9240 cand  15.9430 gain   -0.1 % | nonGC base  15.2840 cand  15.2750 gain   +0.1 % | reps 1
+sicr_full_n10000               cpu base 137.0910 cand 137.4510 gain   -0.3 % | nonGC base 132.7590 cand 132.9780 gain   -0.2 % | reps 1
+LOAD GATE: limit 0.25 cores; other processes during a timed scenario: median 0.162, max 0.216; re-runs 3; still above the limit after 3 re-runs: 0
+Wrote /tmp/claude-1000/s/995183227617/scratchpad/bench2/ry-sess/pr31/result.json 
+
+== round run.log (from IDENTICAL:)
+IDENTICAL: sicr_full_n1=FALSE sicr_full_n10=FALSE sicr_series_full_n10=TRUE sicr_full_n100=FALSE sicr_noann_n100=FALSE sicr_full_n100_detailed=FALSE sicr_full_n1000=FALSE sicr_noann_n1000=FALSE sicr_series_full_n100=TRUE sicr_series_full_n100_detail=TRUE sicr_series_full_n1000=TRUE sicr_full_n10000=FALSE 
+SUMMARY (median CPU seconds per call; gain = 1 - cand/base; nonGC = cpu - gc; reps = calls per timing)
+sicr_full_n1                   cpu base   0.1406 cand   0.1032 gain  +26.6 % | nonGC base   0.0554 cand   0.0553 gain   +0.2 % | reps 23
+sicr_full_n10                  cpu base   0.3847 cand   0.2848 gain  +26.0 % | nonGC base   0.2480 cand   0.1610 gain  +35.1 % | reps 4
+sicr_series_full_n10           cpu base   0.5913 cand   0.2947 gain  +50.2 % | nonGC base   0.3797 cand   0.1660 gain  +56.3 % | reps 3
+sicr_full_n100                 cpu base   2.7800 cand   1.7640 gain  +36.5 % | nonGC base   2.2730 cand   1.3160 gain  +42.1 % | reps 1
+sicr_noann_n100                cpu base   2.0570 cand   0.8660 gain  +57.9 % | nonGC base   1.6850 cand   0.6970 gain  +58.6 % | reps 1
+sicr_full_n100_detailed        cpu base   3.0650 cand   2.0990 gain  +31.5 % | nonGC base   2.5020 cand   1.5310 gain  +38.8 % | reps 1
+sicr_full_n1000                cpu base  27.7730 cand  17.5790 gain  +36.7 % | nonGC base  23.0300 cand  13.4390 gain  +41.6 % | reps 1
+sicr_noann_n1000               cpu base  20.0090 cand   8.6610 gain  +56.7 % | nonGC base  17.3450 cand   7.4270 gain  +57.2 % | reps 1
+sicr_series_full_n100          cpu base   5.7050 cand   1.9510 gain  +65.8 % | nonGC base   3.9290 cand   1.5150 gain  +61.4 % | reps 1
+sicr_series_full_n100_detail   cpu base   6.6500 cand   3.8740 gain  +41.7 % | nonGC base   5.6920 cand   3.2640 gain  +42.7 % | reps 1
+sicr_series_full_n1000         cpu base  43.7490 cand  15.8410 gain  +63.8 % | nonGC base  40.3360 cand  15.1850 gain  +62.4 % | reps 1
+sicr_full_n10000               cpu base 241.0520 cand 137.3760 gain  +43.0 % | nonGC base 230.1720 cand 133.1180 gain  +42.2 % | reps 1
+LOAD GATE: limit 0.25 cores; other processes during a timed scenario: median 0.156, max 0.234; re-runs 0; still above the limit after 3 re-runs: 0
+Wrote /tmp/claude-1000/s/995183227617/scratchpad/bench2/ry-sess/round/result.json 
+
+== git status --short after run
+(empty)

@@ -1,0 +1,39 @@
+diff --git a/R/aggregate_large_claims_results.R b/R/aggregate_large_claims_results.R
+index 667c811..9abf29c 100644
+--- a/R/aggregate_large_claims_results.R
++++ b/R/aggregate_large_claims_results.R
+@@ -191,7 +191,7 @@ aggregate_large_claims_results <- function(sim_result,
+                                         large_known_annuities_payments +
+                                         large_future_annuities_payments +
+                                         large_ibnr_payments) *
+-         reinsurance$Quota_share[reinsurance$Origin_year %in% first_orig_year:last_orig_year]
++         reinsurance$Quota_share[match(first_orig_year:last_orig_year, reinsurance$Origin_year)]
+    } else {
+       large_ceded_xl_payments <- large_ceded_quota_payments <- cbind(empty_triangle, empty_prediction)
+    }
+diff --git a/R/small_claims.R b/R/small_claims.R
+index 07f1445..1041b45 100644
+--- a/R/small_claims.R
++++ b/R/small_claims.R
+@@ -610,7 +610,7 @@ compute_small_claims <- function(first_orig_year,
+       small_ceded_quota_payments <- (small_claims_payments +
+                                         small_known_annuities_payments +
+                                         small_future_annuities_payments) *
+-         reinsurance$Quota_share[reinsurance$Origin_year %in% first_orig_year:last_orig_year]
++         reinsurance$Quota_share[match(first_orig_year:last_orig_year, reinsurance$Origin_year)]
+ 
+    }
+ 
+diff --git a/R/special_claims.R b/R/special_claims.R
+index 48cbd1b..31ca6e8 100644
+--- a/R/special_claims.R
++++ b/R/special_claims.R
+@@ -347,7 +347,7 @@ compute_special_claims <- function(special_claims,
+    # calculate quota share
+    if (with_reinsurance) {
+       special_ceded_quota_payments <- (special_claims_payments + special_annuities_payments) *
+-         reinsurance$Quota_share[reinsurance$Origin_year %in% first_orig_year:last_orig_year]}
++         reinsurance$Quota_share[match(first_orig_year:last_orig_year, reinsurance$Origin_year)]}
+ 
+    return(list(special_claims_payments = special_claims_payments,
+                special_claims_reserved = special_claims_reserved,

@@ -1,0 +1,4 @@
+> type <- "Linear"
+> art <- "linear"
+> type == "linear"
+[1] FALSE

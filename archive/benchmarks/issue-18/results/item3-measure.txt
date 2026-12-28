@@ -1,0 +1,54 @@
+RAW
+ round label             scenario seconds   cpu
+     1  base       sicr_full_n200   9.566 8.473
+     1  base      sicr_noann_n200   6.875 6.118
+     1  base    sicr_minimal_n200   2.453 2.250
+     1  base sicr_series_full_n50   3.857 3.805
+     1  cand       sicr_full_n200   8.159 8.037
+     1  cand      sicr_noann_n200   4.957 4.841
+     1  cand    sicr_minimal_n200   1.211 1.210
+     1  cand sicr_series_full_n50   3.596 3.588
+     2  cand       sicr_full_n200   9.986 8.218
+     2  cand      sicr_noann_n200   8.770 5.034
+     2  cand    sicr_minimal_n200   1.570 1.268
+     2  cand sicr_series_full_n50   4.391 3.664
+     2  base       sicr_full_n200   8.796 8.550
+     2  base      sicr_noann_n200   6.745 6.164
+     2  base    sicr_minimal_n200   2.270 2.270
+     2  base sicr_series_full_n50   4.048 3.856
+     3  base       sicr_full_n200   9.770 8.571
+     3  base      sicr_noann_n200  10.757 6.423
+     3  base    sicr_minimal_n200   3.032 2.319
+     3  base sicr_series_full_n50   4.503 3.931
+     3  cand       sicr_full_n200  10.056 8.128
+     3  cand      sicr_noann_n200   5.759 4.926
+     3  cand    sicr_minimal_n200   1.767 1.289
+     3  cand sicr_series_full_n50   4.955 3.757
+     4  cand       sicr_full_n200  10.297 8.174
+     4  cand      sicr_noann_n200   5.807 4.875
+     4  cand    sicr_minimal_n200   1.735 1.314
+     4  cand sicr_series_full_n50   4.273 3.635
+     4  base       sicr_full_n200   9.426 8.433
+     4  base      sicr_noann_n200   8.667 6.224
+     4  base    sicr_minimal_n200   2.543 2.299
+     4  base sicr_series_full_n50   4.872 3.890
+     5  base       sicr_full_n200  11.637 8.580
+     5  base      sicr_noann_n200   6.757 6.142
+     5  base    sicr_minimal_n200   2.937 2.330
+     5  base sicr_series_full_n50   4.116 3.842
+     5  cand       sicr_full_n200   9.630 8.240
+     5  cand      sicr_noann_n200   5.958 5.057
+     5  cand    sicr_minimal_n200   1.528 1.283
+     5  cand sicr_series_full_n50   4.062 3.732
+
+SUMMARY (Median und Minimum in Sekunden; Gewinn = 1 - cand/base)
+-- Wanduhr
+sicr_full_n200                   base med 9.566 min 8.796 | cand med 9.986 min 8.159 | Gewinn med -4.4 % min +7.2 %
+sicr_noann_n200                  base med 6.875 min 6.745 | cand med 5.807 min 4.957 | Gewinn med +15.5 % min +26.5 %
+sicr_minimal_n200                base med 2.543 min 2.270 | cand med 1.570 min 1.211 | Gewinn med +38.3 % min +46.7 %
+sicr_series_full_n50             base med 4.116 min 3.857 | cand med 4.273 min 3.596 | Gewinn med -3.8 % min +6.8 %
+-- CPU (user+sys)
+sicr_full_n200                   base med 8.550 min 8.433 | cand med 8.174 min 8.037 | Gewinn med +4.4 % min +4.7 %
+sicr_noann_n200                  base med 6.164 min 6.118 | cand med 4.926 min 4.841 | Gewinn med +20.1 % min +20.9 %
+sicr_minimal_n200                base med 2.299 min 2.250 | cand med 1.283 min 1.210 | Gewinn med +44.2 % min +46.2 %
+sicr_series_full_n50             base med 3.856 min 3.805 | cand med 3.664 min 3.588 | Gewinn med +5.0 % min +5.7 %

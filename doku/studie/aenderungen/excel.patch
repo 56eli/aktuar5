@@ -1,0 +1,24 @@
+diff --git a/R/Excel_Output.R b/R/Excel_Output.R
+index 410d984..be994f7 100644
+--- a/R/Excel_Output.R
++++ b/R/Excel_Output.R
+@@ -33,6 +33,9 @@
+ #' create_hyperlink wb_add_formula
+ add_sicr_worksheet <- function(workbook, sheetname, payments, reserved = NULL) {
+ 
++   # evaluate the workbook now, otherwise a long pipe is nested until R reaches its stack limit
++   force(workbook)
++
+    ### define gradient_fills
+    # header left
+    gf_header_left <- '<gradientFill type="linear" degree="180">
+@@ -255,6 +258,9 @@ add_sicr_worksheet <- function(workbook, sheetname, payments, reserved = NULL) {
+ #'
+ #' @importFrom openxlsx2 wb_get_sheet_names wb_read wb_clone_worksheet wb_add_data
+ add_sicr_aggr_worksheet <- function(workbook, sheetname, sheets_to_add = NULL, sheets_to_subtract = NULL) {
++   # evaluate the workbook now, otherwise a long pipe is nested until R reaches its stack limit
++   force(workbook)
++
+    # check if sheets_to_add and sheets_to_substract are NULL
+    if (is.null(sheets_to_add) & is.null(sheets_to_subtract)) {
+       stop("One of sheets_to_add and sheets_to_subtract must not be NULL.")

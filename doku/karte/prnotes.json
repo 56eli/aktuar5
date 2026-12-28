@@ -1,0 +1,868 @@
+{
+  "4": {
+    "art": "tempo",
+    "titel": "Schlaf entfernt, Array-Scan begrenzt, Kopien reduziert",
+    "warum": "Die Simulation verzichtet auf künstliche Wartezeit und unnötige Kopien, ohne Zufallszahlen oder Ergebnisse zu ändern.",
+    "gewinn": "Laufzeit −37,1 % bei sicr(), n = 5",
+    "umfang": "gesamt",
+    "quelle": "- full example `n = 5`, `progress = FALSE`: baseline median 1.498 s -> after 0.942 s (−37.1 %)",
+    "bitgleich": true,
+    "fehler111": [],
+    "fn": {
+      "inc2cum": "Kopieraufwand entfernt, seq_len genutzt",
+      "cum2inc": "Spaltendifferenz direkt, historischer Zweig bleibt",
+      "sicr": "Lookup-Vektoren und IBNR-Indizes einmal vorbereitet",
+      "compute_small_claims": "Kalenderjahr-Umrechnung einmal berechnet, Ergebnisse vorallokiert"
+    }
+  },
+  "5": {
+    "art": "tempo",
+    "titel": "Datenpfad und Kleinschäden beschleunigt",
+    "warum": "Tabellen, Pools und Annuitäten werden ohne wiederholte Datenrahmen-Scans aufgebaut; alle Ergebnisse bleiben byte-identisch.",
+    "gewinn": "Laufzeit −32,8 % in prepare_data() im Vollbeispiel",
+    "umfang": "hilfsfunktion",
+    "quelle": "| `prepare_data()` full example | 0.3630 | 0.2440 | −32.8 % |",
+    "bitgleich": true,
+    "fehler111": [],
+    "fn": {
+      "generate_annuities_prediction": "Erstes Origin_year per match, Zeilen nach Zieljahr gruppiert",
+      "generate_triangle": "xtabs ohne merge-Kreuzprodukt, Attribute erhalten",
+      "generate_history_per_claim": "Faktor-Schnellweg für fehlende Kalenderjahre, Rückfall erhalten",
+      "add_missing_years": "Kombinierter Schlüssel und exaktes Gitter, Rückfall erhalten",
+      "add_columns": "Einmal sortiert, gruppenweise kumuliert, Attribute erhalten",
+      "add_indexed_columns": "Gruppenweise kumuliert, Spaltenreihenfolge und Lags erhalten",
+      "generate_pools": "Zeilen vorab gruppiert statt Filter je Schleife",
+      "pools2dataframe": "Blöcke gesammelt und einmal gebunden, Zeilennamen erhalten",
+      "pools2matrix": "Pool-Offsets direkt berechnet statt get_matrix_info zweimal",
+      "generate_small_claims_annuities_parameters": "Zählung mit einem tabulate()-Durchlauf, Duplikate erhalten",
+      "generate_small_claims_future_annuities": "Indexfaktoren mit sweep, verschobene Zeilen mit outer",
+      "rollout_best_estimate": "settlement_rates und cum2inc aus Vectorize gehoben"
+    }
+  },
+  "6": {
+    "art": "tempo",
+    "titel": "Kernschleife und XL-Cashflow umgebaut",
+    "warum": "Der Zustandsarray entfällt, XL rechnet nur relevante Zeilen und Spalten; Ergebnisse und Zufallsströme bleiben bitgleich.",
+    "gewinn": "Laufzeit −60,7 % bei sicr(), n = 5",
+    "umfang": "gesamt",
+    "quelle": "| `sicr` full example, `n = 5` | 0.8940 | 0.3510 | −60.7 % |",
+    "bitgleich": true,
+    "fehler111": [],
+    "fn": {
+      ".xl_cashflow_reference": "Alte Implementierung als exakter Rückfallweg",
+      ".xl_prepare_state": "Konstanten Historienzustand einmal je sicr-Aufruf vorbereitet",
+      ".xl_cashflow_internal": "Nur aktive Zeilen und benötigte Zukunftsspalten verarbeitet",
+      "xl_cashflow": "Öffentliche Signatur bleibt, interner Schnellweg mit Rückfall",
+      "sicr": "Zustandsarray durch Jahresvektoren ersetzt, Ausgabe schmaler alloziert"
+    }
+  },
+  "7": {
+    "art": "tempo",
+    "titel": "Annuitäten-, IBNR-Helfer und Spezialschäden beschleunigt",
+    "warum": "Wiederholte Schleifen und Kopien entfallen; RNG, Attribute und Werte bleiben byte-identisch, mit Rückfallwegen für Sonderfälle.",
+    "gewinn": "Laufzeit −5,6 % bei sicr(), n = 5",
+    "umfang": "gesamt",
+    "quelle": "| `sicr()` full example, `n = 5` | 0.357000 | 0.337000 | −5.6 % |",
+    "bitgleich": true,
+    "fehler111": [],
+    "fn": {
+      "generate_annuity_payments": "Zählmatrix mit Exponentenvektor gefüllt, Rückfallschleife erhalten",
+      "generate_annuity_probabilities": "Altersverschiebung vektorisiert, Überlebenszeilen je Gender/Alter einmal",
+      "get_additive_ibnr_model": "Häufigkeiten per tabulate, Expositionssummen typerhaltend",
+      "round_expected_ibnr_numbers": "Nullzellen übersprungen, Restarithmetik und Reihenfolge erhalten",
+      "ibnr_transform2dataframe": "Basistabellen-Kette durch lineare Indizes und rep ersetzt",
+      "generate_ibnr_pools": "Gruppierung per split statt Scan je Entwicklungsjahr",
+      "compute_special_claims": "Annuitäten und XL-Indizes einmal je Aufruf vorbereitet"
+    }
+  },
+  "8": {
+    "art": "tempo",
+    "titel": "sicr_series-Setup und restliche P3-Punkte bereinigt",
+    "warum": "Deterministische Vorbereitung läuft einmal statt je Realisation; Hilfsfunktionen vermeiden Kopien, Ergebnisse und Zufallsströme bleiben gleich.",
+    "gewinn": "Laufzeit −19,7 % bei sicr_series(), n = 5",
+    "umfang": "gesamt",
+    "quelle": "| `sicr_series()` full `n = 5` | 1.003000 | 0.805000 | −19.7 % |",
+    "bitgleich": true,
+    "fehler111": [],
+    "fn": {
+      ".sicr_sheet_data": "Temporäre cbind/rbind-Kopien durch vorallokierte Matrix ersetzt",
+      ".pools_overview_sizes": "Größenvektoren vorallokiert statt rbind-Wachstumsschleife",
+      ".generate_xl_indices_per_claim_reference": "Ursprüngliche Schleife als Rückfall für Sonderfälle",
+      ".sicr_prepare": "Deterministische Einrichtung aus sicr() ausgelagert",
+      ".sicr_simulate": "Simulationsschleife aus sicr() ausgelagert, Signatur unverändert",
+      "add_sicr_worksheet": "Temporäre Kopien durch eine vorallokierte Matrix ersetzt",
+      "plot_pools_overview": "rbind-Wachstumsschleife durch vorallokierte Vektoren ersetzt",
+      "sicr_series": "Setup einmal je Serie, Simulation je Realisation",
+      "generate_xl_indices_per_claim": "Lookups und cumprod je Jahr einmal vorbereitet",
+      "sicr": "Delegiert an .sicr_prepare und .sicr_simulate, Quota-Lookups gehoben"
+    }
+  },
+  "9": {
+    "art": "tempo",
+    "titel": "IBNR-, Historien- und Zukunft-Renten-Scans vektorisiert",
+    "warum": "Matrixkonstruktion, lineare Indizes und schnellere Historienpfade ersetzen Schleifen; Zufallszüge, Attribute und Ergebnisse bleiben bitgleich.",
+    "gewinn": "Laufzeit −25,8 % bei sicr(), n = 5",
+    "umfang": "gesamt",
+    "quelle": "| `sicr()` full example, `n = 5` | 0.395 | 0.293 | −25.8 % |",
+    "bitgleich": true,
+    "fehler111": [],
+    "fn": {
+      ".generate_history_per_claim_fast": "Schnellweg für vollständiges Raster mit linearen Schlüsseln",
+      "generate_history_per_claim": "Vollraster-Schnellweg, Rückfall auf xtabs und Merge",
+      ".sicr_simulate": "IBNR- und Renten-Scans beschleunigt, Rückfallwege erhalten"
+    }
+  },
+  "11": {
+    "art": "tempo",
+    "titel": "Schnellpfade für Datenprüfung und pools2matrix",
+    "warum": "Duplikatprüfung nutzt Schlüssel-Schnellpfad, pools2matrix kopiert spaltenweise; ungewöhnliche Eingaben fallen exakt zurück.",
+    "gewinn": "Laufzeit −87,7 % in claims_data_ok() für 49 000 Zeilen",
+    "umfang": "hilfsfunktion",
+    "quelle": "| `claims_data_ok()` 49 000 Zeilen | 0.056000 | 0.006900 | −87.7 % | 0.054600 | 0.006700 |",
+    "bitgleich": true,
+    "fehler111": [],
+    "fn": {
+      "claims_data_ok": "Schlüssel-Schnellpfad mit match und anyDuplicated",
+      "pools2matrix": "Spaltenweise Kopie über unclass und unlist"
+    }
+  },
+  "12": {
+    "art": "tempo",
+    "titel": "Schmale Akkumulatoren und schlanker Ausgabezusammenbau",
+    "warum": "Akkumulatoren nutzen nur benötigte Spalten, inaktive Rentenschichten entfallen; Ergebnisse, RNG und Details bleiben bitgleich.",
+    "gewinn": "Laufzeit −54,7 % bei sicr() minimal, n = 1",
+    "umfang": "szenario",
+    "quelle": "| `sicr minimal n=1` | 0.067400 | 0.030500 | −54.7 % | 0.063700 | 0.029200 | −54.2 % |",
+    "bitgleich": true,
+    "fehler111": [],
+    "fn": {
+      ".sicr_simulate": "Akkumulatoren auf used_columns begrenzt, inaktive Schichten übersprungen"
+    }
+  },
+  "13": {
+    "art": "tempo",
+    "titel": "sicr_series fordert Detailexport nur bei Bedarf an",
+    "warum": "Ohne Detailspalten läuft die Serie mit detailed_export = FALSE und spart Arbeit; Ergebnisse, RNG und Fehler bleiben gleich.",
+    "gewinn": "Laufzeit −50,2 % bei sicr_series() voll, n = 5",
+    "umfang": "szenario",
+    "quelle": "| `sicr_series full n=5` | 0.741000 | 0.369000 | −50.2 % | 0.723000 | 0.359000 | −50.3 % |",
+    "bitgleich": true,
+    "fehler111": [],
+    "fn": {
+      "sicr_series": "detailed_export nur bei angeforderten Detailspalten aktiviert"
+    }
+  },
+  "14": {
+    "art": "tempo",
+    "titel": "Basis-R-Schnellpfade für große Schäden und Renten",
+    "warum": "dplyr-Schleifen durch Basis-R-Schnellpfade ersetzt, mit exaktem Rückfall bei Sonderfällen; Attribute, Typen und Warnungen bleiben gleich.",
+    "gewinn": "Laufzeit −37,2 % in prepare_data() im Vollbeispiel",
+    "umfang": "hilfsfunktion",
+    "quelle": "| `prepare_data()` voll | 0.183000 | 0.115000 | −37.2 % | 0.176000 | 0.107000 | −39.2 % |",
+    "bitgleich": true,
+    "fehler111": [],
+    "fn": {
+      "filter_large_claims": "Basis-R-Schnellpfad mit strengem Schwellwert, dplyr-Rückfall",
+      "attach_future_annuities": "Basis-R-Schnellpfad für Nummerierung, Warnung und Join"
+    }
+  },
+  "19": {
+    "art": "tempo",
+    "titel": "Jahresschritte einmal vorberechnet, bitgleich",
+    "warum": "Entwicklungsjahr, Lookup-Basis und Tail-Faktor sind je Jahr fest und werden einmal statt in jeder Realisation berechnet.",
+    "gewinn": "CPU-Zeit −44,2 % bei sicr() minimal, n = 200",
+    "umfang": "szenario",
+    "quelle": "| sicr_minimal_n200 | 2,299 | 1,283 | +44,2 % |",
+    "bitgleich": true,
+    "fehler111": [],
+    "fn": {
+      ".sicr_prepare": "year_steps einmal mit +1-Fortschreibung berechnet",
+      ".sicr_simulate": "Jahresschleife nutzt vorberechnete Schritte, Rückfall auf sample_next_year"
+    }
+  },
+  "20": {
+    "art": "tempo",
+    "titel": "XL-Kumulierung ab dem Historienende",
+    "warum": "Kumulierte Summen am Historienende werden einmal vorbereitet, Zukunftsspalten dann spaltenweise kumuliert; nur Rundung in letzten Stellen.",
+    "gewinn": "CPU-Zeit −18,3 % bei sicr() voll, n = 200",
+    "umfang": "szenario",
+    "quelle": "| sicr_full_n200 | 8,460 | 6,909 | +18,3 % |",
+    "bitgleich": false,
+    "fehler111": [],
+    "fn": {
+      ".cumulate_from": "Kumuliert Zukunftsspalten spaltenweise ab Historienende",
+      ".xl_prepare_state": "Ungeklemmte kumulierte Summen am Historienende gespeichert",
+      ".xl_cashflow_internal": "Schnellweg kumuliert ab Historienende statt zeilenweise"
+    }
+  },
+  "21": {
+    "art": "tempo",
+    "titel": "Index-Prüfungen einmal je Lauf vorbereitet",
+    "warum": "Die Prüfung der Indexmatrix läuft einmal je Lauf statt je Realisation; der Scan beschränkt sich auf genutzte Spalten.",
+    "gewinn": "CPU-Zeit −13,8 % bei sicr() voll, n = 200, Seed 42",
+    "umfang": "szenario",
+    "quelle": "| sicr_full_n200_seed42 | 6.848 s | 5.904 s | +13.8 % |",
+    "bitgleich": true,
+    "fehler111": [],
+    "fn": {
+      ".xl_prepare_state": "Indexmatrix-Prüfung einmal gespeichert, indices_ncol und future_indices_ok",
+      ".xl_cashflow_internal": "Neues Argument used_columns begrenzt Endlichkeits- und Nullscan",
+      ".sicr_simulate": "Übergibt used_columns an den XL-Schnellweg"
+    }
+  },
+  "22": {
+    "art": "tempo",
+    "titel": "IBNR-Ziehung mit sample.int, Kopie vektorisiert",
+    "warum": "IBNR-Ziehung nutzt sample.int mit gleichem Zufallsstrom, die Kopie erfolgt über Matrixindizes statt Zeilenschleife.",
+    "gewinn": "Laufzeit −17,8 % bei sicr() minimal, n = 200",
+    "umfang": "szenario",
+    "quelle": "| minimal n200 | −17.8 % | −17.4 % |",
+    "bitgleich": true,
+    "fehler111": [],
+    "fn": {
+      ".sicr_simulate": "IBNR-Ziehung per sample.int, Kopie mit Matrixindizes"
+    }
+  },
+  "23": {
+    "art": "tempo",
+    "titel": "sicr_series überspringt IBNR außer in letzter Realisation",
+    "warum": "Bei drop_ibnr_claims entfallen IBNR-Ziehungen bis zur letzten Realisation; Ergebnis und RNG-Seed bleiben bitgleich.",
+    "gewinn": "Laufzeit −11,4 % bei sicr_series() voll, n = 50",
+    "umfang": "szenario",
+    "quelle": "| series full n50 | −11.4 % | −10.4 % |",
+    "bitgleich": true,
+    "fehler111": [],
+    "fn": {
+      ".sicr_simulate": "Neues skip_ibnr setzt include_ibnr und ibnr_count zurück",
+      "sicr_series": "Übergibt skip_ibnr bei drop_ibnr_claims vor letzter Realisation"
+    }
+  },
+  "27": {
+    "art": "tempo",
+    "titel": "sicr_series baut nur angeforderte Schichten",
+    "warum": "Die Serie alloziert nur benötigte Ausgabeschichten und schreibt direkt in ein Array; Werte, Dimensionen und Namen bleiben identisch.",
+    "gewinn": "CPU-Zeit −35,9 % bei sicr_series() voll, n = 100",
+    "umfang": "szenario",
+    "quelle": "| sicr_series_full_n100 | 4.457 | 2.859 | +35.9 % |",
+    "bitgleich": true,
+    "fehler111": [],
+    "fn": {
+      ".sicr_simulate": "Internes series_layers begrenzt Ausgabeschichten auf angeforderte",
+      "sicr_series": "Schreibt Realisationen direkt in Array statt Liste plus simplify2array"
+    }
+  },
+  "30": {
+    "art": "tempo",
+    "titel": "Schmale XL-Realisationen, keine +0-Kopien",
+    "warum": "XL akkumuliert nur genutzte Spalten und überspringt fehlende Schichten; in der Serie entfällt XL ohne Bedarf, Ergebnisse bleiben bitgleich.",
+    "gewinn": "CPU-Zeit −20,7 % bei sicr_series() voll, n = 1000",
+    "umfang": "szenario",
+    "quelle": "| **Final head `b2076f8` vs main, 7 rounds** | **9/9 faster:** full n100 +2.2 %, noann n100 +17.3 %, full n100 detailed +1.2 %, full n1000 +2.8 %, noann n1000 +12.1 %, series n100 +14.4 %, series n100 detail +8.8 %, series n1000 +20.7 %, full n10000 (1 round) +1.1 % |",
+    "bitgleich": true,
+    "fehler111": [],
+    "fn": {
+      ".xl_cashflow_internal": "Narrow liefert nur used_columns, Rest bleibt null",
+      ".sicr_simulate": "Schmale XL-Summe, fehlende Schichten übersprungen, XL-Skip in Serie"
+    }
+  },
+  "32": {
+    "art": "tempo",
+    "titel": "Aktive Renten: Rollout-Plan einmal je Aufruf",
+    "warum": "Form, Spaltenraster und Zielzeilen des Renten-Rollouts entstehen einmal vor der Schleife; Ziehungen und Reihenfolge bleiben gleich.",
+    "gewinn": "CPU-Zeit −7,1 % bei sicr() voll, n = 10000",
+    "umfang": "szenario",
+    "quelle": "| full n10000 (1 round) | +7.1 % | +7.2 % |",
+    "bitgleich": true,
+    "fehler111": [],
+    "fn": {
+      ".active_rollout_plan": "Berechnet Matrixform, Spaltenraster, Gruppen und Zielzeilen einmal",
+      ".active_rollout_draw": "Eine Realisation mit gleichen runif-Ziehungen und rowsum",
+      "roll_out_active_annuities": "Nutzt gemeinsame Plan- und Draw-Helfer",
+      ".sicr_simulate": "Plant aktiven Rollout einmal, schreibt nur Planzeilen"
+    }
+  },
+  "31": {
+    "art": "tempo",
+    "titel": "Fortschrittszeile höchstens einmal pro Sekunde",
+    "warum": "Die Fortschrittsanzeige wird gedrosselt und nur bei Fälligkeit neu gezeichnet; Ergebnisse und Zufallsströme bleiben unverändert.",
+    "gewinn": "CPU-Zeit −2,5 % bei sicr_series() voll, n = 100",
+    "umfang": "szenario",
+    "quelle": "| series n100 | +0.7 % | +2.5 % | −0.0 % |",
+    "bitgleich": true,
+    "fehler111": [],
+    "fn": {
+      ".progress_due": "Wahr für erste und letzte Realisation, sonst höchstens sekündlich",
+      "sicr_series": "Zeichnet Fortschritt nur bei .progress_due()",
+      ".sicr_simulate": "Zeichnet Fortschritt nur bei .progress_due()"
+    }
+  },
+  "37": {
+    "art": "tempo",
+    "titel": "Summen nur für Zusammenfassung, per BLAS",
+    "warum": "Gesamtsummen werden nur bei summary=TRUE gesammelt und per BLAS in doppelter Genauigkeit gebildet; Ergebnis bleibt identisch.",
+    "gewinn": "CPU-Zeit −11,0 % bei sicr() voll, n = 200",
+    "umfang": "szenario",
+    "quelle": "| full_n200 | +10.6 % | +11.0 % |",
+    "bitgleich": true,
+    "fehler111": [],
+    "fn": {
+      ".matrix_total": "Summe per x %*% rep.int(1) für nichtleere Matrizen",
+      ".sicr_simulate": "Sammelt Gesamtsummen nur bei summary=TRUE"
+    }
+  },
+  "38": {
+    "art": "tempo",
+    "titel": "Standard-Einzelschicht ohne 3D-Teilkopie summiert",
+    "warum": "Für eine einzelne Standardschicht liest der Helfer den zusammenhängenden Block direkt; sonst greift die ursprüngliche rowSums-Expression.",
+    "gewinn": "CPU-Zeit −10,7 % bei sicr_series() voll, n = 50",
+    "umfang": "szenario",
+    "quelle": "| series_full_n50 | +10.8 % | +10.7 % |",
+    "bitgleich": true,
+    "fehler111": [],
+    "fn": {
+      ".series_layer_sum": "Liest einzelnen Schichtblock direkt, sonst rowSums-Rückfall",
+      "sicr_series": "Ersetzt 3D-Teilmenge und rowSums durch .series_layer_sum"
+    }
+  },
+  "40": {
+    "art": "umbau",
+    "titel": "Simulationsschleife in benannte Schritte zerlegt",
+    "warum": "Die große Funktion ruft nun benannte Schritte mit nur benötigten Feldern auf; Kommentare sind englisch, Ergebnisse bleiben bitgleich.",
+    "gewinn": "",
+    "umfang": "",
+    "quelle": "",
+    "bitgleich": true,
+    "fehler111": [],
+    "fn": {
+      ".sicr_sample_next_year": "Eigener Schritt für die Jahresschleife",
+      ".sicr_add_xl": "Eigener Schritt für XL-Zuschläge",
+      ".sicr_ibnr_meta": "Eigener Schritt für IBNR-Metadaten",
+      ".sicr_sample_ibnr": "Eigener Schritt für IBNR-Ziehung",
+      ".sicr_build_output": "Eigener Schritt für Ausgabeaufbau",
+      ".sicr_print_summary": "Eigener Schritt für Zusammenfassung",
+      ".sicr_standard_error": "Eigener Schritt für Standardfehler",
+      ".sicr_simulate": "Schleife ruft benannte Schritte, IBNR-Cache einmal vor Schleife"
+    }
+  },
+  "41": {
+    "art": "umbau",
+    "titel": "Je Funktion eine Implementierung, 1.1.1-Fehler behoben",
+    "warum": "Schnell- und Rückfallpfade sind zusammengeführt, ungültige Eingaben stoppen klar; frühere stille NA- oder Formfehler sind behoben.",
+    "gewinn": "CPU-Zeit −8,8 % bei sicr() voll, n = 200",
+    "umfang": "szenario",
+    "quelle": "| `sicr_full_n200` | 4.400 | 4.011 | +8.8 % | +9.2 % |",
+    "bitgleich": false,
+    "fehler111": [
+      {
+        "text": "Ein Schaden mit NA-Entwicklungsjahr wurde mitgezählt",
+        "fn": [
+          "get_additive_ibnr_model"
+        ]
+      },
+      {
+        "text": "Ungültiges output-Argument lieferte Gesamt statt Zukunft",
+        "fn": [
+          "xl_cashflow"
+        ]
+      },
+      {
+        "text": "Ein NA-Zukunftswert wurde fortgeschrieben",
+        "fn": [
+          "xl_cashflow"
+        ]
+      },
+      {
+        "text": "Character-, Faktor- oder Datumsspalten im Pool machten die Matrix zu Character",
+        "fn": [
+          "pools2matrix"
+        ]
+      },
+      {
+        "text": "Doppelte Schlüssel vervielfachten Zeilen",
+        "fn": [
+          "add_missing_years"
+        ]
+      },
+      {
+        "text": "Überflüssige min()-Warnung bei leerem Ergebnis",
+        "fn": [
+          "filter_large_claims"
+        ]
+      },
+      {
+        "text": "NA-Transition_factor oder fehlende Rückversicherungszeile ergab stilles NA",
+        "fn": [
+          "indices_ok",
+          ".xl_prepare_state"
+        ]
+      }
+    ],
+    "fn": {
+      ".annuity_age_shift": "Gemeinsame Altersverschiebung für die Annuitätenprüfung",
+      ".annuity_probabilities": "Gemeinsame Wahrscheinlichkeitsprüfung für Annuitäten",
+      ".sort_claim_rows": "Gemeinsame Sortierung der Schadenszeilen",
+      "generate_annuity_payments": "Nur noch ein allgemeiner Pfad mit Eingabeprüfung",
+      "generate_annuity_probabilities": "Nur noch ein allgemeiner Pfad mit Eingabeprüfung",
+      "generate_history_per_claim": "Nur noch ein allgemeiner Pfad mit Eingabeprüfung",
+      "claims_data_ok": "Nur noch ein Pfad, prüft doppelte Spalten und Schlüssel",
+      "indices_ok": "Nur noch ein Pfad, prüft Struktur und Transition_factor",
+      "add_missing_years": "Nur noch ein Pfad, ungültige Eingaben stoppen",
+      "add_columns": "Nur noch ein Pfad, ungültige Eingaben stoppen",
+      "add_indexed_columns": "Nur noch ein Pfad, ungültige Eingaben stoppen",
+      "filter_large_claims": "Nur noch ein Pfad, ungültige Parameter stoppen",
+      "attach_future_annuities": "Nur noch ein Pfad, ungültige Eingaben stoppen",
+      "generate_pools": "Nur noch ein Pfad, prüft Poolzeilen und Spalten",
+      "get_additive_ibnr_model": "Nur noch ein Pfad mit Eingabeprüfung",
+      "round_expected_ibnr_numbers": "Nur noch ein Pfad, prüft ganzzahlige nichtnegative Werte",
+      "ibnr_transform2dataframe": "Nur noch ein Pfad mit Eingabeprüfung",
+      "generate_ibnr_pools": "Nur noch ein Pfad mit Eingabeprüfung",
+      "generate_xl_indices_per_claim": "Nur noch ein Pfad, prüft positive endliche Indizes",
+      ".xl_prepare_state": "Nur noch ein Pfad mit Eingabeprüfung",
+      ".xl_cashflow_internal": "Nur noch ein Pfad mit Eingabeprüfung",
+      "xl_cashflow": "Ungültiges output warnt und liefert Zukunftsteil",
+      "pools2matrix": "Nur noch ein Pfad, prüft Poolzeilen und sieben Spalten",
+      ".sicr_simulate": "XL- und Zukunft-Rentenpfade ohne Rückfallpaare",
+      ".generate_annuity_payments_reference": "Rückfallimplementierung entfernt",
+      ".annuity_age_shift_fast": "Schnellpfad entfernt, allgemeiner Pfad bleibt",
+      ".annuity_probabilities_fast": "Schnellpfad entfernt, allgemeiner Pfad bleibt",
+      ".annuity_probabilities_reference": "Rückfallimplementierung entfernt",
+      ".generate_history_per_claim_fast": "Schnellpfad entfernt, allgemeiner Pfad bleibt",
+      ".get_additive_ibnr_model_reference": "Rückfallimplementierung entfernt",
+      ".round_expected_ibnr_numbers_reference": "Rückfallimplementierung entfernt",
+      ".ibnr_transform2dataframe_reference": "Rückfallimplementierung entfernt",
+      ".generate_ibnr_pools_reference": "Rückfallimplementierung entfernt",
+      ".generate_xl_indices_per_claim_reference": "Rückfallimplementierung entfernt",
+      ".xl_cashflow_reference": "Rückfallimplementierung entfernt",
+      ".sicr_add_xl": "Hilfsfunktion zur XL-Verbreiterung entfernt"
+    }
+  },
+  "42": {
+    "art": "umbau",
+    "titel": "Bekannte Schäden und IBNR ohne Rückfallpaare",
+    "warum": "Jahresschritte, IBNR-Metadaten und Indexierung nutzen je einen Pfad; ungültige interne Eingaben stoppen statt still zurückzufallen.",
+    "gewinn": "CPU-Zeit −16,8 % bei sicr() minimal, n = 200",
+    "umfang": "szenario",
+    "quelle": "| minimal_n200 | +16.8 % |",
+    "bitgleich": true,
+    "fehler111": [],
+    "fn": {
+      ".check_tail_years": "Prüft start_of_tail und end_of_tail als ganze Zahlen",
+      "generate_pools": "Ruft .check_tail_years statt stiller Annahmen auf",
+      ".sicr_prepare": "Ruft .check_tail_years auf, year_steps immer gebaut",
+      ".sicr_simulate": "Jahresrückfall entfernt, nur noch year_steps-Pfad",
+      ".sicr_ibnr_meta": "Faktor-Lookup ein match(), Leading-Zero-Maske immer berechnet",
+      ".sicr_sample_ibnr": "Vectorize- und apply_index-Rückfall entfernt, Indexierungsfehler geprüft",
+      ".sicr_sample_next_year": "Jahresweiser Rückfallweg entfernt"
+    }
+  },
+  "43": {
+    "art": "umbau",
+    "titel": "Datenprüfungen und Plots vereinfacht, 1.1.1-Fehler behoben",
+    "warum": "Doppelte Prüf- und Plotlogik ist zusammengeführt; mehrere Fehler der Datenprüfung und Plotbeschriftung sind behoben.",
+    "gewinn": "",
+    "umfang": "",
+    "quelle": "",
+    "bitgleich": false,
+    "fehler111": [
+      {
+        "text": "indices_ok(NULL) lieferte den String FALSE statt FALSE",
+        "fn": [
+          "indices_ok"
+        ]
+      },
+      {
+        "text": "indices_ok übersprang die Strukturprüfung",
+        "fn": [
+          "indices_ok"
+        ]
+      },
+      {
+        "text": "mortality_ok prüfte die falsch geschriebene Spalte Probabilty",
+        "fn": [
+          "mortality_ok"
+        ]
+      },
+      {
+        "text": "Mehrzeilige Meldungen druckten die Quelleneinrückung",
+        "fn": [
+          "reinsurance_ok",
+          "age_shift_ok"
+        ]
+      },
+      {
+        "text": "Für alle Prüfungen galt eine eigene NULL-Meldung statt einer einheitlichen",
+        "fn": [
+          ".frame_ok"
+        ]
+      },
+      {
+        "text": "backtesting_multiyears brach bei fehlendem Jahr nach last_orig_year nicht ab",
+        "fn": [
+          "backtesting_multiyears"
+        ]
+      },
+      {
+        "text": "plot_reserve_vs_be-Titel schrieben „und“ statt „and“",
+        "fn": [
+          "plot_reserve_vs_be"
+        ]
+      }
+    ],
+    "fn": {
+      ".frame_ok": "Gemeinsame NULL- und Strukturprüfung für alle *_ok-Funktionen",
+      ".annuities_ok": "Gemeinsame Annuitätenprüfung für beide Aufrufer",
+      ".gapless_per_gender": "Gemeinsame Lückenprüfung für Mortalität und Altersverschiebung",
+      ".reserve_vs_be_bars": "Gemeinsame Balkenfunktion für plot_reserve_vs_be",
+      ".reserves_overview": "Gemeinsame Übersichtslogik für Pretail und Tail",
+      ".allocation_pie": "Gemeinsame Tortenfunktion für plot_pools_overview",
+      ".backtesting_values": "Gemeinsame Mittelwert- und Quantilschritte",
+      ".backtesting_1y_per_group": "Gemeinsame Gruppenlogik für zwei Backtesting-Funktionen",
+      "active_annuities_ok": "Nutzt gemeinsame .annuities_ok-Prüfung",
+      "pool_of_annuities_ok": "Nutzt gemeinsame .annuities_ok-Prüfung",
+      "claims_data_ok": "Nutzt gemeinsame .frame_ok-Strukturprüfung",
+      "exposure_ok": "Nutzt gemeinsame .frame_ok-Strukturprüfung",
+      "historic_indices_ok": "Nutzt gemeinsame .frame_ok-Strukturprüfung",
+      "indices_ok": "Nutzt Strukturprüfung, NULL liefert FALSE, Meldung angepasst",
+      "reinsurance_ok": "Nutzt gemeinsame .frame_ok-Strukturprüfung",
+      "mortality_ok": "Prüft Spalte Probability statt Probabilty, nutzt .gapless_per_gender",
+      "age_shift_ok": "Nutzt gemeinsame .gapless_per_gender-Lückenprüfung",
+      "plot_reserve_vs_be": "Nutzt .reserve_vs_be_bars, Titel „and“ statt „und“",
+      "plot_reserve_vs_be_per_claim": "Nutzt .reserves_overview, ungenutzte lokale Variablen entfernt",
+      "plot_pools_overview": "Nutzt .allocation_pie, ungenutzte lokale Variablen entfernt",
+      "backtesting_1y_per_reserve_class": "Dünner Wrapper um .backtesting_1y_per_group",
+      "backtesting_1y_per_origin_year": "Dünner Wrapper um .backtesting_1y_per_group",
+      "backtesting_1y_single_per_dev_year": "Nutzt .backtesting_values für Mittelwert und Quantile",
+      "backtesting_multiyears": "Stoppt, wenn neue Daten kein Jahr nach last_orig_year haben"
+    }
+  },
+  "46": {
+    "art": "fehler",
+    "titel": "Kleinschäden ohne Rückversicherung: Nullen statt numeric(0)",
+    "warum": "Die Prüfung auf NULL verglich einen String; mit korrekter Prüfung bleibt die Quota-Matrix eine Nullmatrix mit Dimensionen.",
+    "gewinn": "",
+    "umfang": "",
+    "quelle": "",
+    "bitgleich": false,
+    "fehler111": [
+      {
+        "text": "compute_small_claims prüfte !is.null(\"reinsurance\") und lieferte ohne Rückversicherung numeric(0) statt Nullmatrix",
+        "fn": [
+          "compute_small_claims"
+        ],
+        "ergebnis": true
+      }
+    ],
+    "fn": {
+      "compute_small_claims": "Prüft !is.null(reinsurance) statt String-Literal"
+    }
+  },
+  "47": {
+    "art": "tempo",
+    "titel": "Nur aktive Schadenszeilen ohne Detailexport schreiben",
+    "warum": "In Jahren mit teilweise aktiven Schäden werden nur aktive Zeilen geschrieben; inaktive Klassen bleiben 0, damit der Zufallsstrom gleich bleibt.",
+    "gewinn": "Laufzeit −7,4 % bei sicr() voll, n = 200",
+    "umfang": "szenario",
+    "quelle": "| sicr_full_n200 | 4.259 s (GC 1.018) | 3.943 s (GC 0.895) | −7.4 % |",
+    "bitgleich": true,
+    "fehler111": [],
+    "fn": {
+      ".sicr_simulate": "Schreibt ohne Detailexport nur aktive Zeilen, Klassen bleiben 0"
+    }
+  },
+  "48": {
+    "art": "aufraeumen",
+    "titel": "Aufräumrunde: gemeinsame Namen, Palette, toter Code weg",
+    "warum": "Doppelte Schichtnamen und Paletten sind zusammengeführt, toter Code entfernt; unbekannter Rollout-Typ fällt nun linear zurück.",
+    "gewinn": "",
+    "umfang": "",
+    "quelle": "",
+    "bitgleich": false,
+    "fehler111": [
+      {
+        "text": "roll_out_single_claim setzte bei unbekanntem type das ungenutzte art und lieferte 250 Nullen statt linearer Fortschreibung",
+        "fn": [
+          "roll_out_single_claim"
+        ],
+        "ergebnis": true
+      },
+      {
+        "text": "Die Warnung schrieb „lineaer“ statt „linear“",
+        "fn": [
+          "roll_out_single_claim"
+        ]
+      }
+    ],
+    "fn": {
+      ".sicr_layer_names": "Ein gemeinsamer Vektor der 15 Schichtnamen",
+      ".sicr_palette": "Eine gemeinsame rgb-Palette für zwei identische Paletten",
+      ".sicr_build_output": "Vierzehn Schicht-Guards einzeilig, nutzt .sicr_layer_names",
+      ".sicr_standard_error": "Toter Parameter alpha und lokale Variable interval entfernt",
+      "roll_out_single_claim": "Jahresprüfung geteilt, unbekannter Typ fällt linear zurück",
+      "sample_1": "Ungenutzte interne Funktion und Dokumentationsseite entfernt",
+      "plot_reserve_vs_be_per_claim": "Nutzt gemeinsame .sicr_palette",
+      "plot_pools_overview": "Nutzt gemeinsame .sicr_palette",
+      "sicr_series": "Nutzt gemeinsames .sicr_layer_names"
+    }
+  },
+  "49": {
+    "art": "tempo",
+    "titel": "IBNR-Kopie mit linearen Indizes, Schadenssumme aliasiert",
+    "warum": "IBNR kopiert Zellen mit linearen Indizes; ohne Renten entfällt die doppelte Schadensakkumulation, Ergebnisse und Zufallsströme bleiben bitgleich.",
+    "gewinn": "Laufzeit −4,1 % bei sicr() noann, n = 200",
+    "umfang": "szenario",
+    "quelle": "| sicr_noann_n200 | 2.358 s | 2.262 s | −4.1 % |",
+    "bitgleich": true,
+    "fehler111": [],
+    "fn": {
+      ".sicr_simulate": "IBNR mit linearen Indizes, claim_accum aliasiert gross_accum ohne Renten",
+      ".sicr_sample_ibnr": "Kopiert Historien- und Zukunftsteile mit linearen Zellindizes"
+    }
+  },
+  "50": {
+    "art": "tempo",
+    "titel": "XL-Scan in-place, Endlichkeitsprüfung kombiniert",
+    "warum": "XL kopiert das Präfix nur bei kleiner Breite, scannt sonst in-place und prüft Endlichkeit nur bei Nichtnullzellen.",
+    "gewinn": "Laufzeit −4,0 % bei sicr() voll, n = 200",
+    "umfang": "szenario",
+    "quelle": "| sicr_full_n200 | 4.020 s | 3.860 s | −4.0 % |",
+    "bitgleich": true,
+    "fehler111": [],
+    "fn": {
+      ".xl_cashflow_internal": "Scan in-place bei breitem Präfix, Endlichkeit kombiniert, aktive Zeilen per Flag"
+    }
+  },
+  "51": {
+    "art": "tempo",
+    "titel": "sicr_series simuliert einmal mit wiederverwendeten Puffern",
+    "warum": "Die Serie ruft die Simulation einmal mit n Realisationen auf; Einrichtung, Puffer und Ausgabe werden einmal allokiert.",
+    "gewinn": "Laufzeit −38,8 % bei sicr_series() voll, n = 20, detailliert",
+    "umfang": "szenario",
+    "quelle": "| sicr_series_full_n20_detail | 1.237 | 0.757 | −38.8 % |",
+    "bitgleich": true,
+    "fehler111": [],
+    "fn": {
+      ".sicr_layer_plan": "Bestimmt Schichten und Slots einmal vorab",
+      ".sicr_output_writer": "Besitzt und füllt das Ausgabearray in-place",
+      "sicr_series": "Ruft .sicr_simulate einmal mit series=TRUE und n auf",
+      ".series_layer_sum": "Direkter rowSums(dims=2)-Pfad für Standardfall",
+      ".sicr_simulate": "Series-Modus mit wiederverwendeten Puffern und before_realisation-Hook",
+      ".sicr_build_output": "In .sicr_layer_plan und .sicr_output_writer aufgeteilt"
+    }
+  },
+  "52": {
+    "art": "tempo",
+    "titel": "Zukunft-Renten: nur positive Einträge statt Vollscan",
+    "warum": "Ohne Detailexport speichert die Simulation nur positive Rentenindizes; Reihenfolge der Rollout-Ziehungen bleibt gleich.",
+    "gewinn": "Laufzeit −7,8 % bei sicr() voll, n = 200",
+    "umfang": "szenario",
+    "quelle": "| sicr_full_n200 | 3.766 | 3.471 | −7.8 % |",
+    "bitgleich": true,
+    "fehler111": [],
+    "fn": {
+      ".sicr_simulate": "Sammelt positive Rentenindizes, spart Vollmatrix ohne Detailexport"
+    }
+  },
+  "53": {
+    "art": "tempo",
+    "titel": "Schichtsummen addieren nur geschriebene Rentenzeilen",
+    "warum": "Aktive und zukünftige Rentenschichten addieren nur die tatsächlich geschriebenen Zeilen; alle anderen Zellen sind null.",
+    "gewinn": "Laufzeit −4,4 % bei sicr() voll, n = 200",
+    "umfang": "szenario",
+    "quelle": "| sicr_full_n200 | 3.415 s | 3.238 s | 3.265 s (−4.4 %) |",
+    "bitgleich": true,
+    "fehler111": [],
+    "fn": {
+      ".sicr_simulate": "Addiert Rentenschichten nur über geschriebene Zeilen und Spalten"
+    }
+  },
+  "58": {
+    "art": "fehler",
+    "titel": "Excel-Export hängt nicht mehr, Priority Inf wieder erlaubt",
+    "warum": "In langen Pipes verschachtelten sich die Excel-Schritte bis zur Stackgrenze. Priority Inf heißt wie in 1.1.1: kein XL-Schutz für das Anfalljahr.",
+    "gewinn": "",
+    "umfang": "",
+    "quelle": "",
+    "bitgleich": false,
+    "fehler111": [
+      {
+        "text": "Der Excel-Export wurde in einer langen Pipe nicht fertig",
+        "fn": [
+          "add_sicr_worksheet",
+          "add_sicr_aggr_worksheet"
+        ]
+      }
+    ],
+    "fn": {
+      "add_sicr_worksheet": "Wertet das Workbook zuerst aus",
+      "add_sicr_aggr_worksheet": "Wertet das Workbook zuerst aus",
+      ".xl_prepare_state": "Lässt Priority Inf zu; NA und -Inf stoppen weiterhin"
+    }
+  },
+  "63": {
+    "art": "fehler",
+    "titel": "Zeilen nach Anfalljahr oder Schaden zuordnen",
+    "warum": "Quote, Exposure und Historie wurden nach der Zeilenposition zugeordnet. Eine andere Reihenfolge ergab ohne Meldung falsche Werte.",
+    "gewinn": "",
+    "umfang": "",
+    "quelle": "",
+    "bitgleich": false,
+    "fehler111": [
+      {
+        "text": "Eine andere Zeilenfolge in reinsurance wendete die Quote auf falsche Anfalljahre an",
+        "fn": [
+          "aggregate_large_claims_results",
+          "compute_special_claims",
+          "compute_small_claims"
+        ],
+        "ergebnis": true
+      },
+      {
+        "text": "Eine andere Zeilenfolge in exposure verschob die erwarteten Spätschäden auf falsche Anfalljahre",
+        "fn": [
+          "prepare_ibnr",
+          "get_expected_ibnr_numbers"
+        ],
+        "ergebnis": true
+      },
+      {
+        "text": "Eine andere Reihenfolge in history nahm die Zahlungen eines anderen Schadens",
+        "fn": [
+          "sicr",
+          "sicr_series",
+          "xl_cashflow"
+        ],
+        "ergebnis": true
+      },
+      {
+        "text": "n = 0 ergab NaN; n = 2,5 rechnete zwei Simulationen und teilte durch 2,5",
+        "fn": [
+          "sicr",
+          "sicr_series"
+        ],
+        "ergebnis": true
+      },
+      {
+        "text": "fill_up_triangle brach bei mehr Zeilen als Spalten mit Tail-Muster ab",
+        "fn": [
+          "fill_up_triangle"
+        ]
+      },
+      {
+        "text": "Fehlte ein Geschlecht, brach die Prüfung ab, statt es zu melden",
+        "fn": [
+          "mortality_ok",
+          "age_shift_ok"
+        ]
+      }
+    ],
+    "fn": {
+      ".quota_share_per_origin_year": "Sucht die Quote je Anfalljahr, unabhängig von der Zeilenfolge",
+      ".align_history": "Ordnet die Historie nach Schadennummern",
+      ".check_n": "Verlangt eine ganze Zahl ab 1",
+      ".both_genders_ok": "Meldet ein fehlendes Geschlecht",
+      "reinsurance_ok": "Verlangt Limit, lehnt negative Priority und Limit ab",
+      "exposure_ok": "Lehnt negatives und unendliches Exposure ab",
+      "fill_up_triangle": "Kommt mit mehr Zeilen als Spalten und Tail zurecht"
+    }
+  },
+  "66": {
+    "art": "tempo",
+    "titel": "XL-Anteil, künftige Renten und IBNR schneller",
+    "warum": "Der XL-Anteil wird nur für Schäden gerechnet, die die Priorität erreichen können (etwa 100 von 788). Vertragsdaten der Spätschäden werden einmal je Lauf aufbereitet.",
+    "gewinn": "CPU-Zeit −25 % bei sicr() voll, n = 300",
+    "umfang": "szenario",
+    "quelle": "full example (n = 300) 19.27 → 14.47",
+    "bitgleich": true,
+    "fehler111": [],
+    "fn": {
+      ".xl_layer": "Berechnet die XL-Schicht aus kumulierten Zahlungen",
+      ".xl_treaty": "Vertragsteil des XL-Anteils, einmal je Lauf",
+      ".xl_history_end": "Stand des XL-Anteils am Ende der Historie",
+      ".sicr_simulate": "Wickelt künftige Renten gemeinsam ab"
+    }
+  },
+  "44": {
+    "art": "funktion",
+    "titel": "Mehrere Kerne für sicr() und sicr_series()",
+    "warum": "Neues Argument cores, voreingestellt ist 1. sicr_series() liefert immer dieselben Werte; sicr() zieht ab 2 Kernen andere Zufallszahlen als mit einem, unabhängig davon, wie viele es sind.",
+    "gewinn": "10.000 Simulationen auf 4 Kernen 3,3-mal so schnell wie auf einem",
+    "umfang": "gesamt",
+    "quelle": "n = 10,000: 138 / 73 / 50 / 41 s",
+    "bitgleich": true,
+    "fehler111": [],
+    "fn": {
+      "sicr": "Neues Argument cores",
+      "sicr_series": "Neues Argument cores, mit jeder Kernzahl dieselben Werte",
+      ".rng_streams": "Eigener Zufallsstrom je Block",
+      ".tree_sums": "Addiert Blocksummen in fester Reihenfolge",
+      ".parallel_lapply": "Verteilt die Blöcke und rechnet ausgefallene Teile im Hauptprozess",
+      ".available_cores": "Zählt die nutzbaren Kerne, auch unter Containergrenzen",
+      ".available_memory": "Liest den freien Speicher",
+      ".safe_workers": "Senkt die Kernzahl, wenn Kerne oder Speicher fehlen oder n zu klein ist",
+      ".check_series_memory": "Stoppt, wenn das Ergebnis nicht in den Speicher passt"
+    }
+  },
+  "67": {
+    "art": "aufraeumen",
+    "titel": "Ungenutzter Code entfernt, sicr_series() in eigener Datei",
+    "warum": "Gleiche Ergebnisse; der Excel-Export verändert keine Option der R-Sitzung mehr.",
+    "gewinn": "",
+    "umfang": "",
+    "quelle": "",
+    "bitgleich": true,
+    "fehler111": [
+      {
+        "text": "Der Excel-Export ließ die Option openxlsx2.string_nums der Sitzung auf TRUE",
+        "fn": [
+          "add_sicr_worksheet"
+        ]
+      }
+    ],
+    "fn": {
+      "add_sicr_worksheet": "Stellt die Option openxlsx2.string_nums wieder her",
+      ".sum_per_orig_year": "Gemeinsame Summe je Anfalljahr für zwei Umrechnungen",
+      "convert_single2dev_year_triangle": "Nutzt .sum_per_orig_year()",
+      "convert_single2dev_year_prediction": "Nutzt .sum_per_orig_year()"
+    }
+  },
+  "68": {
+    "art": "tempo",
+    "titel": "Simulation folgt nur offenen Schäden",
+    "warum": "Im Mittel sind 223 von 788 Schäden offen. Nur sie werden verfolgt, und nur Zellen, die nicht 0 sind, werden geschrieben.",
+    "gewinn": "CPU-Zeit −47 % bei sicr() voll, n = 300",
+    "umfang": "szenario",
+    "quelle": "| `sicr()`, n = 300 | 2,81 | 1,49 |",
+    "bitgleich": false,
+    "fehler111": [],
+    "fn": {
+      ".sicr_sample_known": "Verfolgt nur die offenen bekannten Schäden",
+      ".pool_table": "Bereitet die Pools als Nachschlagetabelle auf",
+      ".xl_rows": "Wählt die Schäden, die die Priorität erreichen können",
+      ".xl_future": "Künftiger XL-Anteil nur für diese Schäden",
+      ".sicr_future_annuities": "Wickelt die neuen Renten einer Simulation ab",
+      ".sicr_detailed_state": "Zustand je Schaden und Jahr, nur für detailed_export",
+      ".series_layers": "Schichtsummen als Zellen statt voller Matrizen",
+      ".sicr_prepare": "Meldet unbekannte Reserveklassen und ungültige Entwicklungsjahre",
+      "compute_small_claims": "Nennt fehlende Ergebnisse beim Namen"
+    }
+  },
+  "69": {
+    "art": "funktion",
+    "titel": "Exakter Modus: sicr(exact = TRUE)",
+    "warum": "Bruttozahlungen und Quotenanteil werden ausgerechnet statt simuliert, nur der XL-Anteil bleibt Simulation. Voreingestellt ist exact = FALSE.",
+    "gewinn": "Rund 17-mal weniger Simulationen für die gleiche Genauigkeit des Nettos (Beispieldatensatz)",
+    "umfang": "gesamt",
+    "quelle": "genügen damit rund 17-mal weniger Realisationen",
+    "bitgleich": true,
+    "fehler111": [],
+    "fn": {
+      "sicr": "Neues Argument exact",
+      ".exact_means": "Exakte Erwartungswerte aller Teile außer dem XL-Anteil",
+      ".exact_known": "Bekannte Schäden und ihre künftigen Renten",
+      ".exact_active": "Laufende Renten",
+      ".exact_ibnr": "Spätschäden: Mittel über die Schäden des Pools",
+      ".payment_probability": "Wahrscheinlichkeit einer Rentenzahlung je Jahr",
+      ".xl_correction": "Korrigiert den simulierten XL-Anteil mit den exakten Bruttozahlungen"
+    }
+  }
+}

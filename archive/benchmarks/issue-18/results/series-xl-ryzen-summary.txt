@@ -1,0 +1,11 @@
+Load before the runs, taken 2026-12-20 01:26:00 UTC:
+
+0.95 1.03 1.25 1/2199 580735
+Run 2: skip vs #30 (--base=6376f5c --cand=92a5038, three series scenarios)
+
+IDENTICAL: sicr_series_full_n100=TRUE sicr_series_full_n100_detail=TRUE sicr_series_full_n1000=TRUE 
+SUMMARY (median CPU seconds; gain = 1 - cand/base; nonGC = cpu - gc)
+sicr_series_full_n100          cpu base    2.651 cand    2.167 gain  +18.3 % | nonGC base    2.171 cand    1.709 gain  +21.3 %
+sicr_series_full_n100_detail   cpu base    4.535 cand    4.097 gain   +9.7 % | nonGC base    3.875 cand    3.481 gain  +10.2 %
+sicr_series_full_n1000         cpu base   21.968 cand   17.502 gain  +20.3 % | nonGC base   21.262 cand   16.887 gain  +20.6 %
+

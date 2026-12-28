@@ -1,0 +1,7 @@
+   user  system elapsed 
+  1.125   0.000   1.126 
+   user  system elapsed 
+  0.468   0.016   0.484 
+   user  system elapsed 
+  0.411   0.004   0.415 
+(vierte Mappe nach 60 s abgebrochen)

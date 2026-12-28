@@ -1,0 +1,16 @@
+diff --git a/R/sicr.R b/R/sicr.R
+index d9c5a83..d95c698 100644
+--- a/R/sicr.R
++++ b/R/sicr.R
+@@ -140,6 +140,11 @@ sicr <- function(n,
+    # ----- Transform history into a matrix to prevent errors
+    history <- rbind(history) # NULL remains NULL, matrix remains matrix, vector becomes matrix
+ 
++   # Bring history into the order of large_claims_list, because all matrices are combined row by row.
++   if (all(large_claims_list$Claim_id %in% rownames(history))) {
++      history <- history[match(large_claims_list$Claim_id, rownames(history)), , drop = FALSE]
++   }
++
+ 
+    # ----- pools as matrix for faster simulation -----
+    start_of_tail <- attr(pools, "start_of_tail")

@@ -1,0 +1,9 @@
+sicr_full_n200                   identical=TRUE  attributes=TRUE  seed=TRUE  max_rel_cell=0 rel_total=0
+sicr_full_n200_seed42            identical=TRUE  attributes=TRUE  seed=TRUE  max_rel_cell=0 rel_total=0
+sicr_noann_n200                  identical=TRUE  attributes=TRUE  seed=TRUE  max_rel_cell=0 rel_total=0
+sicr_minimal_n200                identical=TRUE  attributes=TRUE  seed=TRUE  max_rel_cell=0 rel_total=0
+sicr_minimaldata_n200            identical=TRUE  attributes=TRUE  seed=TRUE  max_rel_cell=0 rel_total=0
+sicr_full_n50_detailed           identical=TRUE  attributes=TRUE  seed=TRUE  max_rel_cell=0 rel_total=0
+sicr_series_full_n50             identical=TRUE  attributes=TRUE  seed=TRUE  max_rel_cell=0 rel_total=0
+sicr_series_full_n20_detail      identical=TRUE  attributes=TRUE  seed=TRUE  max_rel_cell=0 rel_total=0
+WORST max_rel_cell=0 (Grenze 1e-4)

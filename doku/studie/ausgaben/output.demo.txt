@@ -1,0 +1,8 @@
+> output <- "Future"
+> output == "future"
+[1] FALSE
+> output
+[1] "Future"
+> output <- "future"
+> output
+[1] "future"

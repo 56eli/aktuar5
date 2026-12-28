@@ -1,0 +1,5 @@
+   user  system elapsed 
+  0.217   0.036   0.253 
+   user  system elapsed 
+  0.150   0.028   0.178 
+[1] TRUE

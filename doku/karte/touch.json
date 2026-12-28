@@ -1,0 +1,565 @@
+{
+"#69": {
+"neu": [
+".exact_means",
+".payment_probability",
+".exact_known",
+".exact_active",
+".exact_ibnr",
+".xl_correction",
+".standard_error_text"
+],
+"entfernt": [],
+"geändert": [
+".sicr_run_blocks",
+"sicr",
+".sicr_simulate",
+".sicr_sample_block",
+".sicr_print_summary",
+".sicr_standard_error"
+]
+},
+"#68": {
+"neu": [
+".xl_rows",
+".xl_future",
+".pool_table",
+".sicr_sample_known",
+".sicr_detailed_state",
+".sicr_future_annuities",
+".not_zero",
+".sicr_row_names",
+".series_layers"
+],
+"entfernt": [
+".matrix_total",
+".xl_set_dimnames",
+".xl_cashflow_internal",
+"pools2matrix",
+"get_matrix_info",
+".sicr_layer_plan",
+".sicr_output_writer",
+".series_layer_sum"
+],
+"geändert": [
+"roll_out_annuity",
+".active_rollout_plan",
+".active_rollout_draw",
+".sicr_parallel_sums",
+".xl_layer",
+".xl_treaty",
+"xl_cashflow",
+".estimated_seconds",
+".sicr_prepare",
+".sicr_simulate",
+".sicr_block_setup",
+".sicr_sample_block",
+".sicr_ibnr_meta",
+".sicr_sample_ibnr",
+".sicr_build_output",
+"sicr_series",
+".series_part",
+"compute_small_claims",
+"compute_special_claims"
+]
+},
+"#67": {
+"neu": [
+".sum_per_orig_year"
+],
+"entfernt": [],
+"geändert": [
+"add_sicr_worksheet",
+"convert_single2dev_year_triangle",
+"convert_single2dev_year_prediction",
+".sicr_prepare",
+".sicr_simulate"
+]
+},
+"#44": {
+"neu": [
+".parallel_block_count",
+".check_cores",
+".block_sizes",
+".rng_streams",
+".add_block_sums",
+".tree_name",
+".tree_sums",
+".tree_total",
+".sicr_run_blocks",
+".split_ranges",
+".sicr_parallel_sums",
+".parallel_task",
+".parallel_try_task",
+".start_socket_cluster",
+".stop_socket_cluster",
+".parallel_type",
+".parallel_lapply",
+".series_part",
+".safeguards_on",
+".read_number",
+".cgroup_dirs",
+".available_cores",
+".group_free_memory",
+".available_memory",
+".estimated_seconds",
+".worker_memory",
+".safe_workers",
+".check_series_memory",
+".sicr_block_setup",
+".sicr_sample_block"
+],
+"entfernt": [],
+"geändert": [
+"sicr_series",
+"sicr",
+".sicr_simulate"
+]
+},
+"#66": {
+"neu": [
+".xl_layer",
+".xl_treaty",
+".xl_history_end"
+],
+"entfernt": [],
+"geändert": [
+".xl_prepare_state",
+".xl_cashflow_internal",
+".sicr_prepare",
+".sicr_simulate",
+".sicr_ibnr_meta",
+".sicr_sample_ibnr"
+]
+},
+"#63": {
+"neu": [
+".both_genders_ok",
+".quota_share_per_origin_year",
+".align_history",
+".check_n"
+],
+"entfernt": [],
+"geändert": [
+"aggregate_large_claims_results",
+".gapless_per_gender",
+"exposure_ok",
+"reinsurance_ok",
+"mortality_ok",
+"age_shift_ok",
+"get_expected_ibnr_numbers",
+"prepare_ibnr",
+"sicr_series",
+"xl_cashflow",
+"sicr",
+".sicr_prepare",
+"fill_up_triangle",
+"compute_small_claims",
+"compute_special_claims"
+]
+},
+"#4": {
+"neu": [],
+"geändert": [
+"inc2cum",
+"cum2inc",
+"sicr",
+"compute_small_claims"
+],
+"entfernt": []
+},
+"#5": {
+"neu": [],
+"geändert": [
+"generate_annuities_prediction",
+"generate_triangle",
+"generate_history_per_claim",
+"add_missing_years",
+"add_columns",
+"add_indexed_columns",
+"generate_pools",
+"pools2dataframe",
+"pools2matrix",
+"generate_small_claims_annuities_parameters",
+"generate_small_claims_future_annuities",
+"rollout_best_estimate"
+],
+"entfernt": []
+},
+"#6": {
+"neu": [
+".xl_cashflow_reference",
+".xl_prepare_state",
+".xl_set_dimnames",
+".xl_cashflow_internal"
+],
+"geändert": [
+"xl_cashflow",
+"sicr"
+],
+"entfernt": []
+},
+"#7": {
+"neu": [
+".generate_annuity_payments_reference",
+".annuity_age_shift_fast",
+".annuity_probabilities_fast",
+".annuity_probabilities_reference",
+".get_additive_ibnr_model_reference",
+".round_expected_ibnr_numbers_reference",
+".ibnr_transform2dataframe_reference",
+".generate_ibnr_pools_reference"
+],
+"geändert": [
+"generate_annuity_payments",
+"generate_annuity_probabilities",
+"get_additive_ibnr_model",
+"round_expected_ibnr_numbers",
+"ibnr_transform2dataframe",
+"generate_ibnr_pools",
+"compute_special_claims"
+],
+"entfernt": []
+},
+"#8": {
+"neu": [
+".sicr_sheet_data",
+".pools_overview_sizes",
+".generate_xl_indices_per_claim_reference",
+".sicr_prepare",
+".sicr_simulate"
+],
+"geändert": [
+"add_sicr_worksheet",
+"plot_pools_overview",
+"sicr_series",
+"generate_xl_indices_per_claim",
+"sicr"
+],
+"entfernt": []
+},
+"#9": {
+"neu": [
+".generate_history_per_claim_fast"
+],
+"geändert": [
+"generate_history_per_claim",
+".sicr_simulate"
+],
+"entfernt": []
+},
+"#11": {
+"neu": [],
+"geändert": [
+"claims_data_ok",
+"pools2matrix"
+],
+"entfernt": []
+},
+"#12": {
+"neu": [],
+"geändert": [
+".sicr_simulate"
+],
+"entfernt": []
+},
+"#13": {
+"neu": [],
+"geändert": [
+"sicr_series"
+],
+"entfernt": []
+},
+"#14": {
+"neu": [],
+"geändert": [
+"filter_large_claims",
+"attach_future_annuities"
+],
+"entfernt": []
+},
+"#19": {
+"neu": [],
+"geändert": [
+".sicr_prepare",
+".sicr_simulate"
+],
+"entfernt": []
+},
+"#20": {
+"neu": [
+".cumulate_from"
+],
+"geändert": [
+".xl_prepare_state",
+".xl_cashflow_internal"
+],
+"entfernt": []
+},
+"#21": {
+"neu": [],
+"geändert": [
+".xl_prepare_state",
+".xl_cashflow_internal",
+".sicr_simulate"
+],
+"entfernt": []
+},
+"#22": {
+"neu": [],
+"geändert": [
+".sicr_simulate"
+],
+"entfernt": []
+},
+"#23": {
+"neu": [],
+"geändert": [
+"sicr_series",
+".sicr_simulate"
+],
+"entfernt": []
+},
+"#27": {
+"neu": [],
+"geändert": [
+"sicr_series",
+".sicr_simulate"
+],
+"entfernt": []
+},
+"#30": {
+"neu": [],
+"geändert": [
+".xl_cashflow_internal",
+".sicr_simulate"
+],
+"entfernt": []
+},
+"#32": {
+"neu": [
+".active_rollout_plan",
+".active_rollout_draw"
+],
+"geändert": [
+"roll_out_active_annuities",
+".sicr_simulate"
+],
+"entfernt": []
+},
+"#31": {
+"neu": [
+".progress_due"
+],
+"geändert": [
+"sicr_series",
+".sicr_simulate"
+],
+"entfernt": []
+},
+"#37": {
+"neu": [
+".matrix_total"
+],
+"geändert": [
+".sicr_simulate"
+],
+"entfernt": []
+},
+"#38": {
+"neu": [
+".series_layer_sum"
+],
+"geändert": [
+"sicr_series"
+],
+"entfernt": []
+},
+"#40": {
+"neu": [
+".sicr_sample_next_year",
+".sicr_add_xl",
+".sicr_ibnr_meta",
+".sicr_sample_ibnr",
+".sicr_build_output",
+".sicr_print_summary",
+".sicr_standard_error"
+],
+"geändert": [
+".sicr_simulate"
+],
+"entfernt": []
+},
+"#41": {
+"neu": [
+".annuity_age_shift",
+".annuity_probabilities",
+".sort_claim_rows",
+".previous_row",
+".plain_claim_rows"
+],
+"geändert": [
+"generate_annuity_payments",
+"generate_annuity_probabilities",
+"generate_history_per_claim",
+"claims_data_ok",
+"indices_ok",
+"add_missing_years",
+"add_columns",
+"add_indexed_columns",
+"filter_large_claims",
+"attach_future_annuities",
+"generate_pools",
+"get_additive_ibnr_model",
+"round_expected_ibnr_numbers",
+"ibnr_transform2dataframe",
+"generate_ibnr_pools",
+"generate_xl_indices_per_claim",
+".xl_prepare_state",
+".xl_cashflow_internal",
+"xl_cashflow",
+"pools2matrix",
+".sicr_simulate",
+".sicr_build_output"
+],
+"entfernt": [
+".generate_annuity_payments_reference",
+".annuity_age_shift_fast",
+".annuity_probabilities_fast",
+".annuity_probabilities_reference",
+".generate_history_per_claim_fast",
+".get_additive_ibnr_model_reference",
+".round_expected_ibnr_numbers_reference",
+".ibnr_transform2dataframe_reference",
+".generate_ibnr_pools_reference",
+".generate_xl_indices_per_claim_reference",
+".xl_cashflow_reference",
+".sicr_add_xl"
+]
+},
+"#42": {
+"neu": [
+".check_tail_years"
+],
+"geändert": [
+"generate_pools",
+".sicr_prepare",
+".sicr_simulate",
+".sicr_ibnr_meta",
+".sicr_sample_ibnr"
+],
+"entfernt": [
+".sicr_sample_next_year"
+]
+},
+"#43": {
+"neu": [
+".frame_ok",
+".annuities_ok",
+".gapless_per_gender",
+".reserve_vs_be_bars",
+".reserves_overview",
+".allocation_pie",
+".backtesting_values",
+".backtesting_1y_per_group"
+],
+"geändert": [
+"active_annuities_ok",
+"pool_of_annuities_ok",
+"claims_data_ok",
+"exposure_ok",
+"historic_indices_ok",
+"indices_ok",
+"reinsurance_ok",
+"mortality_ok",
+"age_shift_ok",
+"plot_reserve_vs_be",
+"plot_reserve_vs_be_per_claim",
+"plot_pools_overview",
+"backtesting_1y_per_reserve_class",
+"backtesting_1y_per_origin_year",
+"backtesting_1y_single_per_dev_year",
+"backtesting_multiyears"
+],
+"entfernt": []
+},
+"#46": {
+"neu": [],
+"geändert": [
+"compute_small_claims"
+],
+"entfernt": []
+},
+"#47": {
+"neu": [],
+"geändert": [
+".sicr_simulate"
+],
+"entfernt": []
+},
+"#48": {
+"neu": [],
+"geändert": [
+"plot_reserve_vs_be_per_claim",
+"plot_pools_overview",
+"sicr_series",
+".sicr_build_output",
+".sicr_standard_error",
+"roll_out_single_claim"
+],
+"entfernt": [
+"sample_1"
+]
+},
+"#49": {
+"neu": [],
+"geändert": [
+".sicr_simulate",
+".sicr_sample_ibnr"
+],
+"entfernt": []
+},
+"#50": {
+"neu": [],
+"geändert": [
+".xl_cashflow_internal"
+],
+"entfernt": []
+},
+"#51": {
+"neu": [
+".sicr_layer_plan",
+".sicr_output_writer"
+],
+"geändert": [
+"sicr_series",
+".series_layer_sum",
+".sicr_simulate",
+".sicr_build_output"
+],
+"entfernt": []
+},
+"#52": {
+"neu": [],
+"geändert": [
+".sicr_simulate"
+],
+"entfernt": []
+},
+"#53": {
+"neu": [],
+"geändert": [
+".sicr_simulate"
+],
+"entfernt": []
+},
+"#58": {
+"neu": [],
+"geändert": [
+"add_sicr_worksheet",
+"add_sicr_aggr_worksheet",
+".xl_prepare_state"
+],
+"entfernt": []
+}
+}

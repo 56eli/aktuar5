@@ -1,0 +1,7 @@
+> tafel <- data.frame(Probability = c(0.1, -0.2))
+> tafel$Probabilty
+NULL
+> any(tafel$Probabilty < 0)
+[1] FALSE
+> any(tafel$Probability < 0)
+[1] TRUE

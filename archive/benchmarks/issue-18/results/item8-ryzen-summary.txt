@@ -1,0 +1,16 @@
+IDENTICAL: sicr_full_n100=TRUE sicr_noann_n100=TRUE sicr_full_n100_detailed=TRUE sicr_full_n1000=TRUE sicr_noann_n1000=TRUE sicr_series_full_n100=TRUE sicr_series_full_n100_detail=TRUE sicr_series_full_n1000=TRUE sicr_full_n10000=TRUE 
+SUMMARY (median CPU seconds; gain = 1 - cand/base; nonGC = cpu - gc)
+sicr_full_n100                 cpu base    2.304 cand    2.346 gain   -1.8 % | nonGC base    1.696 cand    1.703 gain   -0.4 %
+sicr_noann_n100                cpu base    1.192 cand    1.216 gain   -2.0 % | nonGC base    0.884 cand    0.905 gain   -2.4 %
+sicr_full_n100_detailed        cpu base    2.558 cand    2.605 gain   -1.8 % | nonGC base    1.845 cand    1.856 gain   -0.6 %
+sicr_full_n1000                cpu base   23.508 cand   22.433 gain   +4.6 % | nonGC base   17.781 cand   16.874 gain   +5.1 %
+sicr_noann_n1000               cpu base   11.598 cand   11.713 gain   -1.0 % | nonGC base    9.570 cand    9.698 gain   -1.3 %
+sicr_series_full_n100          cpu base    4.457 cand    2.859 gain  +35.9 % | nonGC base    3.245 cand    2.334 gain  +28.1 %
+sicr_series_full_n100_detail   cpu base    5.696 cand    5.042 gain  +11.5 % | nonGC base    5.141 cand    4.283 gain  +16.7 %
+sicr_series_full_n1000         cpu base   34.694 cand   24.017 gain  +30.8 % | nonGC base   32.210 cand   23.233 gain  +27.9 %
+sicr_full_n10000               cpu base  165.421 cand  174.006 gain   -5.2 % | nonGC base  160.746 cand  168.972 gain   -5.1 %
+Wrote ryzen-out/result.json 
+
+loadavg before/after:
+3.46 3.29 4.23 5/2806 426068
+2.97 2.66 2.98 4/2451 440021

@@ -1,0 +1,263 @@
+ry-pr21n1 + ry-ctl-n1: 56eli/aktuar3 benchmarks/issue-18/ryzen.R (pc1)
+git fetch origin && git checkout --detach origin/main -> HEAD 6301a3fc0a389d6acf588b783fa9a479816ee26a; git status --short before: (empty)
+
+Commands (run in the aktuar3 clone, sequentially):
+  Rscript benchmarks/issue-18/ryzen.R --base=40a405c --cand=b32e95c --out=../ry-pr21n1 --rounds=15 --only=sicr_full_n1,sicr_full_n10
+  Rscript benchmarks/issue-18/ryzen.R --base=bcc6843 --cand=87a74d8 --out=../ry-ctl-n1 --rounds=15 --only=sicr_full_n1,sicr_full_n10
+
+== /proc/loadavg before ry-pr21n1
+So 20. Dez 17:48:49 UTC 2026
+1.21 1.12 1.02 1/1146 260110
+6301a3fc0a389d6acf588b783fa9a479816ee26a
+== /proc/loadavg between runs
+So 20. Dez 17:57:58 UTC 2026
+0.98 0.97 0.98 1/1118 264827
+
+== ry-pr21n1 STDOUT
+So 20. Dez 17:48:54 UTC 2026
+Idle check: other processes use 0.14 cores (gate limit 0.25)
+round 1 base done (load 1.03, other processes max 0.19 cores)
+round 1 cand done (load 1.08, other processes max 0.21 cores)
+round 2 cand done (load 0.99, other processes max 0.22 cores)
+round 2 base done (load 0.91, other processes max 0.22 cores)
+round 3 base done (load 0.85, other processes max 0.20 cores)
+round 3 cand: re-running sicr_full_n10 (other processes used > 0.25 cores)
+round 3 cand done (load 0.80, other processes max 0.20 cores)
+round 4 cand done (load 0.74, other processes max 0.18 cores)
+round 4 base done (load 0.85, other processes max 0.18 cores)
+round 5 base done (load 0.81, other processes max 0.20 cores)
+round 5 cand done (load 0.78, other processes max 0.24 cores)
+round 6 cand done (load 0.80, other processes max 0.20 cores)
+round 6 base: re-running sicr_full_n10 (other processes used > 0.25 cores)
+round 6 base done (load 0.77, other processes max 0.18 cores)
+round 7 base done (load 0.72, other processes max 0.19 cores)
+round 7 cand done (load 0.78, other processes max 0.18 cores)
+round 8 cand done (load 0.75, other processes max 0.19 cores)
+round 8 base done (load 0.72, other processes max 0.19 cores)
+round 9 base done (load 0.77, other processes max 0.20 cores)
+round 9 cand done (load 0.81, other processes max 0.21 cores)
+round 10 cand done (load 0.76, other processes max 0.18 cores)
+round 10 base done (load 0.73, other processes max 0.21 cores)
+round 11 base done (load 1.01, other processes max 0.20 cores)
+round 11 cand done (load 0.93, other processes max 0.22 cores)
+round 12 cand done (load 0.87, other processes max 0.20 cores)
+round 12 base: re-running sicr_full_n10 (other processes used > 0.25 cores)
+round 12 base done (load 0.88, other processes max 0.17 cores)
+round 13 base done (load 0.79, other processes max 0.19 cores)
+round 13 cand: re-running sicr_full_n1,sicr_full_n10 (other processes used > 0.25 cores)
+waiting: other processes use 0.37 cores (limit 0.25)
+waiting: other processes use 0.65 cores (limit 0.25)
+waiting: other processes use 0.28 cores (limit 0.25)
+round 13 cand done (load 1.26, other processes max 0.24 cores)
+round 14 cand done (load 1.14, other processes max 0.18 cores)
+round 14 base done (load 1.02, other processes max 0.22 cores)
+round 15 base: re-running sicr_full_n10 (other processes used > 0.25 cores)
+round 15 base done (load 0.94, other processes max 0.21 cores)
+round 15 cand done (load 0.89, other processes max 0.19 cores)
+
+IDENTICAL: sicr_full_n1=TRUE sicr_full_n10=TRUE 
+SUMMARY (median CPU seconds per call; gain = 1 - cand/base; nonGC = cpu - gc; reps = calls per timing)
+sicr_full_n1                   cpu base   0.1265 cand   0.1278 gain   -1.1 % | nonGC base   0.0549 cand   0.0568 gain   -3.6 % | reps 22
+sicr_full_n10                  cpu base   0.3070 cand   0.2890 gain   +5.9 % | nonGC base   0.2016 cand   0.1824 gain   +9.5 % | reps 5
+LOAD GATE: limit 0.25 cores; other processes during a timed scenario: median 0.179, max 0.243; re-runs 6; still above the limit after 3 re-runs: 0
+Wrote /tmp/claude-1000/s/995183227617/scratchpad/bench2/ry-pr21n1/result.json 
+exit 0
+So 20. Dez 17:57:58 UTC 2026
+
+== ry-pr21n1/summary.tsv
+scenario	reps	base_cpu	cand_cpu	gain_pct	nongc_gain_pct	identical
+sicr_full_n1	22	0.1264545	0.1278182	-1.07841160259223	-3.56263468627021	TRUE
+sicr_full_n10	5	0.307	0.289	5.86319218241043	9.52380952380952	TRUE
+
+== ry-pr21n1/result.json
+{
+ "base": "40a405ccb3619602f090bec02d9e43abfc173248", "cand": "b32e95c0736335bc8d27853d13cb2c0a76db016c",
+ "scale": 1, "r": "R version 4.3.3 (2024-02-29)", "cpu": "AMD Ryzen 5 2400G with Radeon Vega Graphics", "cores": 8, "installed_deps": [],
+ "identical": {"sicr_full_n1": true, "sicr_full_n10": true},
+ "rows": [
+  {"round": 1, "label": "base", "scenario": "sicr_full_n1", "seconds": 0.126773, "cpu": 0.126773, "gc": 0.0719091, "load_before": 1.03, "foreign": 0.186805, "idle_before": 0.132, "attempt": 1, "reps": 22},
+  {"round": 1, "label": "base", "scenario": "sicr_full_n10", "seconds": 0.308600, "cpu": 0.308600, "gc": 0.1050000, "load_before": 1.03, "foreign": 0.186001, "idle_before": 0.132, "attempt": 1, "reps": 5},
+  {"round": 1, "label": "cand", "scenario": "sicr_full_n1", "seconds": 0.127000, "cpu": 0.127000, "gc": 0.0708636, "load_before": 1.08, "foreign": 0.184681, "idle_before": 0.144, "attempt": 1, "reps": 22},
+  {"round": 1, "label": "cand", "scenario": "sicr_full_n10", "seconds": 0.290000, "cpu": 0.289800, "gc": 0.1070000, "load_before": 1.08, "foreign": 0.207586, "idle_before": 0.144, "attempt": 1, "reps": 5},
+  {"round": 2, "label": "cand", "scenario": "sicr_full_n1", "seconds": 0.128682, "cpu": 0.128636, "gc": 0.0714091, "load_before": 0.99, "foreign": 0.180148, "idle_before": 0.140, "attempt": 1, "reps": 22},
+  {"round": 2, "label": "cand", "scenario": "sicr_full_n10", "seconds": 0.285200, "cpu": 0.285200, "gc": 0.1060000, "load_before": 0.99, "foreign": 0.220196, "idle_before": 0.140, "attempt": 1, "reps": 5},
+  {"round": 2, "label": "base", "scenario": "sicr_full_n1", "seconds": 0.126909, "cpu": 0.126954, "gc": 0.0717727, "load_before": 0.91, "foreign": 0.167264, "idle_before": 0.140, "attempt": 1, "reps": 22},
+  {"round": 2, "label": "base", "scenario": "sicr_full_n10", "seconds": 0.307200, "cpu": 0.307400, "gc": 0.1044000, "load_before": 0.91, "foreign": 0.223307, "idle_before": 0.140, "attempt": 1, "reps": 5},
+  {"round": 3, "label": "base", "scenario": "sicr_full_n1", "seconds": 0.126091, "cpu": 0.126091, "gc": 0.0711364, "load_before": 0.85, "foreign": 0.175198, "idle_before": 0.126, "attempt": 1, "reps": 22},
+  {"round": 3, "label": "base", "scenario": "sicr_full_n10", "seconds": 0.302800, "cpu": 0.302800, "gc": 0.1042000, "load_before": 0.85, "foreign": 0.202114, "idle_before": 0.126, "attempt": 1, "reps": 5},
+  {"round": 3, "label": "cand", "scenario": "sicr_full_n1", "seconds": 0.127864, "cpu": 0.127818, "gc": 0.0710000, "load_before": 0.80, "foreign": 0.184145, "idle_before": 0.154, "attempt": 1, "reps": 22},
+  {"round": 3, "label": "cand", "scenario": "sicr_full_n10", "seconds": 0.301400, "cpu": 0.301400, "gc": 0.1202000, "load_before": 0.77, "foreign": 0.201062, "idle_before": 0.134, "attempt": 2, "reps": 5},
+  {"round": 4, "label": "cand", "scenario": "sicr_full_n1", "seconds": 0.126727, "cpu": 0.126727, "gc": 0.0715454, "load_before": 0.74, "foreign": 0.165710, "idle_before": 0.126, "attempt": 1, "reps": 22},
+  {"round": 4, "label": "cand", "scenario": "sicr_full_n10", "seconds": 0.289000, "cpu": 0.289000, "gc": 0.1060000, "load_before": 0.74, "foreign": 0.183391, "idle_before": 0.126, "attempt": 1, "reps": 5},
+  {"round": 4, "label": "base", "scenario": "sicr_full_n1", "seconds": 0.129909, "cpu": 0.129864, "gc": 0.0719091, "load_before": 0.85, "foreign": 0.165500, "idle_before": 0.138, "attempt": 1, "reps": 22},
+  {"round": 4, "label": "base", "scenario": "sicr_full_n10", "seconds": 0.304800, "cpu": 0.304800, "gc": 0.1046000, "load_before": 0.85, "foreign": 0.181102, "idle_before": 0.138, "attempt": 1, "reps": 5},
+  {"round": 5, "label": "base", "scenario": "sicr_full_n1", "seconds": 0.125909, "cpu": 0.125909, "gc": 0.0711818, "load_before": 0.81, "foreign": 0.173285, "idle_before": 0.148, "attempt": 1, "reps": 22},
+  {"round": 5, "label": "base", "scenario": "sicr_full_n10", "seconds": 0.306000, "cpu": 0.306000, "gc": 0.1044000, "load_before": 0.81, "foreign": 0.196078, "idle_before": 0.148, "attempt": 1, "reps": 5},
+  {"round": 5, "label": "cand", "scenario": "sicr_full_n1", "seconds": 0.128454, "cpu": 0.128454, "gc": 0.0713636, "load_before": 0.78, "foreign": 0.164190, "idle_before": 0.140, "attempt": 1, "reps": 22},
+  {"round": 5, "label": "cand", "scenario": "sicr_full_n10", "seconds": 0.292800, "cpu": 0.292800, "gc": 0.1068000, "load_before": 0.78, "foreign": 0.243169, "idle_before": 0.140, "attempt": 1, "reps": 5},
+  {"round": 6, "label": "cand", "scenario": "sicr_full_n1", "seconds": 0.126091, "cpu": 0.126091, "gc": 0.0709546, "load_before": 0.80, "foreign": 0.167989, "idle_before": 0.130, "attempt": 1, "reps": 22},
+  {"round": 6, "label": "cand", "scenario": "sicr_full_n10", "seconds": 0.288400, "cpu": 0.288400, "gc": 0.1046000, "load_before": 0.80, "foreign": 0.199723, "idle_before": 0.130, "attempt": 1, "reps": 5},
+  {"round": 6, "label": "base", "scenario": "sicr_full_n1", "seconds": 0.126227, "cpu": 0.126227, "gc": 0.0722727, "load_before": 0.77, "foreign": 0.170328, "idle_before": 0.138, "attempt": 1, "reps": 22},
+  {"round": 6, "label": "base", "scenario": "sicr_full_n10", "seconds": 0.341000, "cpu": 0.341200, "gc": 0.1382000, "load_before": 0.74, "foreign": 0.178299, "idle_before": 0.136, "attempt": 2, "reps": 5},
+  {"round": 7, "label": "base", "scenario": "sicr_full_n1", "seconds": 0.127364, "cpu": 0.127318, "gc": 0.0713182, "load_before": 0.72, "foreign": 0.160243, "idle_before": 0.128, "attempt": 1, "reps": 22},
+  {"round": 7, "label": "base", "scenario": "sicr_full_n10", "seconds": 0.307000, "cpu": 0.307000, "gc": 0.1056000, "load_before": 0.72, "foreign": 0.185668, "idle_before": 0.128, "attempt": 1, "reps": 5},
+  {"round": 7, "label": "cand", "scenario": "sicr_full_n1", "seconds": 0.130182, "cpu": 0.130136, "gc": 0.0720454, "load_before": 0.78, "foreign": 0.180517, "idle_before": 0.128, "attempt": 1, "reps": 22},
+  {"round": 7, "label": "cand", "scenario": "sicr_full_n10", "seconds": 0.289800, "cpu": 0.289800, "gc": 0.1060000, "load_before": 0.78, "foreign": 0.166322, "idle_before": 0.128, "attempt": 1, "reps": 5},
+  {"round": 8, "label": "cand", "scenario": "sicr_full_n1", "seconds": 0.126182, "cpu": 0.126182, "gc": 0.0717273, "load_before": 0.75, "foreign": 0.163545, "idle_before": 0.134, "attempt": 1, "reps": 22},
+  {"round": 8, "label": "cand", "scenario": "sicr_full_n10", "seconds": 0.286200, "cpu": 0.286200, "gc": 0.1084000, "load_before": 0.75, "foreign": 0.194969, "idle_before": 0.134, "attempt": 1, "reps": 5},
+  {"round": 8, "label": "base", "scenario": "sicr_full_n1", "seconds": 0.126454, "cpu": 0.126454, "gc": 0.0717727, "load_before": 0.72, "foreign": 0.161035, "idle_before": 0.146, "attempt": 1, "reps": 22},
+  {"round": 8, "label": "base", "scenario": "sicr_full_n10", "seconds": 0.304800, "cpu": 0.304800, "gc": 0.1062000, "load_before": 0.72, "foreign": 0.194226, "idle_before": 0.146, "attempt": 1, "reps": 5},
+  {"round": 9, "label": "base", "scenario": "sicr_full_n1", "seconds": 0.126046, "cpu": 0.126091, "gc": 0.0708182, "load_before": 0.77, "foreign": 0.171655, "idle_before": 0.132, "attempt": 1, "reps": 22},
+  {"round": 9, "label": "base", "scenario": "sicr_full_n10", "seconds": 0.305400, "cpu": 0.305200, "gc": 0.1040000, "load_before": 0.77, "foreign": 0.199083, "idle_before": 0.132, "attempt": 1, "reps": 5},
+  {"round": 9, "label": "cand", "scenario": "sicr_full_n1", "seconds": 0.126864, "cpu": 0.126818, "gc": 0.0708182, "load_before": 0.81, "foreign": 0.150484, "idle_before": 0.130, "attempt": 1, "reps": 22},
+  {"round": 9, "label": "cand", "scenario": "sicr_full_n10", "seconds": 0.292000, "cpu": 0.291800, "gc": 0.1070000, "load_before": 0.81, "foreign": 0.213014, "idle_before": 0.130, "attempt": 1, "reps": 5},
+  {"round": 10, "label": "cand", "scenario": "sicr_full_n1", "seconds": 0.129046, "cpu": 0.129046, "gc": 0.0716364, "load_before": 0.76, "foreign": 0.151814, "idle_before": 0.106, "attempt": 1, "reps": 22},
+  {"round": 10, "label": "cand", "scenario": "sicr_full_n10", "seconds": 0.285200, "cpu": 0.285000, "gc": 0.1066000, "load_before": 0.76, "foreign": 0.178822, "idle_before": 0.106, "attempt": 1, "reps": 5},
+  {"round": 10, "label": "base", "scenario": "sicr_full_n1", "seconds": 0.126591, "cpu": 0.126546, "gc": 0.0717273, "load_before": 0.73, "foreign": 0.135009, "idle_before": 0.132, "attempt": 1, "reps": 22},
+  {"round": 10, "label": "base", "scenario": "sicr_full_n10", "seconds": 0.310200, "cpu": 0.310000, "gc": 0.1050000, "load_before": 0.73, "foreign": 0.212766, "idle_before": 0.132, "attempt": 1, "reps": 5},
+  {"round": 11, "label": "base", "scenario": "sicr_full_n1", "seconds": 0.125909, "cpu": 0.125909, "gc": 0.0715454, "load_before": 1.01, "foreign": 0.155235, "idle_before": 0.120, "attempt": 1, "reps": 22},
+  {"round": 11, "label": "base", "scenario": "sicr_full_n10", "seconds": 0.308800, "cpu": 0.308800, "gc": 0.1066000, "load_before": 1.01, "foreign": 0.198186, "idle_before": 0.120, "attempt": 1, "reps": 5},
+  {"round": 11, "label": "cand", "scenario": "sicr_full_n1", "seconds": 0.128864, "cpu": 0.128818, "gc": 0.0707727, "load_before": 0.93, "foreign": 0.153792, "idle_before": 0.126, "attempt": 1, "reps": 22},
+  {"round": 11, "label": "cand", "scenario": "sicr_full_n10", "seconds": 0.290400, "cpu": 0.290400, "gc": 0.1062000, "load_before": 0.93, "foreign": 0.219008, "idle_before": 0.126, "attempt": 1, "reps": 5},
+  {"round": 12, "label": "cand", "scenario": "sicr_full_n1", "seconds": 0.129227, "cpu": 0.129182, "gc": 0.0708636, "load_before": 0.87, "foreign": 0.168132, "idle_before": 0.110, "attempt": 1, "reps": 22},
+  {"round": 12, "label": "cand", "scenario": "sicr_full_n10", "seconds": 0.285800, "cpu": 0.285600, "gc": 0.1058000, "load_before": 0.87, "foreign": 0.197341, "idle_before": 0.110, "attempt": 1, "reps": 5},
+  {"round": 12, "label": "base", "scenario": "sicr_full_n1", "seconds": 0.126818, "cpu": 0.126773, "gc": 0.0710909, "load_before": 0.88, "foreign": 0.143728, "idle_before": 0.132, "attempt": 1, "reps": 22},
+  {"round": 12, "label": "base", "scenario": "sicr_full_n10", "seconds": 0.340600, "cpu": 0.340600, "gc": 0.1390000, "load_before": 0.83, "foreign": 0.174398, "idle_before": 0.116, "attempt": 2, "reps": 5},
+  {"round": 13, "label": "base", "scenario": "sicr_full_n1", "seconds": 0.125182, "cpu": 0.125136, "gc": 0.0708636, "load_before": 0.79, "foreign": 0.158678, "idle_before": 0.116, "attempt": 1, "reps": 22},
+  {"round": 13, "label": "base", "scenario": "sicr_full_n10", "seconds": 0.302000, "cpu": 0.302000, "gc": 0.1048000, "load_before": 0.79, "foreign": 0.192053, "idle_before": 0.116, "attempt": 1, "reps": 5},
+  {"round": 13, "label": "cand", "scenario": "sicr_full_n1", "seconds": 0.127000, "cpu": 0.126954, "gc": 0.0716818, "load_before": 1.26, "foreign": 0.167144, "idle_before": 0.120, "attempt": 2, "reps": 22},
+  {"round": 13, "label": "cand", "scenario": "sicr_full_n10", "seconds": 0.288200, "cpu": 0.288200, "gc": 0.1080000, "load_before": 1.26, "foreign": 0.242193, "idle_before": 0.120, "attempt": 2, "reps": 5},
+  {"round": 14, "label": "cand", "scenario": "sicr_full_n1", "seconds": 0.129136, "cpu": 0.129091, "gc": 0.0718636, "load_before": 1.14, "foreign": 0.147835, "idle_before": 0.108, "attempt": 1, "reps": 22},
+  {"round": 14, "label": "cand", "scenario": "sicr_full_n10", "seconds": 0.289200, "cpu": 0.289200, "gc": 0.1068000, "load_before": 1.14, "foreign": 0.175657, "idle_before": 0.108, "attempt": 1, "reps": 5},
+  {"round": 14, "label": "base", "scenario": "sicr_full_n1", "seconds": 0.127636, "cpu": 0.127591, "gc": 0.0715909, "load_before": 1.02, "foreign": 0.136396, "idle_before": 0.124, "attempt": 1, "reps": 22},
+  {"round": 14, "label": "base", "scenario": "sicr_full_n10", "seconds": 0.304400, "cpu": 0.304400, "gc": 0.1038000, "load_before": 1.02, "foreign": 0.222076, "idle_before": 0.124, "attempt": 1, "reps": 5},
+  {"round": 15, "label": "base", "scenario": "sicr_full_n1", "seconds": 0.126364, "cpu": 0.126364, "gc": 0.0716818, "load_before": 0.94, "foreign": 0.151079, "idle_before": 0.122, "attempt": 1, "reps": 22},
+  {"round": 15, "label": "base", "scenario": "sicr_full_n10", "seconds": 0.343000, "cpu": 0.342800, "gc": 0.1374000, "load_before": 0.87, "foreign": 0.213411, "idle_before": 0.118, "attempt": 2, "reps": 5},
+  {"round": 15, "label": "cand", "scenario": "sicr_full_n1", "seconds": 0.126000, "cpu": 0.126000, "gc": 0.0710909, "load_before": 0.89, "foreign": 0.194084, "idle_before": 0.126, "attempt": 1, "reps": 22},
+  {"round": 15, "label": "cand", "scenario": "sicr_full_n10", "seconds": 0.288400, "cpu": 0.288200, "gc": 0.1058000, "load_before": 0.89, "foreign": 0.158807, "idle_before": 0.126, "attempt": 1, "reps": 5}
+ ]
+}
+
+
+
+== ry-ctl-n1 STDOUT
+So 20. Dez 17:57:58 UTC 2026
+Idle check: other processes use 0.12 cores (gate limit 0.25)
+round 1 base done (load 0.83, other processes max 0.22 cores)
+round 1 cand done (load 0.79, other processes max 0.16 cores)
+round 2 cand done (load 0.76, other processes max 0.19 cores)
+round 2 base done (load 0.73, other processes max 0.18 cores)
+round 3 base done (load 0.71, other processes max 0.21 cores)
+round 3 cand done (load 0.69, other processes max 0.16 cores)
+round 4 cand done (load 0.68, other processes max 0.18 cores)
+round 4 base done (load 0.67, other processes max 0.16 cores)
+round 5 base done (load 0.67, other processes max 0.19 cores)
+round 5 cand done (load 0.66, other processes max 0.20 cores)
+round 6 cand done (load 0.66, other processes max 0.18 cores)
+round 6 base done (load 0.72, other processes max 0.20 cores)
+round 7 base done (load 0.77, other processes max 0.19 cores)
+round 7 cand done (load 0.74, other processes max 0.19 cores)
+round 8 cand done (load 0.79, other processes max 0.16 cores)
+round 8 base done (load 0.76, other processes max 0.17 cores)
+round 9 base done (load 0.73, other processes max 0.20 cores)
+round 9 cand done (load 0.71, other processes max 0.17 cores)
+round 10 cand done (load 1.06, other processes max 0.16 cores)
+round 10 base done (load 0.97, other processes max 0.19 cores)
+round 11 base done (load 0.89, other processes max 0.20 cores)
+round 11 cand done (load 0.84, other processes max 0.19 cores)
+round 12 cand done (load 0.87, other processes max 0.16 cores)
+round 12 base done (load 0.82, other processes max 0.18 cores)
+round 13 base done (load 0.78, other processes max 0.18 cores)
+round 13 cand done (load 0.90, other processes max 0.17 cores)
+round 14 cand done (load 0.84, other processes max 0.16 cores)
+round 14 base done (load 0.80, other processes max 0.16 cores)
+round 15 base done (load 0.83, other processes max 0.16 cores)
+round 15 cand done (load 0.79, other processes max 0.20 cores)
+
+IDENTICAL: sicr_full_n1=TRUE sicr_full_n10=TRUE 
+SUMMARY (median CPU seconds per call; gain = 1 - cand/base; nonGC = cpu - gc; reps = calls per timing)
+sicr_full_n1                   cpu base   0.1063 cand   0.1035 gain   +2.6 % | nonGC base   0.0554 cand   0.0554 gain   +0.1 % | reps 23
+sicr_full_n10                  cpu base   0.2928 cand   0.3177 gain   -8.5 % | nonGC base   0.1821 cand   0.1799 gain   +1.2 % | reps 8
+LOAD GATE: limit 0.25 cores; other processes during a timed scenario: median 0.163, max 0.223; re-runs 0; still above the limit after 3 re-runs: 0
+Wrote /tmp/claude-1000/s/995183227617/scratchpad/bench2/ry-ctl-n1/result.json 
+exit 0
+So 20. Dez 18:05:48 UTC 2026
+
+== ry-ctl-n1/summary.tsv
+scenario	reps	base_cpu	cand_cpu	gain_pct	nongc_gain_pct	identical
+sicr_full_n1	23	0.1063043	0.1035217	2.61757990974966	0.0783985057742798	TRUE
+sicr_full_n10	8	0.29275	0.31775	-8.5397096498719	1.23541523678795	TRUE
+
+== ry-ctl-n1/result.json
+{
+ "base": "bcc6843da3cc46d7ada8e4e11aba620d722cc9fd", "cand": "87a74d878e05c17c9e3bcfa84c599f0bc93798ec",
+ "scale": 1, "r": "R version 4.3.3 (2024-02-29)", "cpu": "AMD Ryzen 5 2400G with Radeon Vega Graphics", "cores": 8, "installed_deps": [],
+ "identical": {"sicr_full_n1": true, "sicr_full_n10": true},
+ "rows": [
+  {"round": 1, "label": "base", "scenario": "sicr_full_n1", "seconds": 0.107783, "cpu": 0.107696, "gc": 0.0511739, "load_before": 0.83, "foreign": 0.223074, "idle_before": 0.242, "attempt": 1, "reps": 23},
+  {"round": 1, "label": "base", "scenario": "sicr_full_n10", "seconds": 0.292750, "cpu": 0.292750, "gc": 0.1100000, "load_before": 0.83, "foreign": 0.216909, "idle_before": 0.242, "attempt": 1, "reps": 8},
+  {"round": 1, "label": "cand", "scenario": "sicr_full_n1", "seconds": 0.102913, "cpu": 0.102913, "gc": 0.0470870, "load_before": 0.79, "foreign": 0.157583, "idle_before": 0.114, "attempt": 1, "reps": 23},
+  {"round": 1, "label": "cand", "scenario": "sicr_full_n10", "seconds": 0.317875, "cpu": 0.317750, "gc": 0.1378750, "load_before": 0.79, "foreign": 0.160440, "idle_before": 0.114, "attempt": 1, "reps": 8},
+  {"round": 2, "label": "cand", "scenario": "sicr_full_n1", "seconds": 0.103913, "cpu": 0.103913, "gc": 0.0486522, "load_before": 0.76, "foreign": 0.158996, "idle_before": 0.130, "attempt": 1, "reps": 23},
+  {"round": 2, "label": "cand", "scenario": "sicr_full_n10", "seconds": 0.317875, "cpu": 0.317875, "gc": 0.1356250, "load_before": 0.76, "foreign": 0.187574, "idle_before": 0.130, "attempt": 1, "reps": 8},
+  {"round": 2, "label": "base", "scenario": "sicr_full_n1", "seconds": 0.105522, "cpu": 0.105478, "gc": 0.0510435, "load_before": 0.73, "foreign": 0.141739, "idle_before": 0.108, "attempt": 1, "reps": 23},
+  {"round": 2, "label": "base", "scenario": "sicr_full_n10", "seconds": 0.294000, "cpu": 0.293875, "gc": 0.1116250, "load_before": 0.73, "foreign": 0.182398, "idle_before": 0.108, "attempt": 1, "reps": 8},
+  {"round": 3, "label": "base", "scenario": "sicr_full_n1", "seconds": 0.105565, "cpu": 0.105609, "gc": 0.0506087, "load_before": 0.71, "foreign": 0.161038, "idle_before": 0.122, "attempt": 1, "reps": 23},
+  {"round": 3, "label": "base", "scenario": "sicr_full_n10", "seconds": 0.295375, "cpu": 0.295375, "gc": 0.1121250, "load_before": 0.71, "foreign": 0.214558, "idle_before": 0.122, "attempt": 1, "reps": 8},
+  {"round": 3, "label": "cand", "scenario": "sicr_full_n1", "seconds": 0.103000, "cpu": 0.103000, "gc": 0.0477826, "load_before": 0.69, "foreign": 0.156606, "idle_before": 0.112, "attempt": 1, "reps": 23},
+  {"round": 3, "label": "cand", "scenario": "sicr_full_n10", "seconds": 0.314500, "cpu": 0.314500, "gc": 0.1373750, "load_before": 0.69, "foreign": 0.160572, "idle_before": 0.112, "attempt": 1, "reps": 8},
+  {"round": 4, "label": "cand", "scenario": "sicr_full_n1", "seconds": 0.103522, "cpu": 0.103522, "gc": 0.0481304, "load_before": 0.68, "foreign": 0.171777, "idle_before": 0.126, "attempt": 1, "reps": 23},
+  {"round": 4, "label": "cand", "scenario": "sicr_full_n10", "seconds": 0.318875, "cpu": 0.318875, "gc": 0.1377500, "load_before": 0.68, "foreign": 0.179929, "idle_before": 0.126, "attempt": 1, "reps": 8},
+  {"round": 4, "label": "base", "scenario": "sicr_full_n1", "seconds": 0.106348, "cpu": 0.106304, "gc": 0.0508696, "load_before": 0.67, "foreign": 0.157400, "idle_before": 0.110, "attempt": 1, "reps": 23},
+  {"round": 4, "label": "base", "scenario": "sicr_full_n10", "seconds": 0.296750, "cpu": 0.296625, "gc": 0.1113750, "load_before": 0.67, "foreign": 0.154591, "idle_before": 0.110, "attempt": 1, "reps": 8},
+  {"round": 5, "label": "base", "scenario": "sicr_full_n1", "seconds": 0.105826, "cpu": 0.105783, "gc": 0.0513043, "load_before": 0.67, "foreign": 0.191865, "idle_before": 0.134, "attempt": 1, "reps": 23},
+  {"round": 5, "label": "base", "scenario": "sicr_full_n10", "seconds": 0.287750, "cpu": 0.287750, "gc": 0.1091250, "load_before": 0.67, "foreign": 0.181581, "idle_before": 0.134, "attempt": 1, "reps": 8},
+  {"round": 5, "label": "cand", "scenario": "sicr_full_n1", "seconds": 0.104391, "cpu": 0.104391, "gc": 0.0475652, "load_before": 0.66, "foreign": 0.203665, "idle_before": 0.120, "attempt": 1, "reps": 23},
+  {"round": 5, "label": "cand", "scenario": "sicr_full_n10", "seconds": 0.322000, "cpu": 0.322000, "gc": 0.1371250, "load_before": 0.66, "foreign": 0.152950, "idle_before": 0.120, "attempt": 1, "reps": 8},
+  {"round": 6, "label": "cand", "scenario": "sicr_full_n1", "seconds": 0.103913, "cpu": 0.103913, "gc": 0.0472609, "load_before": 0.66, "foreign": 0.163180, "idle_before": 0.130, "attempt": 1, "reps": 23},
+  {"round": 6, "label": "cand", "scenario": "sicr_full_n10", "seconds": 0.313625, "cpu": 0.313500, "gc": 0.1343750, "load_before": 0.66, "foreign": 0.176166, "idle_before": 0.130, "attempt": 1, "reps": 8},
+  {"round": 6, "label": "base", "scenario": "sicr_full_n1", "seconds": 0.107130, "cpu": 0.107130, "gc": 0.0508696, "load_before": 0.72, "foreign": 0.197240, "idle_before": 0.112, "attempt": 1, "reps": 23},
+  {"round": 6, "label": "base", "scenario": "sicr_full_n10", "seconds": 0.289000, "cpu": 0.289125, "gc": 0.1090000, "load_before": 0.72, "foreign": 0.154412, "idle_before": 0.112, "attempt": 1, "reps": 8},
+  {"round": 7, "label": "base", "scenario": "sicr_full_n1", "seconds": 0.106652, "cpu": 0.106652, "gc": 0.0505652, "load_before": 0.77, "foreign": 0.186303, "idle_before": 0.124, "attempt": 1, "reps": 23},
+  {"round": 7, "label": "base", "scenario": "sicr_full_n10", "seconds": 0.291500, "cpu": 0.291500, "gc": 0.1098750, "load_before": 0.77, "foreign": 0.162093, "idle_before": 0.124, "attempt": 1, "reps": 8},
+  {"round": 7, "label": "cand", "scenario": "sicr_full_n1", "seconds": 0.103870, "cpu": 0.103870, "gc": 0.0479565, "load_before": 0.74, "foreign": 0.188782, "idle_before": 0.124, "attempt": 1, "reps": 23},
+  {"round": 7, "label": "cand", "scenario": "sicr_full_n10", "seconds": 0.319125, "cpu": 0.319125, "gc": 0.1355000, "load_before": 0.74, "foreign": 0.163337, "idle_before": 0.124, "attempt": 1, "reps": 8},
+  {"round": 8, "label": "cand", "scenario": "sicr_full_n1", "seconds": 0.102826, "cpu": 0.102783, "gc": 0.0475652, "load_before": 0.79, "foreign": 0.163214, "idle_before": 0.110, "attempt": 1, "reps": 23},
+  {"round": 8, "label": "cand", "scenario": "sicr_full_n10", "seconds": 0.312250, "cpu": 0.312375, "gc": 0.1345000, "load_before": 0.79, "foreign": 0.160528, "idle_before": 0.110, "attempt": 1, "reps": 8},
+  {"round": 8, "label": "base", "scenario": "sicr_full_n1", "seconds": 0.105652, "cpu": 0.105652, "gc": 0.0517391, "load_before": 0.76, "foreign": 0.172840, "idle_before": 0.120, "attempt": 1, "reps": 23},
+  {"round": 8, "label": "base", "scenario": "sicr_full_n10", "seconds": 0.290000, "cpu": 0.290000, "gc": 0.1108750, "load_before": 0.76, "foreign": 0.163793, "idle_before": 0.120, "attempt": 1, "reps": 8},
+  {"round": 9, "label": "base", "scenario": "sicr_full_n1", "seconds": 0.105348, "cpu": 0.105391, "gc": 0.0508261, "load_before": 0.73, "foreign": 0.159307, "idle_before": 0.116, "attempt": 1, "reps": 23},
+  {"round": 9, "label": "base", "scenario": "sicr_full_n10", "seconds": 0.293750, "cpu": 0.293750, "gc": 0.1118750, "load_before": 0.73, "foreign": 0.195745, "idle_before": 0.116, "attempt": 1, "reps": 8},
+  {"round": 9, "label": "cand", "scenario": "sicr_full_n1", "seconds": 0.102609, "cpu": 0.102565, "gc": 0.0479565, "load_before": 0.71, "foreign": 0.174152, "idle_before": 0.118, "attempt": 1, "reps": 23},
+  {"round": 9, "label": "cand", "scenario": "sicr_full_n10", "seconds": 0.319625, "cpu": 0.319625, "gc": 0.1368750, "load_before": 0.71, "foreign": 0.161517, "idle_before": 0.118, "attempt": 1, "reps": 8},
+  {"round": 10, "label": "cand", "scenario": "sicr_full_n1", "seconds": 0.102217, "cpu": 0.102217, "gc": 0.0474348, "load_before": 1.06, "foreign": 0.139940, "idle_before": 0.116, "attempt": 1, "reps": 23},
+  {"round": 10, "label": "cand", "scenario": "sicr_full_n10", "seconds": 0.311625, "cpu": 0.311500, "gc": 0.1346250, "load_before": 1.06, "foreign": 0.159647, "idle_before": 0.116, "attempt": 1, "reps": 8},
+  {"round": 10, "label": "base", "scenario": "sicr_full_n1", "seconds": 0.105826, "cpu": 0.105826, "gc": 0.0509130, "load_before": 0.97, "foreign": 0.187346, "idle_before": 0.126, "attempt": 1, "reps": 23},
+  {"round": 10, "label": "base", "scenario": "sicr_full_n10", "seconds": 0.291750, "cpu": 0.291625, "gc": 0.1095000, "load_before": 0.97, "foreign": 0.148672, "idle_before": 0.126, "attempt": 1, "reps": 8},
+  {"round": 11, "label": "base", "scenario": "sicr_full_n1", "seconds": 0.106826, "cpu": 0.106826, "gc": 0.0509565, "load_before": 0.89, "foreign": 0.200651, "idle_before": 0.108, "attempt": 1, "reps": 23},
+  {"round": 11, "label": "base", "scenario": "sicr_full_n10", "seconds": 0.292875, "cpu": 0.292875, "gc": 0.1105000, "load_before": 0.89, "foreign": 0.169441, "idle_before": 0.108, "attempt": 1, "reps": 8},
+  {"round": 11, "label": "cand", "scenario": "sicr_full_n1", "seconds": 0.104522, "cpu": 0.104565, "gc": 0.0477391, "load_before": 0.84, "foreign": 0.189268, "idle_before": 0.120, "attempt": 1, "reps": 23},
+  {"round": 11, "label": "cand", "scenario": "sicr_full_n10", "seconds": 0.316125, "cpu": 0.316000, "gc": 0.1362500, "load_before": 0.84, "foreign": 0.155002, "idle_before": 0.120, "attempt": 1, "reps": 8},
+  {"round": 12, "label": "cand", "scenario": "sicr_full_n1", "seconds": 0.102826, "cpu": 0.102739, "gc": 0.0476956, "load_before": 0.87, "foreign": 0.155180, "idle_before": 0.112, "attempt": 1, "reps": 23},
+  {"round": 12, "label": "cand", "scenario": "sicr_full_n10", "seconds": 0.315750, "cpu": 0.315750, "gc": 0.1363750, "load_before": 0.87, "foreign": 0.155978, "idle_before": 0.112, "attempt": 1, "reps": 8},
+  {"round": 12, "label": "base", "scenario": "sicr_full_n1", "seconds": 0.107000, "cpu": 0.106956, "gc": 0.0511304, "load_before": 0.82, "foreign": 0.182853, "idle_before": 0.122, "attempt": 1, "reps": 23},
+  {"round": 12, "label": "base", "scenario": "sicr_full_n10", "seconds": 0.294125, "cpu": 0.294125, "gc": 0.1102500, "load_before": 0.82, "foreign": 0.160221, "idle_before": 0.122, "attempt": 1, "reps": 8},
+  {"round": 13, "label": "base", "scenario": "sicr_full_n1", "seconds": 0.107696, "cpu": 0.107652, "gc": 0.0515652, "load_before": 0.78, "foreign": 0.175212, "idle_before": 0.108, "attempt": 1, "reps": 23},
+  {"round": 13, "label": "base", "scenario": "sicr_full_n10", "seconds": 0.291875, "cpu": 0.291750, "gc": 0.1105000, "load_before": 0.78, "foreign": 0.169593, "idle_before": 0.108, "attempt": 1, "reps": 8},
+  {"round": 13, "label": "cand", "scenario": "sicr_full_n1", "seconds": 0.105478, "cpu": 0.105435, "gc": 0.0478261, "load_before": 0.90, "foreign": 0.166941, "idle_before": 0.136, "attempt": 1, "reps": 23},
+  {"round": 13, "label": "cand", "scenario": "sicr_full_n10", "seconds": 0.320875, "cpu": 0.320875, "gc": 0.1365000, "load_before": 0.90, "foreign": 0.164784, "idle_before": 0.136, "attempt": 1, "reps": 8},
+  {"round": 14, "label": "cand", "scenario": "sicr_full_n1", "seconds": 0.104043, "cpu": 0.104000, "gc": 0.0478261, "load_before": 0.84, "foreign": 0.157961, "idle_before": 0.110, "attempt": 1, "reps": 23},
+  {"round": 14, "label": "cand", "scenario": "sicr_full_n10", "seconds": 0.313625, "cpu": 0.313625, "gc": 0.1366250, "load_before": 0.84, "foreign": 0.159825, "idle_before": 0.110, "attempt": 1, "reps": 8},
+  {"round": 14, "label": "base", "scenario": "sicr_full_n1", "seconds": 0.106217, "cpu": 0.106217, "gc": 0.0504348, "load_before": 0.80, "foreign": 0.162505, "idle_before": 0.126, "attempt": 1, "reps": 23},
+  {"round": 14, "label": "base", "scenario": "sicr_full_n10", "seconds": 0.290000, "cpu": 0.289875, "gc": 0.1106250, "load_before": 0.80, "foreign": 0.159914, "idle_before": 0.126, "attempt": 1, "reps": 8},
+  {"round": 15, "label": "base", "scenario": "sicr_full_n1", "seconds": 0.106522, "cpu": 0.106522, "gc": 0.0513478, "load_before": 0.83, "foreign": 0.155102, "idle_before": 0.116, "attempt": 1, "reps": 23},
+  {"round": 15, "label": "base", "scenario": "sicr_full_n10", "seconds": 0.293625, "cpu": 0.293625, "gc": 0.1107500, "load_before": 0.83, "foreign": 0.157940, "idle_before": 0.116, "attempt": 1, "reps": 8},
+  {"round": 15, "label": "cand", "scenario": "sicr_full_n1", "seconds": 0.102130, "cpu": 0.102087, "gc": 0.0475652, "load_before": 0.79, "foreign": 0.162622, "idle_before": 0.176, "attempt": 1, "reps": 23},
+  {"round": 15, "label": "cand", "scenario": "sicr_full_n10", "seconds": 0.318875, "cpu": 0.319000, "gc": 0.1353750, "load_before": 0.79, "foreign": 0.199138, "idle_before": 0.176, "attempt": 1, "reps": 8}
+ ]
+}
+
+
+
+== git status --short after both runs
+(empty)

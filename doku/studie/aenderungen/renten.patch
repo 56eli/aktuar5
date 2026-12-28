@@ -1,0 +1,15 @@
+diff --git a/R/sicr.R b/R/sicr.R
+index d9c5a83..c48de77 100644
+--- a/R/sicr.R
++++ b/R/sicr.R
+@@ -463,8 +463,8 @@ sicr <- function(n,
+ 
+       # roll out future annuities
+       if (include_future_annuities) {
+-         future_annuities_indices <- known_claims_realisation[,,4:8, drop = FALSE]
+-         array <- rbind(known_claims_realisation[,,9])
++         # new annuities can only arise until end_of_tail
++         future_annuities_indices <- known_claims_realisation[, seq(end_of_tail), 4:8, drop = FALSE]
+          positive_indices <- which(future_annuities_indices > 0, arr.ind = TRUE)
+          if (NROW(positive_indices) > 0) {
+             for (i in 1:NROW(positive_indices)) {

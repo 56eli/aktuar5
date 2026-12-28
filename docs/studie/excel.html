@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Der Excel-Export bleibt bei vielen Blättern hängen – sicr 1.1.1</title>
+<style>
+:root{--ink:#1c2430;--mute:#5b6675;--line:#dbe0e6;--acc:#1b5fa8;--weg:#fdebe8;--neu:#e5f4e8;--leiste:#f6f7f9}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:#fff;display:grid;grid-template-columns:300px minmax(0,1fr)}
+a{color:var(--acc)}p,li,dd{overflow-wrap:break-word}p{margin:0 0 14px}
+h1{font-size:32px;line-height:1.2;margin:0 0 16px}h2{font-size:27px;line-height:1.25;margin:0 0 8px}h4{font-size:18px;line-height:1.35;margin:0 0 8px}h3.titel{font-size:25px;line-height:1.25;margin:0 0 8px}
+p+h4,table+h4,dl+h4,ul+h4{margin-top:26px}.text ul{margin:0 0 14px;padding-left:20px}.text li{margin-bottom:6px}.klein{font-size:14.5px;color:var(--mute)}
+code,pre,.z{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+code{font-size:.9em}pre{font-size:13px;line-height:1.5;overflow:auto;background:var(--leiste);border:1px solid var(--line);padding:12px;border-radius:4px;margin:0 0 14px}
+nav{position:sticky;top:0;height:100vh;overflow-y:auto;background:var(--leiste);border-right:1px solid var(--line);padding:26px 0 40px;font-size:14.5px;line-height:1.4}
+nav p{margin:0;padding:0 22px;color:var(--mute)}nav h2{margin:20px 0 2px;font-size:14.5px;line-height:1.4}nav h2 a{font-weight:700;padding-left:22px}
+
+nav ul{list-style:none;margin:0;padding:0}
+nav a{display:block;padding:5px 22px 5px 34px;color:var(--ink);text-decoration:none;position:relative}nav a.oben{padding-left:22px;font-weight:600}
+nav a:hover{background:#e9edf2}nav a[aria-current]{background:#dfe8f3;color:#103f74}
+main{padding:40px 48px 120px;max-width:2200px}
+.spalten{display:grid;grid-template-columns:minmax(380px,5fr) minmax(0,7fr);gap:0 48px;align-items:start}
+.text{max-width:760px}.quelle{min-width:0;container-type:inline-size}
+.b{border-top:1px solid #9aa5b3;margin-top:64px;padding-top:24px}.gruppe{border-top:4px solid var(--ink);margin-top:96px;padding-top:24px}nav .ende{margin-top:20px}
+.fazit{font-size:17px;margin:0 0 22px;padding:12px 18px;background:#eef4fb;border-radius:4px}
+.stufe{white-space:nowrap}.stufe i{font-style:normal;letter-spacing:1px;margin-right:8px}.stufe u{text-decoration:none;color:#d3d9e0}.nutzen i{color:#2f8a4a}.aufwand i{color:#5b6675}
+.balken{margin:0 0 10px}.balken div{margin-bottom:12px}.balken dt{font-size:15px}.balken dd{margin:2px 0 0;display:flex;align-items:center;gap:10px}.balken i{display:block;height:22px;background:#8fa3ba;border-radius:2px}.balken div:last-child i{background:#2f8a4a}.balken b{white-space:nowrap;font-variant-numeric:tabular-nums}.balken dd{padding-right:70px}
+.pakete{width:100%}.pakete th,.pakete td{text-align:left}.pakete td:first-child{width:28%;font-weight:600}.pakete td:last-child{width:28%}#anfang>.kurz{max-width:1000px}#anfang details{margin-top:30px}#anfang details p{max-width:1000px}
+.b>header{max-width:1000px}.gruppe>.kurz{max-width:1000px}.ort{color:var(--mute);margin:0 0 4px;font-size:15px}.kurz{font-size:19px;line-height:1.5;margin:0 0 20px}
+.werte{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);margin:0 0 28px;border-block:1px solid var(--line)}
+.werte div{padding:12px 20px}.werte div+div{border-left:1px solid var(--line)}.werte div:first-child{padding-left:0}
+.werte dt{color:var(--mute);font-size:14px}.werte dd{margin:2px 0 0;font-size:14.5px;line-height:1.45;color:var(--mute)}.werte dd b{display:block;font-size:17px;color:var(--ink)}
+.schritt{display:grid;grid-template-columns:minmax(380px,5fr) minmax(0,7fr);gap:0 48px;align-items:start;border-top:1px solid var(--line);padding:28px 0 22px}
+.schritt h2{font-size:21px;margin-bottom:12px;display:flex;gap:12px}.schritt h2 span{color:var(--mute);font-weight:400;min-width:1.1em}.text ol{padding-left:20px;margin:0 0 14px}
+.code pre{border:0;border-radius:0;margin:0;background:#fff}.quelle>.code{margin-bottom:12px}.ende{border-top:1px solid var(--line);padding-top:14px}main>.ende details p{max-width:1000px}nav a.hier{font-weight:700}
+.nachbarn{display:flex;justify-content:space-between;gap:30px;margin-top:44px}nav a.hier{font-weight:700}
+.paar{display:grid;gap:10px;margin:0 0 18px}.code{min-width:0;border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.kopf{font-size:14px;padding:6px 12px;background:var(--leiste);border-bottom:1px solid var(--line)}
+.z{overflow-x:auto;font-size:13px;line-height:1.55;padding:6px 0}
+.l{display:flex;width:max-content;min-width:100%;white-space:pre}.l b{flex:none;width:44px;padding-right:12px;text-align:right;color:#6d7886;font-weight:400;user-select:none}
+.l span{padding-right:14px}.l i{color:#4c6b52;font-style:normal}.l.weg{background:var(--weg)}.l.neu{background:var(--neu)}.l.leer{display:none}
+@container (min-width:1300px){.paar{grid-template-columns:1fr 1fr}.l.leer{display:flex}}
+details{border-top:1px solid var(--line);padding:10px 0}details:last-of-type{border-bottom:1px solid var(--line)}
+details[open] summary{margin-bottom:10px}summary{cursor:pointer;font-weight:600}
+:focus-visible{outline:3px solid #7fb0e6;outline-offset:2px}
+table{border-collapse:collapse;font-size:15px;line-height:1.45;margin:0 0 16px}th,td{padding:7px 18px 7px 0;text-align:right;vertical-align:top;border-bottom:1px solid var(--line)}th{vertical-align:bottom}th:first-child,td:first-child{text-align:left}
+.text td,.zeiten td{font-variant-numeric:tabular-nums}.zeiten{width:100%}
+.rang,.karte{width:100%}.rang th,.rang td,.karte th,.karte td{text-align:left}
+.rang td:first-child{color:var(--mute);width:34px}.rang td:nth-child(2){width:30%}.rang td:nth-child(3),.rang td:nth-child(4){width:165px}
+.karte td:first-child{width:27%}.karte td:last-child{width:30%}.karte td:last-child a{display:block}
+.karte .datei th{padding-top:20px;color:var(--mute);font-weight:600}
+@media(max-width:1600px){body{grid-template-columns:270px minmax(0,1fr)}main{padding:36px 32px 120px}.spalten,.schritt{grid-template-columns:minmax(350px,2fr) minmax(0,3fr);gap:0 36px}.z,pre{font-size:12.5px}}
+@media(max-width:1150px){.karte{table-layout:fixed}.karte td,.karte th{overflow-wrap:anywhere}.spalten,.schritt{grid-template-columns:minmax(0,1fr)}.quelle{margin-top:28px}}
+@media(max-width:800px){body{display:block}nav{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)}main{padding:24px 16px 80px}
+.werte{grid-auto-flow:row}.werte div{padding-left:0}.werte div+div{border-left:0;border-top:1px solid var(--line)}
+.spalten,.schritt{grid-template-columns:minmax(0,1fr)}table{font-size:14px}th,td{padding-right:8px;overflow-wrap:anywhere}.rang th:last-child,.rang td:last-child{display:none}.karte{table-layout:fixed}nav a{min-height:44px}}
+</style></head><body>
+<nav aria-label="Abschnitte"><a class="oben" href="index.html">Überblick</a>
+<h2><a href="#anfang">Auf dieser Seite</a></h2><ul><li><a href="#s1">1. Die Zeit je Blatt messen</a></li><li><a href="#s2">2. Ursache und Lösung</a></li><li><a href="#s3">3. force() in add_sicr_worksheet()</a></li><li><a href="#s4">4. force() in add_sicr_aggr_worksheet()</a></li><li><a href="#s5">5. Neu installieren und prüfen</a></li></ul><h2><a href="index.html#sofort">Zuerst: viel Nutzen für wenig Aufwand</a></h2><ul><li><a href="pause.html">1. Die Fortschrittsanzeige kommt ohne Pause aus</a></li><li><a href="quote.html">2. Die Quote muss zum Anfalljahr passen</a></li><li><a href="exposure.html">3. Die Reihenfolge im Exposure darf keine Rolle spielen</a></li><li><a href="history.html">4. Jeder Schaden soll seine eigene Historie bekommen</a></li><li><a href="rollout.html">5. Bei einem vertippten Rollout_type verschwindet die Reserve</a></li><li><a href="excel.html" class=hier>6. Der Excel-Export bleibt bei vielen Blättern hängen</a></li><li><a href="xl.html">7. Den XL nur rechnen, wo er greifen kann</a></li></ul><h2><a href="index.html#umbau">Danach: der große Umbau</a></h2><ul><li><a href="aufteilen.html">8. Zuerst sicr() in zwei Teile zerlegen</a></li><li><a href="cores.html">9. Mehrere Kerne gleichzeitig rechnen lassen</a></li><li><a href="schleife.html">10. Die Schleife nur das rechnen lassen, was sich ändert</a></li><li><a href="exact.html">11. Erwartungswerte ausrechnen statt simulieren</a></li></ul><h2><a href="index.html#absichern">Bei Gelegenheit: kleine Absicherungen</a></h2><ul><li><a href="n.html">12. n muss eine ganze Zahl sein</a></li><li><a href="mortality.html">13. Ein Tippfehler legt die Prüfung der Sterbetafel lahm</a></li><li><a href="kleinnull.html">14. Kleinschäden ohne Rückversicherung: Nullen statt nichts</a></li><li><a href="tail.html">15. Ein Tail ab Jahr 2 führt zu falschen Pools</a></li><li><a href="backtesting.html">16. Backtesting braucht mindestens ein neues Jahr</a></li><li><a href="output.html">17. xl_cashflow() tut nicht, was die Warnung ankündigt</a></li></ul><h2><a href="index.html#tempo">Nur ohne den Umbau: kleine Beschleunigungen</a></h2><ul><li><a href="renten.html">18. Nach dem Tail entstehen keine neuen Renten mehr</a></li><li><a href="cum2inc.html">19. cum2inc() muss die Matrix nicht drehen</a></li><li><a href="ibnrxl.html">20. XL-Indizes der IBNR-Schäden nur einmal berechnen</a></li><li><a href="ibnrzahlung.html">21. Zahlungen für IBNR-Schäden direkt in eine Matrix schreiben</a></li></ul>
+<ul class="ende"><li><a class="oben" href="index.html#funktionen">Alle Funktionen</a></li></ul></nav>
+<main>
+<header id="anfang"><p class="ort">Excel-Ausgabe · <code>add_sicr_worksheet()</code> und <code>add_sicr_aggr_worksheet()</code></p><h1>6. Der Excel-Export bleibt bei vielen Blättern hängen</h1><p class="kurz">Ab vier Blättern, die mit <code>%&gt;%</code> aneinanderhängen, wird der Export nicht mehr fertig.</p>
+</header>
+<dl class="werte"><div><dt>Nutzen</dt><dd><b><span class="stufe nutzen"><i aria-hidden="true">●●●<u>●</u></i>hoch</span></b>Die 32 Blätter der Vignette sind in rund 8 s geschrieben, statt ab dem vierten hängen zu bleiben.</dd></div><div><dt>Aufwand</dt><dd><b><span class="stufe aufwand"><i aria-hidden="true">●<u>●●●</u></i>sehr klein</span></b>6 neue Zeilen</dd></div><div><dt>Ergebnisse</dt><dd><b>bleiben gleich</b></dd></div></dl><section class="schritt" id="s1"><div class="text"><h2><span>1</span>Die Zeit je Blatt messen</h2><p>Das Skript misst Mappen mit einem bis vier Blättern. Mit sicr 1.1.1 muss man es nach der dritten abbrechen.</p></div><div class="quelle"><div class="code"><div class="kopf">excel.R · <a download="excel.R" href="data:text/plain;charset=utf-8,library%28sicr%29%0Alibrary%28openxlsx2%29%0A%0Azahlungen%20%3C-%20cbind%28skeleton_triangle%282019%2C%202023%29%2C%20skeleton_prediction%282019%2C%202023%29%29%0Akette%20%3C-%20function%28blaetter%29%20%7B%0A%20%20%20mappe%20%3C-%20wb_workbook%28%29%0A%20%20%20aufruf%20%3C-%20quote%28mappe%29%0A%20%20%20for%20%28i%20in%20seq_len%28blaetter%29%29%20%7B%0A%20%20%20%20%20%20aufruf%20%3C-%20bquote%28.%28aufruf%29%20%25%3E%25%20add_sicr_worksheet%28.%28paste%28%22Blatt%22%2C%20i%29%29%2C%20zahlungen%29%29%0A%20%20%20%7D%0A%20%20%20eval%28aufruf%29%0A%7D%0Alibrary%28dplyr%29%0Afor%20%28blaetter%20in%201%3A4%29%20print%28system.time%28kette%28blaetter%29%29%29">herunterladen</a></div><pre>library(sicr)
+library(openxlsx2)
+
+zahlungen &lt;- cbind(skeleton_triangle(2019, 2023), skeleton_prediction(2019, 2023))
+kette &lt;- function(blaetter) {
+   mappe &lt;- wb_workbook()
+   aufruf &lt;- quote(mappe)
+   for (i in seq_len(blaetter)) {
+      aufruf &lt;- bquote(.(aufruf) %&gt;% add_sicr_worksheet(.(paste(&quot;Blatt&quot;, i)), zahlungen))
+   }
+   eval(aufruf)
+}
+library(dplyr)
+for (blaetter in 1:4) print(system.time(kette(blaetter)))</pre></div><div class="code"><div class="kopf">Ausgabe mit sicr 1.1.1</div><pre>   user  system elapsed 
+  1.125   0.000   1.126 
+   user  system elapsed 
+  0.468   0.016   0.484 
+   user  system elapsed 
+  0.411   0.004   0.415 
+(vierte Mappe nach 60 s abgebrochen)</pre></div></div></section><section class="schritt" id="s2"><div class="text"><h2><span>2</span>Ursache und Lösung</h2><p>R berechnet ein Argument erst, wenn es gebraucht wird. Jedes Blatt stößt deshalb mitten in seiner eigenen Kette den Bau des vorigen an. Ab vier Blättern
+ist das zu tief verschachtelt, und R beginnt auf jeder Ebene von vorn. <code>force(workbook)</code> stellt die Mappe gleich zu Beginn fertig.</p>
+<p>Die 32 Blätter der Vignette brauchen damit rund 8 Sekunden. Getestet mit openxlsx2 1.32, andere Versionen können sich anders verhalten.</p></div><div class="quelle"><p>Ohne <code>force()</code> beginnt das zweite Blatt, bevor das erste fertig ist:</p><div class="code"><div class="kopf">Beispiel in der Konsole</div><pre>&gt; schritt &lt;- function(x, name) {cat(&quot;Anfang&quot;, name, &quot;\n&quot;); x; cat(&quot;Ende&quot;, name, &quot;\n&quot;)}
+&gt; sofort &lt;- function(x, name) {force(x); cat(&quot;Anfang&quot;, name, &quot;\n&quot;); cat(&quot;Ende&quot;, name, &quot;\n&quot;)}
+&gt; schritt(schritt(&quot;Mappe&quot;, &quot;Blatt 1&quot;), &quot;Blatt 2&quot;)
+Anfang Blatt 2 
+Anfang Blatt 1 
+Ende Blatt 1 
+Ende Blatt 2 
+&gt; sofort(sofort(&quot;Mappe&quot;, &quot;Blatt 1&quot;), &quot;Blatt 2&quot;)
+Anfang Blatt 1 
+Ende Blatt 1 
+Anfang Blatt 2 
+Ende Blatt 2 </pre></div></div></section><section class="schritt" id="s3"><div class="text"><h2><span>3</span>force() in add_sicr_worksheet()</h2><p>Die Zeile muss vor der ersten anderen Verwendung von <code>workbook</code> stehen, am besten ganz am Anfang.</p></div><div class="quelle"><div class="paar"><div class="code"><div class="kopf">sicr 1.1.1 · <a href="https://github.com/dskowasch/sicr/blob/c0ad2ade80dad83b1d6faec1bd4e34bd20233c92/R/Excel_Output.R#L34-L38">R/Excel_Output.R, Zeile 34–38</a></div><div class="z"><div class="l "><b>34</b><span>add_sicr_worksheet &lt;- function(workbook, sheetname, payments, reserved = NULL) {</span></div><div class="l leer"><b></b><span> </span></div><div class="l leer"><b></b><span> </span></div><div class="l leer"><b></b><span> </span></div><div class="l "><b>35</b><span> </span></div><div class="l "><b>36</b><span>   <i>### define gradient_fills</i></span></div><div class="l "><b>37</b><span>   <i># header left</i></span></div><div class="l "><b>38</b><span>   gf_header_left &lt;- '&lt;gradientFill type="linear" degree="180"&gt;</span></div></div></div><div class="code"><div class="kopf">mit der Änderung</div><div class="z"><div class="l "><b>34</b><span>add_sicr_worksheet &lt;- function(workbook, sheetname, payments, reserved = NULL) {</span></div><div class="l neu"><b>35</b><span> </span></div><div class="l neu"><b>36</b><span>   <i># evaluate the workbook now, otherwise a long pipe is nested until R reaches its stack limit</i></span></div><div class="l neu"><b>37</b><span>   force(workbook)</span></div><div class="l "><b>38</b><span> </span></div><div class="l "><b>39</b><span>   <i>### define gradient_fills</i></span></div><div class="l "><b>40</b><span>   <i># header left</i></span></div><div class="l "><b>41</b><span>   gf_header_left &lt;- '&lt;gradientFill type="linear" degree="180"&gt;</span></div></div></div></div></div></section><section class="schritt" id="s4"><div class="text"><h2><span>4</span>force() in add_sicr_aggr_worksheet()</h2><p>Beide Funktionen kommen in derselben Kette vor, deshalb brauchen beide die Zeile.</p></div><div class="quelle"><div class="paar"><div class="code"><div class="kopf">sicr 1.1.1 · <a href="https://github.com/dskowasch/sicr/blob/c0ad2ade80dad83b1d6faec1bd4e34bd20233c92/R/Excel_Output.R#L257-L261">R/Excel_Output.R, Zeile 257–261</a></div><div class="z"><div class="l "><b>257</b><span>add_sicr_aggr_worksheet &lt;- function(workbook, sheetname, sheets_to_add = NULL, sheets_to_subtract = NULL) {</span></div><div class="l leer"><b></b><span> </span></div><div class="l leer"><b></b><span> </span></div><div class="l leer"><b></b><span> </span></div><div class="l "><b>258</b><span>   <i># check if sheets_to_add and sheets_to_substract are NULL</i></span></div><div class="l "><b>259</b><span>   if (is.null(sheets_to_add) &amp; is.null(sheets_to_subtract)) {</span></div><div class="l "><b>260</b><span>      stop("One of sheets_to_add and sheets_to_subtract must not be NULL.")</span></div><div class="l "><b>261</b><span>   }</span></div></div></div><div class="code"><div class="kopf">mit der Änderung</div><div class="z"><div class="l "><b>260</b><span>add_sicr_aggr_worksheet &lt;- function(workbook, sheetname, sheets_to_add = NULL, sheets_to_subtract = NULL) {</span></div><div class="l neu"><b>261</b><span>   <i># evaluate the workbook now, otherwise a long pipe is nested until R reaches its stack limit</i></span></div><div class="l neu"><b>262</b><span>   force(workbook)</span></div><div class="l neu"><b>263</b><span> </span></div><div class="l "><b>264</b><span>   <i># check if sheets_to_add and sheets_to_substract are NULL</i></span></div><div class="l "><b>265</b><span>   if (is.null(sheets_to_add) &amp; is.null(sheets_to_subtract)) {</span></div><div class="l "><b>266</b><span>      stop("One of sheets_to_add and sheets_to_subtract must not be NULL.")</span></div><div class="l "><b>267</b><span>   }</span></div></div></div></div></div></section><section class="schritt" id="s5"><div class="text"><h2><span>5</span>Neu installieren und prüfen</h2><p>Im Quellordner von sicr neu installieren und R neu starten:</p><pre>devtools::install()</pre><p>Danach das Skript noch einmal ausführen.</p></div><div class="quelle"><div class="code"><div class="kopf">Ausgabe mit der Änderung</div><pre>   user  system elapsed 
+  1.277   0.004   1.282 
+   user  system elapsed 
+  0.537   0.012   0.551 
+   user  system elapsed 
+  0.515   0.004   0.519 
+   user  system elapsed 
+  0.736   0.000   0.736 </pre></div></div></section><div class="ende"><details><summary>Fertiger Patch statt Handarbeit</summary><p><a download="excel.patch" href="data:text/plain;charset=utf-8,diff%20--git%20a/R/Excel_Output.R%20b/R/Excel_Output.R%0Aindex%20410d984..be994f7%20100644%0A---%20a/R/Excel_Output.R%0A%2B%2B%2B%20b/R/Excel_Output.R%0A%40%40%20-33%2C6%20%2B33%2C9%20%40%40%0A%20%23%27%20create_hyperlink%20wb_add_formula%0A%20add_sicr_worksheet%20%3C-%20function%28workbook%2C%20sheetname%2C%20payments%2C%20reserved%20%3D%20NULL%29%20%7B%0A%20%0A%2B%20%20%20%23%20evaluate%20the%20workbook%20now%2C%20otherwise%20a%20long%20pipe%20is%20nested%20until%20R%20reaches%20its%20stack%20limit%0A%2B%20%20%20force%28workbook%29%0A%2B%0A%20%20%20%20%23%23%23%20define%20gradient_fills%0A%20%20%20%20%23%20header%20left%0A%20%20%20%20gf_header_left%20%3C-%20%27%3CgradientFill%20type%3D%22linear%22%20degree%3D%22180%22%3E%0A%40%40%20-255%2C6%20%2B258%2C9%20%40%40%20add_sicr_worksheet%20%3C-%20function%28workbook%2C%20sheetname%2C%20payments%2C%20reserved%20%3D%20NULL%29%20%7B%0A%20%23%27%0A%20%23%27%20%40importFrom%20openxlsx2%20wb_get_sheet_names%20wb_read%20wb_clone_worksheet%20wb_add_data%0A%20add_sicr_aggr_worksheet%20%3C-%20function%28workbook%2C%20sheetname%2C%20sheets_to_add%20%3D%20NULL%2C%20sheets_to_subtract%20%3D%20NULL%29%20%7B%0A%2B%20%20%20%23%20evaluate%20the%20workbook%20now%2C%20otherwise%20a%20long%20pipe%20is%20nested%20until%20R%20reaches%20its%20stack%20limit%0A%2B%20%20%20force%28workbook%29%0A%2B%0A%20%20%20%20%23%20check%20if%20sheets_to_add%20and%20sheets_to_substract%20are%20NULL%0A%20%20%20%20if%20%28is.null%28sheets_to_add%29%20%26%20is.null%28sheets_to_subtract%29%29%20%7B%0A%20%20%20%20%20%20%20stop%28%22One%20of%20sheets_to_add%20and%20sheets_to_subtract%20must%20not%20be%20NULL.%22%29%0A">Patchdatei herunterladen</a>
+und im Quellordner von sicr 1.1.1 einspielen: <code>git apply excel.patch</code>.</p><pre>diff --git a/R/Excel_Output.R b/R/Excel_Output.R
+index 410d984..be994f7 100644
+--- a/R/Excel_Output.R
++++ b/R/Excel_Output.R
+@@ -33,6 +33,9 @@
+ #&#x27; create_hyperlink wb_add_formula
+ add_sicr_worksheet &lt;- function(workbook, sheetname, payments, reserved = NULL) {
+ 
++   # evaluate the workbook now, otherwise a long pipe is nested until R reaches its stack limit
++   force(workbook)
++
+    ### define gradient_fills
+    # header left
+    gf_header_left &lt;- &#x27;&lt;gradientFill type=&quot;linear&quot; degree=&quot;180&quot;&gt;
+@@ -255,6 +258,9 @@ add_sicr_worksheet &lt;- function(workbook, sheetname, payments, reserved = NULL) {
+ #&#x27;
+ #&#x27; @importFrom openxlsx2 wb_get_sheet_names wb_read wb_clone_worksheet wb_add_data
+ add_sicr_aggr_worksheet &lt;- function(workbook, sheetname, sheets_to_add = NULL, sheets_to_subtract = NULL) {
++   # evaluate the workbook now, otherwise a long pipe is nested until R reaches its stack limit
++   force(workbook)
++
+    # check if sheets_to_add and sheets_to_substract are NULL
+    if (is.null(sheets_to_add) &amp; is.null(sheets_to_subtract)) {
+       stop(&quot;One of sheets_to_add and sheets_to_subtract must not be NULL.&quot;)
+</pre></details>
+<details><summary>So sieht es in aktuar3 aus</summary><div class="code"><div class="kopf">aktuar3 · <a href="https://github.com/56eli/aktuar3/blob/223d937f320337a5d47bc39f639ddd6d4fc1392b/R/Excel_Output.R#L34-L37">R/Excel_Output.R, Zeile 34–37</a></div><div class="z"><div class="l "><b>34</b><span>add_sicr_worksheet &lt;- function(workbook, sheetname, payments, reserved = NULL) {</span></div><div class="l "><b>35</b><span>   <i># evaluate the workbook first: a long pipe would otherwise nest up to the C stack limit, and openxlsx2</i></span></div><div class="l "><b>36</b><span>   <i># then repeats the failed steps again and again</i></span></div><div class="l "><b>37</b><span>   force(workbook)</span></div></div></div></details></div><p class="nachbarn"><a href="rollout.html">← 5. Bei einem vertippten Rollout_type verschwindet die Reserve</a><a href="xl.html">7. Den XL nur rechnen, wo er greifen kann →</a></p><!--ENDE--></main><script>
+// alte Links auf einen Abschnitt führen zur Anleitung
+const IDS=[];
+if(IDS.includes(location.hash.slice(1)))location.replace(location.hash.slice(1)+".html");
+// markiert links den Abschnitt, der gerade gelesen wird
+const links=[...document.querySelectorAll('nav a[href^="#"]')],leiste=document.querySelector("nav");let jetzt;
+function markieren(){let a=links[0];for(const l of links){const z=document.getElementById(l.hash.slice(1));if(z&&z.getBoundingClientRect().top<innerHeight*.35)if(a===links[0]||z.getBoundingClientRect().top>=document.getElementById(a.hash.slice(1)).getBoundingClientRect().top)a=l}
+ if(a===jetzt)return;jetzt&&jetzt.removeAttribute("aria-current");(jetzt=a).setAttribute("aria-current","true");
+ if(getComputedStyle(leiste).position==="sticky"){const r=a.getBoundingClientRect();if(r.top<60||r.bottom>innerHeight-40)leiste.scrollTop+=r.top-innerHeight/2}}
+addEventListener("scroll",markieren,{passive:true});addEventListener("resize",markieren);markieren();
+</script></body></html>

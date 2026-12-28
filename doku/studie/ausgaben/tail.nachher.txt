@@ -1,0 +1,4 @@
+[1] 2
+[1] 1
+Error in generate_pools(extended_claims_data = extended_claims_data, reserve_classes = c(1,  : 
+  start_of_tail must be 3 or higher

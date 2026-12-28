@@ -1,0 +1,14 @@
+diff --git a/R/ibnr.R b/R/ibnr.R
+index a080e7c..9f66980 100644
+--- a/R/ibnr.R
++++ b/R/ibnr.R
+@@ -370,6 +370,9 @@ prepare_ibnr <- function(large_claims_list,
+    # if no exposure is given, a constant exposure is assumed:
+    if (is.null(exposure)) {exposure <- data.frame(Origin_year = first_orig_year:last_orig_year,
+                                                   Exposure = 1)}
++   # one row per origin year in ascending order, because get_expected_ibnr_numbers() relies on it
++   exposure <- exposure[match(first_orig_year:last_orig_year, exposure$Origin_year),]
++
+    # if years_for_ibnr_pools is not given, all years will be used
+    if (is.null(years_for_ibnr_pools)) {years_for_ibnr_pools <- first_orig_year:last_orig_year}
+ 

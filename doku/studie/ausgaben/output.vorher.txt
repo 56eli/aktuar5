@@ -1,0 +1,4 @@
+[1] 788 250
+Warning in xl_cashflow(future_payments = matrix(0, nrow(history), 250),  :
+  Parameter 'output' not valid and set to 'future'
+[1] 788 285

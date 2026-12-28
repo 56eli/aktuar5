@@ -1,0 +1,13 @@
+diff --git a/R/small_claims.R b/R/small_claims.R
+index 07f1445..dc8cc7f 100644
+--- a/R/small_claims.R
++++ b/R/small_claims.R
+@@ -606,7 +606,7 @@ compute_small_claims <- function(first_orig_year,
+ 
+    # apply quota share reinsurance if existing
+    # XL reinsurance is assumed to be 0 because the threshold should be chosen above xl priority.
+-   if (!is.null("reinsurance")) {
++   if (!is.null(reinsurance)) {
+       small_ceded_quota_payments <- (small_claims_payments +
+                                         small_known_annuities_payments +
+                                         small_future_annuities_payments) *

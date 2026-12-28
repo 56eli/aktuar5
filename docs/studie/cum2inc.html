@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>cum2inc() muss die Matrix nicht drehen – sicr 1.1.1</title>
+<style>
+:root{--ink:#1c2430;--mute:#5b6675;--line:#dbe0e6;--acc:#1b5fa8;--weg:#fdebe8;--neu:#e5f4e8;--leiste:#f6f7f9}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:#fff;display:grid;grid-template-columns:300px minmax(0,1fr)}
+a{color:var(--acc)}p,li,dd{overflow-wrap:break-word}p{margin:0 0 14px}
+h1{font-size:32px;line-height:1.2;margin:0 0 16px}h2{font-size:27px;line-height:1.25;margin:0 0 8px}h4{font-size:18px;line-height:1.35;margin:0 0 8px}h3.titel{font-size:25px;line-height:1.25;margin:0 0 8px}
+p+h4,table+h4,dl+h4,ul+h4{margin-top:26px}.text ul{margin:0 0 14px;padding-left:20px}.text li{margin-bottom:6px}.klein{font-size:14.5px;color:var(--mute)}
+code,pre,.z{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+code{font-size:.9em}pre{font-size:13px;line-height:1.5;overflow:auto;background:var(--leiste);border:1px solid var(--line);padding:12px;border-radius:4px;margin:0 0 14px}
+nav{position:sticky;top:0;height:100vh;overflow-y:auto;background:var(--leiste);border-right:1px solid var(--line);padding:26px 0 40px;font-size:14.5px;line-height:1.4}
+nav p{margin:0;padding:0 22px;color:var(--mute)}nav h2{margin:20px 0 2px;font-size:14.5px;line-height:1.4}nav h2 a{font-weight:700;padding-left:22px}
+
+nav ul{list-style:none;margin:0;padding:0}
+nav a{display:block;padding:5px 22px 5px 34px;color:var(--ink);text-decoration:none;position:relative}nav a.oben{padding-left:22px;font-weight:600}
+nav a:hover{background:#e9edf2}nav a[aria-current]{background:#dfe8f3;color:#103f74}
+main{padding:40px 48px 120px;max-width:2200px}
+.spalten{display:grid;grid-template-columns:minmax(380px,5fr) minmax(0,7fr);gap:0 48px;align-items:start}
+.text{max-width:760px}.quelle{min-width:0;container-type:inline-size}
+.b{border-top:1px solid #9aa5b3;margin-top:64px;padding-top:24px}.gruppe{border-top:4px solid var(--ink);margin-top:96px;padding-top:24px}nav .ende{margin-top:20px}
+.fazit{font-size:17px;margin:0 0 22px;padding:12px 18px;background:#eef4fb;border-radius:4px}
+.stufe{white-space:nowrap}.stufe i{font-style:normal;letter-spacing:1px;margin-right:8px}.stufe u{text-decoration:none;color:#d3d9e0}.nutzen i{color:#2f8a4a}.aufwand i{color:#5b6675}
+.balken{margin:0 0 10px}.balken div{margin-bottom:12px}.balken dt{font-size:15px}.balken dd{margin:2px 0 0;display:flex;align-items:center;gap:10px}.balken i{display:block;height:22px;background:#8fa3ba;border-radius:2px}.balken div:last-child i{background:#2f8a4a}.balken b{white-space:nowrap;font-variant-numeric:tabular-nums}.balken dd{padding-right:70px}
+.pakete{width:100%}.pakete th,.pakete td{text-align:left}.pakete td:first-child{width:28%;font-weight:600}.pakete td:last-child{width:28%}#anfang>.kurz{max-width:1000px}#anfang details{margin-top:30px}#anfang details p{max-width:1000px}
+.b>header{max-width:1000px}.gruppe>.kurz{max-width:1000px}.ort{color:var(--mute);margin:0 0 4px;font-size:15px}.kurz{font-size:19px;line-height:1.5;margin:0 0 20px}
+.werte{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);margin:0 0 28px;border-block:1px solid var(--line)}
+.werte div{padding:12px 20px}.werte div+div{border-left:1px solid var(--line)}.werte div:first-child{padding-left:0}
+.werte dt{color:var(--mute);font-size:14px}.werte dd{margin:2px 0 0;font-size:14.5px;line-height:1.45;color:var(--mute)}.werte dd b{display:block;font-size:17px;color:var(--ink)}
+.schritt{display:grid;grid-template-columns:minmax(380px,5fr) minmax(0,7fr);gap:0 48px;align-items:start;border-top:1px solid var(--line);padding:28px 0 22px}
+.schritt h2{font-size:21px;margin-bottom:12px;display:flex;gap:12px}.schritt h2 span{color:var(--mute);font-weight:400;min-width:1.1em}.text ol{padding-left:20px;margin:0 0 14px}
+.code pre{border:0;border-radius:0;margin:0;background:#fff}.quelle>.code{margin-bottom:12px}.ende{border-top:1px solid var(--line);padding-top:14px}main>.ende details p{max-width:1000px}nav a.hier{font-weight:700}
+.nachbarn{display:flex;justify-content:space-between;gap:30px;margin-top:44px}nav a.hier{font-weight:700}
+.paar{display:grid;gap:10px;margin:0 0 18px}.code{min-width:0;border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.kopf{font-size:14px;padding:6px 12px;background:var(--leiste);border-bottom:1px solid var(--line)}
+.z{overflow-x:auto;font-size:13px;line-height:1.55;padding:6px 0}
+.l{display:flex;width:max-content;min-width:100%;white-space:pre}.l b{flex:none;width:44px;padding-right:12px;text-align:right;color:#6d7886;font-weight:400;user-select:none}
+.l span{padding-right:14px}.l i{color:#4c6b52;font-style:normal}.l.weg{background:var(--weg)}.l.neu{background:var(--neu)}.l.leer{display:none}
+@container (min-width:1300px){.paar{grid-template-columns:1fr 1fr}.l.leer{display:flex}}
+details{border-top:1px solid var(--line);padding:10px 0}details:last-of-type{border-bottom:1px solid var(--line)}
+details[open] summary{margin-bottom:10px}summary{cursor:pointer;font-weight:600}
+:focus-visible{outline:3px solid #7fb0e6;outline-offset:2px}
+table{border-collapse:collapse;font-size:15px;line-height:1.45;margin:0 0 16px}th,td{padding:7px 18px 7px 0;text-align:right;vertical-align:top;border-bottom:1px solid var(--line)}th{vertical-align:bottom}th:first-child,td:first-child{text-align:left}
+.text td,.zeiten td{font-variant-numeric:tabular-nums}.zeiten{width:100%}
+.rang,.karte{width:100%}.rang th,.rang td,.karte th,.karte td{text-align:left}
+.rang td:first-child{color:var(--mute);width:34px}.rang td:nth-child(2){width:30%}.rang td:nth-child(3),.rang td:nth-child(4){width:165px}
+.karte td:first-child{width:27%}.karte td:last-child{width:30%}.karte td:last-child a{display:block}
+.karte .datei th{padding-top:20px;color:var(--mute);font-weight:600}
+@media(max-width:1600px){body{grid-template-columns:270px minmax(0,1fr)}main{padding:36px 32px 120px}.spalten,.schritt{grid-template-columns:minmax(350px,2fr) minmax(0,3fr);gap:0 36px}.z,pre{font-size:12.5px}}
+@media(max-width:1150px){.karte{table-layout:fixed}.karte td,.karte th{overflow-wrap:anywhere}.spalten,.schritt{grid-template-columns:minmax(0,1fr)}.quelle{margin-top:28px}}
+@media(max-width:800px){body{display:block}nav{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)}main{padding:24px 16px 80px}
+.werte{grid-auto-flow:row}.werte div{padding-left:0}.werte div+div{border-left:0;border-top:1px solid var(--line)}
+.spalten,.schritt{grid-template-columns:minmax(0,1fr)}table{font-size:14px}th,td{padding-right:8px;overflow-wrap:anywhere}.rang th:last-child,.rang td:last-child{display:none}.karte{table-layout:fixed}nav a{min-height:44px}}
+</style></head><body>
+<nav aria-label="Abschnitte"><a class="oben" href="index.html">Überblick</a>
+<h2><a href="#anfang">Auf dieser Seite</a></h2><ul><li><a href="#s1">1. Beide Fassungen vergleichen</a></li><li><a href="#s2">2. Ursache und Lösung</a></li><li><a href="#s3">3. Spalten direkt abziehen</a></li><li><a href="#s4">4. Neu installieren</a></li></ul><h2><a href="index.html#sofort">Zuerst: viel Nutzen für wenig Aufwand</a></h2><ul><li><a href="pause.html">1. Die Fortschrittsanzeige kommt ohne Pause aus</a></li><li><a href="quote.html">2. Die Quote muss zum Anfalljahr passen</a></li><li><a href="exposure.html">3. Die Reihenfolge im Exposure darf keine Rolle spielen</a></li><li><a href="history.html">4. Jeder Schaden soll seine eigene Historie bekommen</a></li><li><a href="rollout.html">5. Bei einem vertippten Rollout_type verschwindet die Reserve</a></li><li><a href="excel.html">6. Der Excel-Export bleibt bei vielen Blättern hängen</a></li><li><a href="xl.html">7. Den XL nur rechnen, wo er greifen kann</a></li></ul><h2><a href="index.html#umbau">Danach: der große Umbau</a></h2><ul><li><a href="aufteilen.html">8. Zuerst sicr() in zwei Teile zerlegen</a></li><li><a href="cores.html">9. Mehrere Kerne gleichzeitig rechnen lassen</a></li><li><a href="schleife.html">10. Die Schleife nur das rechnen lassen, was sich ändert</a></li><li><a href="exact.html">11. Erwartungswerte ausrechnen statt simulieren</a></li></ul><h2><a href="index.html#absichern">Bei Gelegenheit: kleine Absicherungen</a></h2><ul><li><a href="n.html">12. n muss eine ganze Zahl sein</a></li><li><a href="mortality.html">13. Ein Tippfehler legt die Prüfung der Sterbetafel lahm</a></li><li><a href="kleinnull.html">14. Kleinschäden ohne Rückversicherung: Nullen statt nichts</a></li><li><a href="tail.html">15. Ein Tail ab Jahr 2 führt zu falschen Pools</a></li><li><a href="backtesting.html">16. Backtesting braucht mindestens ein neues Jahr</a></li><li><a href="output.html">17. xl_cashflow() tut nicht, was die Warnung ankündigt</a></li></ul><h2><a href="index.html#tempo">Nur ohne den Umbau: kleine Beschleunigungen</a></h2><ul><li><a href="renten.html">18. Nach dem Tail entstehen keine neuen Renten mehr</a></li><li><a href="cum2inc.html" class=hier>19. cum2inc() muss die Matrix nicht drehen</a></li><li><a href="ibnrxl.html">20. XL-Indizes der IBNR-Schäden nur einmal berechnen</a></li><li><a href="ibnrzahlung.html">21. Zahlungen für IBNR-Schäden direkt in eine Matrix schreiben</a></li></ul>
+<ul class="ende"><li><a class="oben" href="index.html#funktionen">Alle Funktionen</a></li></ul></nav>
+<main>
+<header id="anfang"><p class="ort">Großschäden simulieren · <code>cum2inc()</code>, aufgerufen von <code>xl_cashflow()</code></p><h1>19. cum2inc() muss die Matrix nicht drehen</h1><p class="kurz">Die Differenz benachbarter Spalten lässt sich direkt berechnen, ohne die Matrix zweimal zu transponieren.</p>
+</header>
+<dl class="werte"><div><dt>Nutzen</dt><dd><b><span class="stufe nutzen"><i aria-hidden="true">●<u>●●●</u></i>gering</span></b>Die Zahlungen von 788 Schäden sind in 2 statt 4 ms umgerechnet.</dd></div><div><dt>Aufwand</dt><dd><b><span class="stufe aufwand"><i aria-hidden="true">●<u>●●●</u></i>sehr klein</span></b>1 geänderte Zeile</dd></div><div><dt>Ergebnisse</dt><dd><b>bleiben gleich</b>bis zur letzten Nachkommastelle</dd></div></dl><section class="schritt" id="s1"><div class="text"><h2><span>1</span>Beide Fassungen vergleichen</h2><p>Das Skript vergleicht beide Fassungen und muss <code>TRUE</code> ausgeben.</p></div><div class="quelle"><div class="code"><div class="kopf">cum2inc.R · <a download="cum2inc.R" href="data:text/plain;charset=utf-8,library%28sicr%29%0A%0Aalt%20%3C-%20function%28x%29%20cbind%28x%5B%2C%201%5D%2C%20t%28diff%28t%28x%29%29%29%29%0Aneu%20%3C-%20function%28x%29%20cbind%28x%5B%2C%201%5D%2C%20x%5B%2C%20-1%2C%20drop%20%3D%20FALSE%5D%20-%20x%5B%2C%20-ncol%28x%29%2C%20drop%20%3D%20FALSE%5D%29%0A%0A%23%20so%20gro%C3%9F%20wie%20in%20einer%20Realisierung%3A%20788%20Sch%C3%A4den%2C%20285%20Jahre%0Akumuliert%20%3C-%20inc2cum%28matrix%28rexp%28788%20%2A%20285%29%2C%20nrow%20%3D%20788%29%29%0Asystem.time%28for%20%28i%20in%201%3A100%29%20alt%28kumuliert%29%29%0Asystem.time%28for%20%28i%20in%201%3A100%29%20neu%28kumuliert%29%29%0Aidentical%28alt%28kumuliert%29%2C%20neu%28kumuliert%29%29">herunterladen</a></div><pre>library(sicr)
+
+alt &lt;- function(x) cbind(x[, 1], t(diff(t(x))))
+neu &lt;- function(x) cbind(x[, 1], x[, -1, drop = FALSE] - x[, -ncol(x), drop = FALSE])
+
+# so groß wie in einer Realisierung: 788 Schäden, 285 Jahre
+kumuliert &lt;- inc2cum(matrix(rexp(788 * 285), nrow = 788))
+system.time(for (i in 1:100) alt(kumuliert))
+system.time(for (i in 1:100) neu(kumuliert))
+identical(alt(kumuliert), neu(kumuliert))</pre></div><div class="code"><div class="kopf">Ausgabe mit sicr 1.1.1</div><pre>   user  system elapsed 
+  0.217   0.036   0.253 
+   user  system elapsed 
+  0.150   0.028   0.178 
+[1] TRUE</pre></div></div></section><section class="schritt" id="s2"><div class="text"><h2><span>2</span>Ursache und Lösung</h2><p><code>diff()</code> arbeitet nur entlang der Spalten und braucht deshalb zweimal <code>t()</code>. Die neue Zeile zieht die Matrix ohne letzte Spalte von der Matrix ohne erste Spalte ab.</p></div><div class="quelle"><p>Zwei Schäden mit drei kumulierten Jahren:</p><div class="code"><div class="kopf">Beispiel in der Konsole</div><pre>&gt; x &lt;- matrix(c(10, 5, 30, 5, 60, 25), nrow = 2)
+&gt; x
+     [,1] [,2] [,3]
+[1,]   10   30   60
+[2,]    5    5   25
+&gt; cbind(x[, 1], x[, -1, drop = FALSE] - x[, -ncol(x), drop = FALSE])
+     [,1] [,2] [,3]
+[1,]   10   20   30
+[2,]    5    0   20</pre></div></div></section><section class="schritt" id="s3"><div class="text"><h2><span>3</span>Spalten direkt abziehen</h2><p><code>[, -1]</code> lässt die erste Spalte weg, <code>[, -ncol(cum_triangle)]</code> die letzte. Die Differenz ist der Zuwachs je Jahr.</p></div><div class="quelle"><div class="paar"><div class="code"><div class="kopf">sicr 1.1.1 · <a href="https://github.com/dskowasch/sicr/blob/c0ad2ade80dad83b1d6faec1bd4e34bd20233c92/R/basic.R#L450-L460">R/basic.R, Zeile 450–460</a></div><div class="z"><div class="l "><b>450</b><span>cum2inc &lt;- function(cum_triangle){</span></div><div class="l "><b>451</b><span>   if (is.vector(cum_triangle)) {</span></div><div class="l "><b>452</b><span>      inc_triangle &lt;- c(cum_triangle[1], diff(cum_triangle))</span></div><div class="l "><b>453</b><span>      return(inc_triangle)</span></div><div class="l "><b>454</b><span>   }</span></div><div class="l "><b>455</b><span> </span></div><div class="l "><b>456</b><span>   inc_triangle &lt;- cbind(cum_triangle[,1],</span></div><div class="l weg"><b>457</b><span>                         t(diff(t(cum_triangle))))</span></div><div class="l "><b>458</b><span>   colnames(inc_triangle) &lt;- colnames(cum_triangle)</span></div><div class="l "><b>459</b><span>   return(inc_triangle)</span></div><div class="l "><b>460</b><span>}</span></div></div></div><div class="code"><div class="kopf">mit der Änderung</div><div class="z"><div class="l "><b>450</b><span>cum2inc &lt;- function(cum_triangle){</span></div><div class="l "><b>451</b><span>   if (is.vector(cum_triangle)) {</span></div><div class="l "><b>452</b><span>      inc_triangle &lt;- c(cum_triangle[1], diff(cum_triangle))</span></div><div class="l "><b>453</b><span>      return(inc_triangle)</span></div><div class="l "><b>454</b><span>   }</span></div><div class="l "><b>455</b><span> </span></div><div class="l "><b>456</b><span>   inc_triangle &lt;- cbind(cum_triangle[,1],</span></div><div class="l neu"><b>457</b><span>                         cum_triangle[,-1, drop = FALSE] - cum_triangle[,-ncol(cum_triangle), drop = FALSE])</span></div><div class="l "><b>458</b><span>   colnames(inc_triangle) &lt;- colnames(cum_triangle)</span></div><div class="l "><b>459</b><span>   return(inc_triangle)</span></div><div class="l "><b>460</b><span>}</span></div></div></div></div></div></section><section class="schritt" id="s4"><div class="text"><h2><span>4</span>Neu installieren</h2><p>Im Quellordner von sicr neu installieren und R neu starten:</p><pre>devtools::install()</pre></div><div class="quelle"></div></section><div class="ende"><details><summary>Fertiger Patch statt Handarbeit</summary><p><a download="cum2inc.patch" href="data:text/plain;charset=utf-8,diff%20--git%20a/R/basic.R%20b/R/basic.R%0Aindex%20cd3ed6e..62a743c%20100644%0A---%20a/R/basic.R%0A%2B%2B%2B%20b/R/basic.R%0A%40%40%20-454%2C7%20%2B454%2C7%20%40%40%20cum2inc%20%3C-%20function%28cum_triangle%29%7B%0A%20%20%20%20%7D%0A%20%0A%20%20%20%20inc_triangle%20%3C-%20cbind%28cum_triangle%5B%2C1%5D%2C%0A-%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20t%28diff%28t%28cum_triangle%29%29%29%29%0A%2B%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20cum_triangle%5B%2C-1%2C%20drop%20%3D%20FALSE%5D%20-%20cum_triangle%5B%2C-ncol%28cum_triangle%29%2C%20drop%20%3D%20FALSE%5D%29%0A%20%20%20%20colnames%28inc_triangle%29%20%3C-%20colnames%28cum_triangle%29%0A%20%20%20%20return%28inc_triangle%29%0A%20%7D%0A">Patchdatei herunterladen</a>
+und im Quellordner von sicr 1.1.1 einspielen: <code>git apply cum2inc.patch</code>.</p><pre>diff --git a/R/basic.R b/R/basic.R
+index cd3ed6e..62a743c 100644
+--- a/R/basic.R
++++ b/R/basic.R
+@@ -454,7 +454,7 @@ cum2inc &lt;- function(cum_triangle){
+    }
+ 
+    inc_triangle &lt;- cbind(cum_triangle[,1],
+-                         t(diff(t(cum_triangle))))
++                         cum_triangle[,-1, drop = FALSE] - cum_triangle[,-ncol(cum_triangle), drop = FALSE])
+    colnames(inc_triangle) &lt;- colnames(cum_triangle)
+    return(inc_triangle)
+ }
+</pre></details>
+<details><summary>So sieht es in aktuar3 aus</summary><div class="code"><div class="kopf">aktuar3 · <a href="https://github.com/56eli/aktuar3/blob/223d937f320337a5d47bc39f639ddd6d4fc1392b/R/basic.R#L442-L450">R/basic.R, Zeile 442–450</a></div><div class="z"><div class="l "><b>442</b><span>   if (NCOL(cum_triangle) &lt; 2) {</span></div><div class="l "><b>443</b><span>      <i># Keep the historic behaviour for single-column matrices.</i></span></div><div class="l "><b>444</b><span>      inc_triangle &lt;- cbind(cum_triangle[,1],</span></div><div class="l "><b>445</b><span>                            t(diff(t(cum_triangle))))</span></div><div class="l "><b>446</b><span>   } else {</span></div><div class="l "><b>447</b><span>      inc_triangle &lt;- cbind(cum_triangle[,1],</span></div><div class="l "><b>448</b><span>                            cum_triangle[, -1, drop = FALSE] -</span></div><div class="l "><b>449</b><span>                               cum_triangle[, -ncol(cum_triangle), drop = FALSE])</span></div><div class="l "><b>450</b><span>   }</span></div></div></div></details></div><p class="nachbarn"><a href="renten.html">← 18. Nach dem Tail entstehen keine neuen Renten mehr</a><a href="ibnrxl.html">20. XL-Indizes der IBNR-Schäden nur einmal berechnen →</a></p><!--ENDE--></main><script>
+// alte Links auf einen Abschnitt führen zur Anleitung
+const IDS=[];
+if(IDS.includes(location.hash.slice(1)))location.replace(location.hash.slice(1)+".html");
+// markiert links den Abschnitt, der gerade gelesen wird
+const links=[...document.querySelectorAll('nav a[href^="#"]')],leiste=document.querySelector("nav");let jetzt;
+function markieren(){let a=links[0];for(const l of links){const z=document.getElementById(l.hash.slice(1));if(z&&z.getBoundingClientRect().top<innerHeight*.35)if(a===links[0]||z.getBoundingClientRect().top>=document.getElementById(a.hash.slice(1)).getBoundingClientRect().top)a=l}
+ if(a===jetzt)return;jetzt&&jetzt.removeAttribute("aria-current");(jetzt=a).setAttribute("aria-current","true");
+ if(getComputedStyle(leiste).position==="sticky"){const r=a.getBoundingClientRect();if(r.top<60||r.bottom>innerHeight-40)leiste.scrollTop+=r.top-innerHeight/2}}
+addEventListener("scroll",markieren,{passive:true});addEventListener("resize",markieren);markieren();
+</script></body></html>

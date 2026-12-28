@@ -1,0 +1,16 @@
+diff --git a/R/generate_pools.R b/R/generate_pools.R
+index 918b1fd..fd04a19 100644
+--- a/R/generate_pools.R
++++ b/R/generate_pools.R
+@@ -66,6 +66,11 @@ generate_pools <- function(extended_claims_data,
+                            lower_outlier_limit = -Inf,
+                            upper_outlier_limit = Inf,
+                            pool_of_annuities){
++   # Pretail pools start with development year 2, so the tail can't start before development year 3.
++   if (start_of_tail < 3) {
++      stop("start_of_tail must be 3 or higher")
++   }
++
+    ### pretail pools
+    pretail_pools <-  c() # Initiate list for pretail pools to be filled by class pools
+    for (reserve_class in c(0:length(reserve_classes))) {

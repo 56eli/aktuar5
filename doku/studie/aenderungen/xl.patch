@@ -1,0 +1,43 @@
+diff --git a/R/sicr.R b/R/sicr.R
+index d9c5a83..636a809 100644
+--- a/R/sicr.R
++++ b/R/sicr.R
+@@ -413,6 +413,12 @@ sicr <- function(n,
+                                                             indices = indices,
+                                                             first_orig_year = first_orig_year,
+                                                             last_orig_year = last_orig_year)
++
++      # Historic payments and lowest possible priority of each claim. Negative payments are counted as 0, so
++      # that no claim is left out by mistake.
++      positive_history <- rowSums(pmax(history, 0))
++      lowest_priority <- reinsurance$Priority[match(large_claims_list$Origin_year, reinsurance$Origin_year)] *
++         pmin(1, apply(xl_indices_per_claim, 1, min))
+    }
+ 
+ 
+@@ -503,12 +509,19 @@ sicr <- function(n,
+ 
+       # predict reinsurance xl share
+       if (include_reinsurance) {
+-         reinsurance_xl_realisation <- xl_cashflow(future_payments = rbind(known_claims_realisation[,,12]),
+-                                                   claims_list = large_claims_list,
+-                                                   history = history,
+-                                                   reinsurance = reinsurance,
+-                                                   xl_indices_per_claim = xl_indices_per_claim,
+-                                                   output = "future")
++         future_payments <- rbind(known_claims_realisation[,,12])
++         # only claims that can reach the priority have an xl share, all others remain 0
++         xl_claims <- which(positive_history + rowSums(pmax(future_payments, 0)) >= lowest_priority)
++         reinsurance_xl_realisation <- matrix(0, nrow = claims_count, ncol = 250)
++         if (length(xl_claims) > 0) {
++            reinsurance_xl_realisation[xl_claims,] <-
++               xl_cashflow(future_payments = future_payments[xl_claims, , drop = FALSE],
++                           claims_list = large_claims_list[xl_claims,],
++                           history = history[xl_claims, , drop = FALSE],
++                           reinsurance = reinsurance,
++                           xl_indices_per_claim = xl_indices_per_claim[xl_claims, , drop = FALSE],
++                           output = "future")
++         }
+          reinsurance_xl_array <- reinsurance_xl_array + reinsurance_xl_realisation
+       }
+ 

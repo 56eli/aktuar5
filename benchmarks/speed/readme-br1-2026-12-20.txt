@@ -1,0 +1,109 @@
+# README speed table, br1 (aarch64 Neoverse-N1, 2 cores), 2026-12-20 UTC. Script: /srv/cl1/aktuar4-runs/run.R (output dir
+# changed only), full example, seed 12345, progress=FALSE, summary=TRUE, warm-up n=2, elapsed.
+# ak3old = lib built from f5a48ed (/srv/cl1/aktuar4-runs/lib-ak3, as in readme-tables.txt), ak3main = 89fb516.
+# Order alternates and flips each round: n=1/10/100 7 rounds, n=1000 ABBA, n=10000 ABBA. One process per run.
+# "load:" is /proc/loadavg just before each run; the timed R process itself adds about 1.
+# Medians (ms/realisation x n): n=1 0.286 vs 0.291 s (-1.7 %), n=10 0.740 vs 0.514 s (30.5 %),
+# n=100 4.948 vs 2.921 s (41.0 %), n=1000 46.36 vs 24.13 s (48.0 %), n=10000 462.15 vs 235.95 s (48.9 %).
+host load before (utc=2026-12-20T18:34:40Z): 0.61 0.55 0.64 4/947 4063795
+load: 0.61 0.55 0.64 3/947 4063796
+ak3old n=1 elapsed=0.3 s  304.00 ms/realisation  started=2026-12-20 18:34:42 UTC
+load: 0.80 0.59 0.65 2/947 4063859
+ak3main n=1 elapsed=0.3 s  292.00 ms/realisation  started=2026-12-20 18:34:44 UTC
+load: 0.80 0.59 0.65 1/943 4063896
+ak3main n=1 elapsed=0.3 s  291.00 ms/realisation  started=2026-12-20 18:34:47 UTC
+load: 0.90 0.61 0.66 1/943 4063932
+ak3old n=1 elapsed=0.3 s  286.00 ms/realisation  started=2026-12-20 18:34:49 UTC
+load: 0.90 0.61 0.66 1/945 4063984
+ak3old n=1 elapsed=0.3 s  279.00 ms/realisation  started=2026-12-20 18:34:51 UTC
+load: 0.99 0.64 0.66 3/942 4064004
+ak3main n=1 elapsed=0.3 s  292.00 ms/realisation  started=2026-12-20 18:34:54 UTC
+load: 0.99 0.64 0.66 1/942 4064054
+ak3main n=1 elapsed=0.3 s  288.00 ms/realisation  started=2026-12-20 18:34:56 UTC
+load: 0.99 0.64 0.66 1/942 4064089
+ak3old n=1 elapsed=0.3 s  285.00 ms/realisation  started=2026-12-20 18:34:58 UTC
+load: 0.99 0.64 0.66 2/944 4064118
+ak3old n=1 elapsed=0.4 s  391.00 ms/realisation  started=2026-12-20 18:35:01 UTC
+load: 0.99 0.65 0.67 7/959 4064311
+ak3main n=1 elapsed=0.4 s  372.00 ms/realisation  started=2026-12-20 18:35:04 UTC
+load: 0.99 0.65 0.67 1/942 4065374
+ak3main n=1 elapsed=0.3 s  289.00 ms/realisation  started=2026-12-20 18:35:06 UTC
+load: 0.99 0.65 0.67 1/942 4065388
+ak3old n=1 elapsed=0.3 s  299.00 ms/realisation  started=2026-12-20 18:35:09 UTC
+load: 0.99 0.65 0.67 1/942 4065507
+ak3old n=1 elapsed=0.3 s  284.00 ms/realisation  started=2026-12-20 18:35:11 UTC
+load: 0.99 0.66 0.67 2/941 4065523
+ak3main n=1 elapsed=0.2 s  234.00 ms/realisation  started=2026-12-20 18:35:13 UTC
+load: 0.99 0.66 0.67 2/946 4065583
+ak3old n=10 elapsed=0.7 s  74.20 ms/realisation  started=2026-12-20 18:35:16 UTC
+load: 0.99 0.67 0.67 1/944 4065638
+ak3main n=10 elapsed=0.5 s  53.60 ms/realisation  started=2026-12-20 18:35:19 UTC
+load: 0.99 0.67 0.67 1/944 4065700
+ak3main n=10 elapsed=0.5 s  51.80 ms/realisation  started=2026-12-20 18:35:21 UTC
+load: 1.07 0.69 0.68 1/943 4065736
+ak3old n=10 elapsed=0.7 s  73.60 ms/realisation  started=2026-12-20 18:35:24 UTC
+load: 1.07 0.69 0.68 1/943 4065768
+ak3old n=10 elapsed=0.7 s  73.30 ms/realisation  started=2026-12-20 18:35:27 UTC
+load: 1.07 0.69 0.68 1/942 4065799
+ak3main n=10 elapsed=0.5 s  50.70 ms/realisation  started=2026-12-20 18:35:30 UTC
+load: 1.06 0.70 0.68 1/941 4065814
+ak3main n=10 elapsed=0.4 s  42.70 ms/realisation  started=2026-12-20 18:35:32 UTC
+load: 1.06 0.70 0.68 1/940 4065848
+ak3old n=10 elapsed=0.8 s  76.30 ms/realisation  started=2026-12-20 18:35:35 UTC
+load: 1.06 0.70 0.69 1/941 4065930
+ak3old n=10 elapsed=0.7 s  74.00 ms/realisation  started=2026-12-20 18:35:38 UTC
+load: 1.06 0.70 0.69 2/941 4066024
+ak3main n=10 elapsed=0.5 s  50.30 ms/realisation  started=2026-12-20 18:35:41 UTC
+load: 1.05 0.71 0.69 1/941 4066059
+ak3main n=10 elapsed=0.5 s  51.40 ms/realisation  started=2026-12-20 18:35:43 UTC
+load: 1.05 0.71 0.69 2/952 4066091
+ak3old n=10 elapsed=0.7 s  73.80 ms/realisation  started=2026-12-20 18:35:46 UTC
+load: 1.13 0.73 0.70 1/939 4066141
+ak3old n=10 elapsed=0.7 s  74.20 ms/realisation  started=2026-12-20 18:35:49 UTC
+load: 1.13 0.73 0.70 1/939 4066178
+ak3main n=10 elapsed=0.5 s  51.50 ms/realisation  started=2026-12-20 18:35:52 UTC
+load: 1.20 0.75 0.70 2/941 4066234
+ak3old n=100 elapsed=4.9 s  48.86 ms/realisation  started=2026-12-20 18:35:54 UTC
+load: 1.18 0.76 0.70 1/942 4066288
+ak3main n=100 elapsed=2.9 s  29.43 ms/realisation  started=2026-12-20 18:36:01 UTC
+load: 1.33 0.79 0.72 1/940 4066343
+ak3main n=100 elapsed=3.1 s  30.59 ms/realisation  started=2026-12-20 18:36:06 UTC
+load: 1.30 0.80 0.72 3/940 4066470
+ak3old n=100 elapsed=5.0 s  49.73 ms/realisation  started=2026-12-20 18:36:11 UTC
+load: 1.25 0.80 0.72 1/944 4066555
+ak3old n=100 elapsed=4.9 s  49.23 ms/realisation  started=2026-12-20 18:36:19 UTC
+load: 1.23 0.81 0.72 2/946 4066692
+ak3main n=100 elapsed=2.9 s  29.21 ms/realisation  started=2026-12-20 18:36:26 UTC
+load: 1.22 0.81 0.73 1/943 4066729
+ak3main n=100 elapsed=2.9 s  28.92 ms/realisation  started=2026-12-20 18:36:31 UTC
+load: 1.20 0.81 0.73 4/942 4066762
+ak3old n=100 elapsed=4.9 s  49.48 ms/realisation  started=2026-12-20 18:36:36 UTC
+load: 1.48 0.89 0.75 1/944 4066875
+ak3old n=100 elapsed=4.9 s  49.19 ms/realisation  started=2026-12-20 18:36:43 UTC
+load: 1.52 0.91 0.76 1/938 4067120
+ak3main n=100 elapsed=2.9 s  28.78 ms/realisation  started=2026-12-20 18:36:50 UTC
+load: 1.48 0.91 0.76 3/938 4067212
+ak3main n=100 elapsed=2.9 s  28.67 ms/realisation  started=2026-12-20 18:36:55 UTC
+load: 1.44 0.91 0.76 1/942 4067285
+ak3old n=100 elapsed=5.0 s  49.69 ms/realisation  started=2026-12-20 18:37:00 UTC
+load: 1.41 0.91 0.76 2/941 4067338
+ak3old n=100 elapsed=5.0 s  50.07 ms/realisation  started=2026-12-20 18:37:07 UTC
+load: 1.34 0.91 0.77 1/941 4067463
+ak3main n=100 elapsed=3.0 s  29.55 ms/realisation  started=2026-12-20 18:37:14 UTC
+load: 1.40 0.93 0.77 1/943 4067538
+ak3old n=1000 elapsed=46.4 s  46.39 ms/realisation  started=2026-12-20 18:37:19 UTC
+load: 1.31 0.99 0.81 1/937 4068044
+ak3main n=1000 elapsed=24.1 s  24.05 ms/realisation  started=2026-12-20 18:38:08 UTC
+load: 1.36 1.03 0.82 1/936 4068395
+ak3main n=1000 elapsed=24.2 s  24.21 ms/realisation  started=2026-12-20 18:38:34 UTC
+load: 1.36 1.06 0.84 1/937 4068689
+ak3old n=1000 elapsed=46.3 s  46.33 ms/realisation  started=2026-12-20 18:39:00 UTC
+load: 1.35 1.09 0.86 1/934 4069249
+ak3old n=10000 elapsed=462.7 s  46.27 ms/realisation  started=2026-12-20 18:39:49 UTC
+load: 2.12 1.84 1.32 1/939 4077445
+ak3main n=10000 elapsed=238.7 s  23.87 ms/realisation  started=2026-12-20 18:47:33 UTC
+load: 1.53 1.60 1.33 1/938 4081330
+ak3main n=10000 elapsed=233.2 s  23.32 ms/realisation  started=2026-12-20 18:51:34 UTC
+load: 1.34 1.51 1.36 1/940 4085596
+ak3old n=10000 elapsed=461.6 s  46.16 ms/realisation  started=2026-12-20 18:55:29 UTC
+host load after (utc=2026-12-20T19:03:11Z): 1.65 1.55 1.44 2/937 4092314

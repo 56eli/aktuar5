@@ -1,0 +1,35 @@
+# 100 seeds x n = 1000 per side, third round, fresh seeds
+                           one_core several_cores    rel_diff         z
+Gross_sum                 124675311     124672951 -1.8927e-05 -0.061367
+Reinsurance_sum            47520491      47533199  2.6743e-04  0.608823
+Claim_payments             92753067      92748689 -4.7196e-05 -0.161959
+Active_annuities_payments   8865020       8870484  6.1637e-04  1.064692
+Future_annuities_payments   4038656       4036612 -5.0621e-04 -0.336287
+Reinsurance_xl             10211101      10228410  1.6951e-03  1.412767
+Reinsurance_quota_share    37309390      37304789 -1.2331e-04 -0.440301
+                          variance_ratio
+Gross_sum                        1.11962
+Reinsurance_sum                  1.18744
+Claim_payments                   0.94477
+Active_annuities_payments        1.00240
+Future_annuities_payments        1.06188
+Reinsurance_xl                   1.09838
+Reinsurance_quota_share          1.12134
+
+# convergence.R --seeds=80
+                           one_core several_cores    rel_diff         z
+Gross_sum                 124644254     124652096  6.2911e-05  0.200133
+Reinsurance_sum            47513691      47521469  1.6370e-04  0.351246
+Claim_payments             92743295      92754433  1.2009e-04  0.369189
+Active_annuities_payments   8854825       8871631  1.8980e-03  2.778252
+Future_annuities_payments   4027834       4033195  1.3309e-03  0.830090
+Reinsurance_xl             10216286      10215966 -3.1331e-05 -0.022828
+Reinsurance_quota_share    37297405      37305503  2.1712e-04  0.732432
+                          variance_ratio
+Gross_sum                        0.88041
+Reinsurance_sum                  0.98129
+Claim_payments                   0.78485
+Active_annuities_payments        0.88038
+Future_annuities_payments        0.49531
+Reinsurance_xl                   0.97391
+Reinsurance_quota_share          0.83618

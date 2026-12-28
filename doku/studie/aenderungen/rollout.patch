@@ -1,0 +1,15 @@
+diff --git a/R/special_claims.R b/R/special_claims.R
+index 48cbd1b..5bbd98d 100644
+--- a/R/special_claims.R
++++ b/R/special_claims.R
+@@ -27,8 +27,8 @@
+ #'
+ roll_out_single_claim <- function(reserve, years = 1, type = "linear", external_pattern = NULL) {
+    if (!type %in% c("linear", "constant", "external")) {
+-      art <- "linear"
+-      warning("The parameter 'type' must be 'linear', 'constant' or 'external', will be set to 'lineaer'.")
++      type <- "linear"
++      warning("The parameter 'type' must be 'linear', 'constant' or 'external', will be set to 'linear'.")
+    }
+ 
+    rolled_out_reserve <- rep(0, 250)

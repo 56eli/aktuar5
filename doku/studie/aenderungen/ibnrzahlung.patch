@@ -1,0 +1,41 @@
+diff --git a/R/sicr.R b/R/sicr.R
+index d9c5a83..b4acbf9 100644
+--- a/R/sicr.R
++++ b/R/sicr.R
+@@ -202,19 +202,6 @@ sicr <- function(n,
+ 
+ 
+    sample_ibnr <- function(gross_result_known_claims) {
+-      ### initialize functions
+-      # this function returns the payments vector of a chosen historic ibnr claim (history and sampled future)
+-      non_vec_history <- function(shift, index) {
+-         return(c(rep(0, shift),
+-                  history[index,],
+-                  gross_result_known_claims[index,])[seq(dev_years_count)])
+-      }
+-
+-      # Vectorized version
+-      vec_history <- Vectorize(non_vec_history,
+-                               vectorize.args = c("shift", "index"))
+-
+-
+       # sample indices of historic claims which became large at the same development year as in ibnr_list
+       ibnr_indices <- sapply(ibnr_list$Dev_year_of_growing_large,
+                              function(year) {
+@@ -223,8 +210,14 @@ sicr <- function(n,
+ 
+       # generating ibnr payments
+       shift <- ibnr_list$Origin_year - large_claims_list$Origin_year[ibnr_indices]
+-      ibnr_payments <- t(vec_history(shift = shift,
+-                                     index = ibnr_indices))
++      # payments of the chosen historic claims (history and sampled future) ...
++      chosen_payments <- cbind(history[ibnr_indices, , drop = FALSE],
++                               gross_result_known_claims[ibnr_indices, , drop = FALSE])
++      # ... shifted to the origin year of the ibnr claim
++      ibnr_payments <- matrix(0, nrow = NROW(ibnr_list), ncol = dev_years_count)
++      for (i in seq(NROW(ibnr_list))) {
++         ibnr_payments[i, (shift[i] + 1):dev_years_count] <- chosen_payments[i, 1:(dev_years_count - shift[i])]
++      }
+       rownames(ibnr_payments) <- paste0("IBNR", 1:NROW(ibnr_list))
+       colnames(ibnr_payments) <- first_orig_year:(last_orig_year + 250)
+ 

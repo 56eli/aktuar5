@@ -1,0 +1,31 @@
+diff --git a/R/sicr.R b/R/sicr.R
+index d9c5a83..58b8903 100644
+--- a/R/sicr.R
++++ b/R/sicr.R
+@@ -255,7 +255,7 @@ sicr <- function(n,
+                                                                   Claim_id = rownames(ibnr_payments)),
+                                          history = ibnr_payments[, seq(hist_dev_years_count), drop = FALSE],
+                                          reinsurance = reinsurance,
+-                                         indices = indices)
++                                         xl_indices_per_claim = ibnr_xl_indices_per_claim)
+       } else ibnr_reinsurance <- matrix(0, nrow(ibnr_list), 250)
+ 
+       return(list("ibnr_large_claim_payments" = ibnr_large_claim_payments,
+@@ -413,6 +413,17 @@ sicr <- function(n,
+                                                             indices = indices,
+                                                             first_orig_year = first_orig_year,
+                                                             last_orig_year = last_orig_year)
++
++      # The origin years of the ibnr claims are the same in every realisation, so are their indices.
++      if (include_ibnr) {
++         ibnr_xl_indices_per_claim <-
++            generate_xl_indices_per_claim(claims_list = data.frame(Origin_year = ibnr_list$Origin_year,
++                                                                   Claim_id = paste0("IBNR", 1:ibnr_count)),
++                                          reinsurance = reinsurance,
++                                          indices = indices,
++                                          first_orig_year = first_orig_year,
++                                          last_orig_year = last_orig_year)
++      }
+    }
+ 
+ 

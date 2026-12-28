@@ -1,0 +1,5 @@
+> reinsurance <- NULL
+> is.null("reinsurance")
+[1] FALSE
+> is.null(reinsurance)
+[1] TRUE

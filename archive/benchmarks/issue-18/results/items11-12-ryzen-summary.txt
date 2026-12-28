@@ -1,0 +1,19 @@
+Load before the run (step 2), taken 2026-12-19 23:30:20 UTC:
+0.88 1.26 1.31 1/2441 519904
+
+Load (step 2), taken 2026-12-19 23:30:20 UTC:
+0.88 1.26 1.31 1/2441 519904
+
+IDENTICAL line and SUMMARY block:
+IDENTICAL: sicr_full_n100=TRUE sicr_noann_n100=TRUE sicr_full_n100_detailed=TRUE sicr_full_n1000=TRUE sicr_noann_n1000=TRUE sicr_series_full_n100=TRUE sicr_series_full_n100_detail=TRUE sicr_series_full_n1000=TRUE sicr_full_n10000=TRUE 
+SUMMARY (median CPU seconds; gain = 1 - cand/base; nonGC = cpu - gc)
+sicr_full_n100                 cpu base    2.212 cand    2.169 gain   +1.9 % | nonGC base    1.620 cand    1.591 gain   +1.8 %
+sicr_noann_n100                cpu base    1.229 cand    0.996 gain  +19.0 % | nonGC base    0.915 cand    0.805 gain  +12.0 %
+sicr_full_n100_detailed        cpu base    2.758 cand    2.605 gain   +5.5 % | nonGC base    1.971 cand    1.881 gain   +4.6 %
+sicr_full_n1000                cpu base   22.737 cand   22.064 gain   +3.0 % | nonGC base   17.244 cand   17.126 gain   +0.7 %
+sicr_noann_n1000               cpu base   11.973 cand   10.940 gain   +8.6 % | nonGC base    9.749 cand    9.103 gain   +6.6 %
+sicr_series_full_n100          cpu base    2.923 cand    2.729 gain   +6.6 % | nonGC base    2.335 cand    2.230 gain   +4.5 %
+sicr_series_full_n100_detail   cpu base    5.058 cand    4.832 gain   +4.5 % | nonGC base    4.306 cand    4.122 gain   +4.3 %
+sicr_series_full_n1000         cpu base   24.459 cand   25.186 gain   -3.0 % | nonGC base   23.554 cand   24.200 gain   -2.7 %
+sicr_full_n10000               cpu base  166.047 cand  162.728 gain   +2.0 % | nonGC base  161.221 cand  157.461 gain   +2.3 %
+

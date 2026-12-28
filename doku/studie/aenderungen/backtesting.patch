@@ -1,0 +1,16 @@
+diff --git a/R/plots.R b/R/plots.R
+index 29a3c65..b4329bc 100644
+--- a/R/plots.R
++++ b/R/plots.R
+@@ -1982,7 +1982,10 @@ backtesting_multiyears <- function(sim_result_series_old,
+    row_ind <- which(large_claims_list$Claim_id %in% claim_ids)
+    n_years <- max(extended_claims_data_new$Calendar_year) - reserving_year
+ 
+-   # Fehler abfangen, dass dass years_count < 1
++   # there must be at least one calendar year to compare
++   if (n_years < 1) {
++      stop("extended_claims_data_new must contain a calendar year after last_orig_year of sim_result_series_old")
++   }
+ 
+    expected <- q1 <- q10 <- q25 <- q50 <- q75 <- q90 <- q99 <- actual <- n_years
+    for (year in 1:n_years) {

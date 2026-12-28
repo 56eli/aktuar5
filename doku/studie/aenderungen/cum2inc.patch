@@ -1,0 +1,13 @@
+diff --git a/R/basic.R b/R/basic.R
+index cd3ed6e..62a743c 100644
+--- a/R/basic.R
++++ b/R/basic.R
+@@ -454,7 +454,7 @@ cum2inc <- function(cum_triangle){
+    }
+ 
+    inc_triangle <- cbind(cum_triangle[,1],
+-                         t(diff(t(cum_triangle))))
++                         cum_triangle[,-1, drop = FALSE] - cum_triangle[,-ncol(cum_triangle), drop = FALSE])
+    colnames(inc_triangle) <- colnames(cum_triangle)
+    return(inc_triangle)
+ }

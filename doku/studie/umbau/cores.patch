@@ -1,0 +1,76 @@
+diff --git a/DESCRIPTION b/DESCRIPTION
+index 58aa73f..4fb7591 100644
+--- a/DESCRIPTION
++++ b/DESCRIPTION
+@@ -23,6 +23,7 @@ LazyData: true
+ Imports: 
+     data.table,
+     dplyr,
++    parallel,
+     stats,
+     tidyr,
+     openxlsx2,
+diff --git a/R/sicr.R b/R/sicr.R
+index 8f79a1d..eebfacd 100644
+--- a/R/sicr.R
++++ b/R/sicr.R
+@@ -126,15 +126,49 @@ sicr <- function(n,
+                  seed = 12345,
+                  progress = TRUE,
+                  summary = TRUE,
+-                 detailed_export = FALSE) {
++                 detailed_export = FALSE,
++                 cores = 1) {
+ 
+    prepared <- .sicr_prepare(large_claims_list, first_orig_year, last_orig_year, pools, indices, history,
+                              exposure, years_for_ibnr_pools, active_annuities, age_shift, mortality,
+                              reinsurance)
++   if (cores > 1) {return(.sicr_parallel(prepared, n, seed, detailed_export, cores))}
+    .sicr_simulate(prepared, n, seed, progress, summary, detailed_export)
+ }
+ 
+ 
++# Simulates n realisations on several cores. The blocks and their random numbers depend on n and seed only, so
++# the result is the same for every number of cores (from 2 on).
++.sicr_parallel <- function(prepared, n, seed, detailed_export, cores) {
++   # up to 8 blocks of nearly equal size
++   block_sizes <- diff(round(seq(0, n, length.out = min(n, 8) + 1)))
++
++   # one independent stream of random numbers per block; the usual generator is restored at the end
++   old_kind <- RNGkind()
++   on.exit(set.seed(seed, kind = old_kind[1]))
++   set.seed(seed, kind = "L'Ecuyer-CMRG")
++   streams <- list(get(".Random.seed", envir = globalenv()))
++   for (i in seq_along(block_sizes)[-1]) {
++      streams[[i]] <- parallel::nextRNGStream(streams[[i - 1]])
++   }
++
++   cluster <- parallel::makePSOCKcluster(min(cores, length(block_sizes)))
++   on.exit(parallel::stopCluster(cluster), add = TRUE)
++   sums <- parallel::clusterMap(cluster, .sicr_block, block_sizes, streams,
++                                MoreArgs = list(prepared = prepared, detailed_export = detailed_export))
++   # each block returns its sum, so that larger blocks count more
++   Reduce(`+`, sums) / n
++}
++
++
++# sum over the realisations of one block (runs on a worker)
++.sicr_block <- function(block_size, stream, prepared, detailed_export) {
++   assign(".Random.seed", stream, envir = globalenv())
++   block_size * .sicr_simulate(prepared, block_size, seed = NULL, progress = FALSE, summary = FALSE,
++                               detailed_export = detailed_export)
++}
++
++
+ # everything that does not depend on the random numbers; returns all objects of this function as a list
+ .sicr_prepare <- function(large_claims_list, first_orig_year, last_orig_year, pools, indices, history,
+                           exposure, years_for_ibnr_pools, active_annuities, age_shift, mortality,
+@@ -417,7 +451,7 @@ sicr <- function(n,
+ # simulates n realisations with the objects of .sicr_prepare()
+ .sicr_simulate <- function(prepared, n, seed, progress, summary, detailed_export) {
+    list2env(prepared, environment())
+-   set.seed(seed)
++   if (!is.null(seed)) {set.seed(seed)}
+ 
+    # ----- Arrays to save sum over realisations -----
+    known_claims_array <- array(data = 0,

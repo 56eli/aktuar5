@@ -1,0 +1,150 @@
+# Refactor of .sicr_simulate (PR A), br1, times UTC. base = main bab522f (R code = e23a012, lib-newmain).
+# 1) paired measure.R, first version 1c19c90+40da77d (steps return fresh matrices):
+SUMMARY (Median und Minimum in Sekunden; Gewinn = 1 - cand/base)
+Lastschranke: Grenze 0.50 Kerne; fremde Prozesse je Szenario Median 0.209, Max 0.499; Wiederholungen 21; danach noch darüber: 0
+-- Wanduhr
+sicr_full_n200_seed42            base med 4.544 min 4.448 | cand med 4.904 min 4.091 | Gewinn med -7.9 % min +8.0 %
+sicr_noann_n200                  base med 2.184 min 2.166 | cand med 2.185 min 2.118 | Gewinn med -0.0 % min +2.2 %
+sicr_minimal_n200                base med 1.151 min 1.129 | cand med 1.015 min 0.964 | Gewinn med +11.8 % min +14.6 %
+sicr_minimaldata_n200            base med 0.105 min 0.104 | cand med 0.099 min 0.098 | Gewinn med +5.7 % min +5.8 %
+sicr_series_full_n50             base med 1.230 min 1.111 | cand med 1.164 min 1.140 | Gewinn med +5.4 % min -2.6 %
+sicr_series_full_n20_detail      base med 1.300 min 1.266 | cand med 1.285 min 1.267 | Gewinn med +1.2 % min -0.1 %
+sicr_full_n200                   base med 4.490 min 4.431 | cand med 5.051 min 4.315 | Gewinn med -12.5 % min +2.6 %
+sicr_full_n50_detailed           base med 1.366 min 1.215 | cand med 1.278 min 1.249 | Gewinn med +6.4 % min -2.8 %
+-- CPU (user+sys)
+sicr_full_n200_seed42            base med 4.473 min 4.427 | cand med 4.852 min 4.037 | Gewinn med -8.5 % min +8.8 %
+sicr_noann_n200                  base med 2.175 min 2.158 | cand med 2.174 min 2.109 | Gewinn med +0.0 % min +2.3 %
+sicr_minimal_n200                base med 1.151 min 1.127 | cand med 1.014 min 0.963 | Gewinn med +11.9 % min +14.6 %
+sicr_minimaldata_n200            base med 0.105 min 0.103 | cand med 0.100 min 0.097 | Gewinn med +4.8 % min +5.8 %
+sicr_series_full_n50             base med 1.214 min 1.107 | cand med 1.155 min 1.121 | Gewinn med +4.9 % min -1.3 %
+sicr_series_full_n20_detail      base med 1.289 min 1.264 | cand med 1.285 min 1.238 | Gewinn med +0.3 % min +2.1 %
+sicr_full_n200                   base med 4.419 min 4.408 | cand med 5.002 min 4.127 | Gewinn med -13.2 % min +6.4 %
+sicr_full_n50_detailed           base med 1.364 min 1.215 | cand med 1.271 min 1.249 | Gewinn med +6.8 % min -2.8 %
+
+# 2) in-process, sicr_full_n200, 2 processes x 5 calls each (gc() before each call); first version (lib-rf2) vs main:
+lib-newmain	sicr_full_n200	cpu 4.023	gc 0.795	nonGC 3.228
+lib-newmain	sicr_full_n200	cpu 3.980	gc 0.758	nonGC 3.222
+lib-newmain	sicr_full_n200	cpu 3.899	gc 0.711	nonGC 3.188
+lib-newmain	sicr_full_n200	cpu 3.784	gc 0.628	nonGC 3.156
+lib-newmain	sicr_full_n200	cpu 3.947	gc 0.767	nonGC 3.180
+lib-rf2	sicr_full_n200	cpu 4.204	gc 1.052	nonGC 3.152
+lib-rf2	sicr_full_n200	cpu 3.921	gc 0.819	nonGC 3.102
+lib-rf2	sicr_full_n200	cpu 4.134	gc 0.936	nonGC 3.198
+lib-rf2	sicr_full_n200	cpu 4.124	gc 0.929	nonGC 3.195
+lib-rf2	sicr_full_n200	cpu 4.014	gc 0.892	nonGC 3.122
+lib-newmain	sicr_full_n200	cpu 3.991	gc 0.785	nonGC 3.206
+lib-newmain	sicr_full_n200	cpu 3.960	gc 0.754	nonGC 3.206
+lib-newmain	sicr_full_n200	cpu 3.888	gc 0.703	nonGC 3.185
+lib-newmain	sicr_full_n200	cpu 3.884	gc 0.651	nonGC 3.233
+lib-newmain	sicr_full_n200	cpu 3.931	gc 0.754	nonGC 3.177
+lib-rf2	sicr_full_n200	cpu 4.256	gc 1.059	nonGC 3.197
+lib-rf2	sicr_full_n200	cpu 3.993	gc 0.838	nonGC 3.155
+lib-rf2	sicr_full_n200	cpu 4.008	gc 0.893	nonGC 3.115
+lib-rf2	sicr_full_n200	cpu 3.988	gc 0.884	nonGC 3.104
+lib-rf2	sicr_full_n200	cpu 4.008	gc 0.885	nonGC 3.123
+
+# 3) in-process, same, closure version 5b5069e (lib-rf3) vs main:
+lib-newmain	sicr_full_n200	cpu 4.034	gc 0.798	nonGC 3.236
+lib-newmain	sicr_full_n200	cpu 3.910	gc 0.745	nonGC 3.165
+lib-newmain	sicr_full_n200	cpu 3.900	gc 0.702	nonGC 3.198
+lib-newmain	sicr_full_n200	cpu 3.877	gc 0.653	nonGC 3.224
+lib-newmain	sicr_full_n200	cpu 3.998	gc 0.775	nonGC 3.223
+lib-rf3	sicr_full_n200	cpu 4.082	gc 0.853	nonGC 3.229
+lib-rf3	sicr_full_n200	cpu 3.897	gc 0.711	nonGC 3.186
+lib-rf3	sicr_full_n200	cpu 3.813	gc 0.671	nonGC 3.142
+lib-rf3	sicr_full_n200	cpu 3.799	gc 0.625	nonGC 3.174
+lib-rf3	sicr_full_n200	cpu 3.820	gc 0.684	nonGC 3.136
+lib-newmain	sicr_full_n200	cpu 4.079	gc 0.805	nonGC 3.274
+lib-newmain	sicr_full_n200	cpu 3.970	gc 0.757	nonGC 3.213
+lib-newmain	sicr_full_n200	cpu 3.871	gc 0.700	nonGC 3.171
+lib-newmain	sicr_full_n200	cpu 3.781	gc 0.629	nonGC 3.152
+lib-newmain	sicr_full_n200	cpu 3.924	gc 0.751	nonGC 3.173
+lib-rf3	sicr_full_n200	cpu 3.994	gc 0.830	nonGC 3.164
+lib-rf3	sicr_full_n200	cpu 3.802	gc 0.683	nonGC 3.119
+lib-rf3	sicr_full_n200	cpu 3.779	gc 0.673	nonGC 3.106
+lib-rf3	sicr_full_n200	cpu 3.807	gc 0.629	nonGC 3.178
+lib-rf3	sicr_full_n200	cpu 3.812	gc 0.678	nonGC 3.134
+
+# 4) paired measure.R, closure version 5b5069e, 2026-12-20T23:16:31Z to 23:26:15Z:
+SUMMARY (Median und Minimum in Sekunden; Gewinn = 1 - cand/base)
+Lastschranke: Grenze 0.50 Kerne; fremde Prozesse je Szenario Median 0.221, Max 0.498; Wiederholungen 14; danach noch darüber: 0
+-- Wanduhr
+sicr_full_n200                   base med 4.472 min 4.387 | cand med 4.534 min 4.381 | Gewinn med -1.4 % min +0.1 %
+sicr_full_n200_seed42            base med 4.653 min 4.322 | cand med 3.892 min 3.855 | Gewinn med +16.4 % min +10.8 %
+sicr_noann_n200                  base med 2.242 min 2.122 | cand med 2.033 min 2.011 | Gewinn med +9.3 % min +5.2 %
+sicr_minimal_n200                base med 1.161 min 1.000 | cand med 1.112 min 1.090 | Gewinn med +4.2 % min -9.0 %
+sicr_minimaldata_n200            base med 0.105 min 0.104 | cand med 0.106 min 0.106 | Gewinn med -1.0 % min -1.9 %
+sicr_full_n50_detailed           base med 1.363 min 1.328 | cand med 1.213 min 1.154 | Gewinn med +11.0 % min +13.1 %
+sicr_series_full_n50             base med 1.212 min 1.103 | cand med 1.133 min 1.117 | Gewinn med +6.5 % min -1.3 %
+sicr_series_full_n20_detail      base med 1.278 min 1.237 | cand med 1.334 min 1.305 | Gewinn med -4.4 % min -5.5 %
+-- CPU (user+sys)
+sicr_full_n200                   base med 4.422 min 4.369 | cand med 4.426 min 4.363 | Gewinn med -0.1 % min +0.1 %
+sicr_full_n200_seed42            base med 4.541 min 4.310 | cand med 3.878 min 3.827 | Gewinn med +14.6 % min +11.2 %
+sicr_noann_n200                  base med 2.229 min 2.119 | cand med 2.033 min 1.992 | Gewinn med +8.8 % min +6.0 %
+sicr_minimal_n200                base med 1.159 min 0.997 | cand med 1.101 min 1.090 | Gewinn med +5.0 % min -9.3 %
+sicr_minimaldata_n200            base med 0.105 min 0.104 | cand med 0.106 min 0.106 | Gewinn med -1.0 % min -1.9 %
+sicr_full_n50_detailed           base med 1.360 min 1.326 | cand med 1.211 min 1.151 | Gewinn med +11.0 % min +13.2 %
+sicr_series_full_n50             base med 1.211 min 1.103 | cand med 1.132 min 1.112 | Gewinn med +6.5 % min -0.8 %
+sicr_series_full_n20_detail      base med 1.277 min 1.229 | cand med 1.330 min 1.300 | Gewinn med -4.2 % min -5.8 %
+
+# 5) in-process, 3 processes x 5 calls, closure version vs main:
+lib-newmain	sicr_series_full_n20_detail	cpu 1.214	gc 0.108	nonGC 1.106
+lib-newmain	sicr_series_full_n20_detail	cpu 1.263	gc 0.175	nonGC 1.088
+lib-newmain	sicr_series_full_n20_detail	cpu 1.267	gc 0.183	nonGC 1.084
+lib-newmain	sicr_series_full_n20_detail	cpu 1.218	gc 0.177	nonGC 1.041
+lib-newmain	sicr_series_full_n20_detail	cpu 1.232	gc 0.180	nonGC 1.052
+lib-rf3	sicr_series_full_n20_detail	cpu 1.277	gc 0.179	nonGC 1.098
+lib-rf3	sicr_series_full_n20_detail	cpu 1.215	gc 0.159	nonGC 1.056
+lib-rf3	sicr_series_full_n20_detail	cpu 1.231	gc 0.165	nonGC 1.066
+lib-rf3	sicr_series_full_n20_detail	cpu 1.215	gc 0.156	nonGC 1.059
+lib-rf3	sicr_series_full_n20_detail	cpu 1.286	gc 0.230	nonGC 1.056
+lib-newmain	sicr_series_full_n20_detail	cpu 1.217	gc 0.114	nonGC 1.103
+lib-newmain	sicr_series_full_n20_detail	cpu 1.249	gc 0.174	nonGC 1.075
+lib-newmain	sicr_series_full_n20_detail	cpu 1.262	gc 0.181	nonGC 1.081
+lib-newmain	sicr_series_full_n20_detail	cpu 1.232	gc 0.187	nonGC 1.045
+lib-newmain	sicr_series_full_n20_detail	cpu 1.232	gc 0.179	nonGC 1.053
+lib-rf3	sicr_series_full_n20_detail	cpu 1.269	gc 0.184	nonGC 1.085
+lib-rf3	sicr_series_full_n20_detail	cpu 1.227	gc 0.163	nonGC 1.064
+lib-rf3	sicr_series_full_n20_detail	cpu 1.225	gc 0.167	nonGC 1.058
+lib-rf3	sicr_series_full_n20_detail	cpu 1.220	gc 0.159	nonGC 1.061
+lib-rf3	sicr_series_full_n20_detail	cpu 1.290	gc 0.230	nonGC 1.060
+lib-newmain	sicr_series_full_n20_detail	cpu 1.209	gc 0.108	nonGC 1.101
+lib-newmain	sicr_series_full_n20_detail	cpu 1.260	gc 0.172	nonGC 1.088
+lib-newmain	sicr_series_full_n20_detail	cpu 1.266	gc 0.183	nonGC 1.083
+lib-newmain	sicr_series_full_n20_detail	cpu 1.222	gc 0.180	nonGC 1.042
+lib-newmain	sicr_series_full_n20_detail	cpu 1.231	gc 0.176	nonGC 1.055
+lib-rf3	sicr_series_full_n20_detail	cpu 1.267	gc 0.178	nonGC 1.089
+lib-rf3	sicr_series_full_n20_detail	cpu 1.217	gc 0.159	nonGC 1.058
+lib-rf3	sicr_series_full_n20_detail	cpu 1.193	gc 0.167	nonGC 1.026
+lib-rf3	sicr_series_full_n20_detail	cpu 1.218	gc 0.157	nonGC 1.061
+lib-rf3	sicr_series_full_n20_detail	cpu 1.251	gc 0.235	nonGC 1.016
+lib-newmain	sicr_minimaldata_n200	cpu 0.121	gc 0.006	nonGC 0.115
+lib-newmain	sicr_minimaldata_n200	cpu 0.115	gc 0.000	nonGC 0.115
+lib-newmain	sicr_minimaldata_n200	cpu 0.105	gc 0.000	nonGC 0.105
+lib-newmain	sicr_minimaldata_n200	cpu 0.110	gc 0.000	nonGC 0.110
+lib-newmain	sicr_minimaldata_n200	cpu 0.105	gc 0.000	nonGC 0.105
+lib-rf3	sicr_minimaldata_n200	cpu 0.124	gc 0.005	nonGC 0.119
+lib-rf3	sicr_minimaldata_n200	cpu 0.117	gc 0.000	nonGC 0.117
+lib-rf3	sicr_minimaldata_n200	cpu 0.104	gc 0.000	nonGC 0.104
+lib-rf3	sicr_minimaldata_n200	cpu 0.108	gc 0.000	nonGC 0.108
+lib-rf3	sicr_minimaldata_n200	cpu 0.103	gc 0.000	nonGC 0.103
+lib-newmain	sicr_minimaldata_n200	cpu 0.121	gc 0.007	nonGC 0.114
+lib-newmain	sicr_minimaldata_n200	cpu 0.112	gc 0.000	nonGC 0.112
+lib-newmain	sicr_minimaldata_n200	cpu 0.101	gc 0.000	nonGC 0.101
+lib-newmain	sicr_minimaldata_n200	cpu 0.105	gc 0.000	nonGC 0.105
+lib-newmain	sicr_minimaldata_n200	cpu 0.101	gc 0.000	nonGC 0.101
+lib-rf3	sicr_minimaldata_n200	cpu 0.120	gc 0.006	nonGC 0.114
+lib-rf3	sicr_minimaldata_n200	cpu 0.113	gc 0.000	nonGC 0.113
+lib-rf3	sicr_minimaldata_n200	cpu 0.104	gc 0.000	nonGC 0.104
+lib-rf3	sicr_minimaldata_n200	cpu 0.106	gc 0.000	nonGC 0.106
+lib-rf3	sicr_minimaldata_n200	cpu 0.104	gc 0.000	nonGC 0.104
+lib-newmain	sicr_minimaldata_n200	cpu 0.121	gc 0.005	nonGC 0.116
+lib-newmain	sicr_minimaldata_n200	cpu 0.113	gc 0.000	nonGC 0.113
+lib-newmain	sicr_minimaldata_n200	cpu 0.110	gc 0.000	nonGC 0.110
+lib-newmain	sicr_minimaldata_n200	cpu 0.107	gc 0.000	nonGC 0.107
+lib-newmain	sicr_minimaldata_n200	cpu 0.102	gc 0.000	nonGC 0.102
+lib-rf3	sicr_minimaldata_n200	cpu 0.121	gc 0.006	nonGC 0.115
+lib-rf3	sicr_minimaldata_n200	cpu 0.112	gc 0.000	nonGC 0.112
+lib-rf3	sicr_minimaldata_n200	cpu 0.103	gc 0.000	nonGC 0.103
+lib-rf3	sicr_minimaldata_n200	cpu 0.107	gc 0.000	nonGC 0.107
+lib-rf3	sicr_minimaldata_n200	cpu 0.103	gc 0.000	nonGC 0.103

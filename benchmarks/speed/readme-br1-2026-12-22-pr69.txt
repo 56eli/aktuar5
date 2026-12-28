@@ -1,0 +1,176 @@
+# README top table, br1 (aarch64 Neoverse-N1, 2 cores), 2026-12-22 UTC. Same method as readme-br1-2026-12-21-pr53.txt
+# (full example, seed 12345, progress=FALSE, summary=TRUE, warm-up n=2, elapsed, one Rscript process per run, 1 core).
+# Versions: ak3pr15 = f5a48ed, ak3main = 43b0e8d (main after #70, same R code as after #69, version 1.1.1.3007),
+# ak4 = the same aktuar4 build as in the earlier sessions (installed 2026-12-18). Order rotated each round;
+# rounds: n=1/10/100: 7, n=1000/10000: 2. sicr 1.1.1 was not re-run (README reuses the 2026-12-18/19 numbers).
+# New: before each run the process waits until other processes use less than 0.2 cores (gate.R, 3 s window; "waiting"
+# lines). foreign_during = cores used by other processes during the run, NA below 1 s.
+# Results of all three versions agree for each n: largest cell deviation from ak3pr15 1.5e-11 (relative, absolute below 1).
+start 2026-12-22T10:38:10Z load 0.91 1.02 2.69 2/997 1876752
+waiting: other processes use 0.24 cores (limit 0.20)
+waiting: other processes use 0.78 cores (limit 0.20)
+waiting: other processes use 0.27 cores (limit 0.20)
+ak3pr15 n=1 elapsed=0.307 s  cpu=0.305 s  foreign_before=0.20  foreign_during=NA  started=2026-12-22 10:38:24 UTC
+waiting: other processes use 0.29 cores (limit 0.20)
+waiting: other processes use 0.21 cores (limit 0.20)
+waiting: other processes use 0.38 cores (limit 0.20)
+ak3main n=1 elapsed=0.121 s  cpu=0.121 s  foreign_before=0.07  foreign_during=NA  started=2026-12-22 10:38:38 UTC
+ak4 n=1 elapsed=0.249 s  cpu=0.247 s  foreign_before=0.06  foreign_during=NA  started=2026-12-22 10:38:43 UTC
+waiting: other processes use 0.63 cores (limit 0.20)
+ak3main n=1 elapsed=0.128 s  cpu=0.127 s  foreign_before=0.15  foreign_during=NA  started=2026-12-22 10:38:52 UTC
+ak4 n=1 elapsed=0.243 s  cpu=0.243 s  foreign_before=0.13  foreign_during=NA  started=2026-12-22 10:38:57 UTC
+waiting: other processes use 0.27 cores (limit 0.20)
+waiting: other processes use 0.26 cores (limit 0.20)
+ak3pr15 n=1 elapsed=0.296 s  cpu=0.296 s  foreign_before=0.17  foreign_during=NA  started=2026-12-22 10:39:08 UTC
+ak4 n=1 elapsed=0.268 s  cpu=0.253 s  foreign_before=0.07  foreign_during=NA  started=2026-12-22 10:39:14 UTC
+waiting: other processes use 0.55 cores (limit 0.20)
+waiting: other processes use 0.32 cores (limit 0.20)
+ak3pr15 n=1 elapsed=0.300 s  cpu=0.299 s  foreign_before=0.18  foreign_during=NA  started=2026-12-22 10:39:25 UTC
+waiting: other processes use 0.20 cores (limit 0.20)
+waiting: other processes use 0.25 cores (limit 0.20)
+ak3main n=1 elapsed=0.128 s  cpu=0.123 s  foreign_before=0.18  foreign_during=NA  started=2026-12-22 10:39:36 UTC
+ak3pr15 n=1 elapsed=0.288 s  cpu=0.286 s  foreign_before=0.14  foreign_during=NA  started=2026-12-22 10:39:41 UTC
+ak3main n=1 elapsed=0.139 s  cpu=0.133 s  foreign_before=0.15  foreign_during=NA  started=2026-12-22 10:39:47 UTC
+waiting: other processes use 0.78 cores (limit 0.20)
+waiting: other processes use 0.51 cores (limit 0.20)
+waiting: other processes use 0.64 cores (limit 0.20)
+waiting: other processes use 0.67 cores (limit 0.20)
+waiting: other processes use 1.07 cores (limit 0.20)
+ak4 n=1 elapsed=0.262 s  cpu=0.261 s  foreign_before=0.07  foreign_during=NA  started=2026-12-22 10:40:07 UTC
+waiting: other processes use 0.25 cores (limit 0.20)
+waiting: other processes use 0.21 cores (limit 0.20)
+waiting: other processes use 0.43 cores (limit 0.20)
+waiting: other processes use 0.21 cores (limit 0.20)
+waiting: other processes use 0.36 cores (limit 0.20)
+ak3main n=1 elapsed=0.125 s  cpu=0.122 s  foreign_before=0.16  foreign_during=NA  started=2026-12-22 10:40:27 UTC
+waiting: other processes use 0.25 cores (limit 0.20)
+waiting: other processes use 0.33 cores (limit 0.20)
+ak4 n=1 elapsed=0.249 s  cpu=0.249 s  foreign_before=0.07  foreign_during=NA  started=2026-12-22 10:40:38 UTC
+ak3pr15 n=1 elapsed=0.285 s  cpu=0.285 s  foreign_before=0.16  foreign_during=NA  started=2026-12-22 10:40:44 UTC
+waiting: other processes use 0.43 cores (limit 0.20)
+ak4 n=1 elapsed=0.269 s  cpu=0.254 s  foreign_before=0.12  foreign_during=NA  started=2026-12-22 10:40:52 UTC
+ak3pr15 n=1 elapsed=0.294 s  cpu=0.293 s  foreign_before=0.09  foreign_during=NA  started=2026-12-22 10:40:58 UTC
+waiting: other processes use 0.30 cores (limit 0.20)
+waiting: other processes use 0.35 cores (limit 0.20)
+ak3main n=1 elapsed=0.134 s  cpu=0.133 s  foreign_before=0.05  foreign_during=NA  started=2026-12-22 10:41:09 UTC
+waiting: other processes use 0.23 cores (limit 0.20)
+waiting: other processes use 0.22 cores (limit 0.20)
+waiting: other processes use 0.45 cores (limit 0.20)
+ak3pr15 n=1 elapsed=0.321 s  cpu=0.300 s  foreign_before=0.14  foreign_during=NA  started=2026-12-22 10:41:23 UTC
+waiting: other processes use 1.53 cores (limit 0.20)
+ak3main n=1 elapsed=0.128 s  cpu=0.129 s  foreign_before=0.17  foreign_during=NA  started=2026-12-22 10:41:32 UTC
+waiting: other processes use 0.37 cores (limit 0.20)
+ak4 n=1 elapsed=0.251 s  cpu=0.251 s  foreign_before=0.06  foreign_during=NA  started=2026-12-22 10:41:40 UTC
+waiting: other processes use 0.23 cores (limit 0.20)
+ak3pr15 n=10 elapsed=0.799 s  cpu=0.760 s  foreign_before=0.13  foreign_during=NA  started=2026-12-22 10:41:49 UTC
+ak3main n=10 elapsed=0.211 s  cpu=0.195 s  foreign_before=0.17  foreign_during=NA  started=2026-12-22 10:41:54 UTC
+ak4 n=10 elapsed=0.298 s  cpu=0.289 s  foreign_before=0.10  foreign_during=NA  started=2026-12-22 10:42:00 UTC
+waiting: other processes use 0.34 cores (limit 0.20)
+waiting: other processes use 0.33 cores (limit 0.20)
+ak3main n=10 elapsed=0.191 s  cpu=0.184 s  foreign_before=0.12  foreign_during=NA  started=2026-12-22 10:42:11 UTC
+ak4 n=10 elapsed=0.305 s  cpu=0.295 s  foreign_before=0.18  foreign_during=NA  started=2026-12-22 10:42:16 UTC
+waiting: other processes use 0.48 cores (limit 0.20)
+ak3pr15 n=10 elapsed=0.831 s  cpu=0.750 s  foreign_before=0.06  foreign_during=NA  started=2026-12-22 10:42:25 UTC
+ak4 n=10 elapsed=0.295 s  cpu=0.284 s  foreign_before=0.15  foreign_during=NA  started=2026-12-22 10:42:31 UTC
+waiting: other processes use 0.31 cores (limit 0.20)
+waiting: other processes use 0.40 cores (limit 0.20)
+ak3pr15 n=10 elapsed=0.751 s  cpu=0.752 s  foreign_before=0.12  foreign_during=NA  started=2026-12-22 10:42:42 UTC
+ak3main n=10 elapsed=0.183 s  cpu=0.180 s  foreign_before=0.07  foreign_during=NA  started=2026-12-22 10:42:48 UTC
+waiting: other processes use 0.25 cores (limit 0.20)
+ak3pr15 n=10 elapsed=0.794 s  cpu=0.761 s  foreign_before=0.15  foreign_during=NA  started=2026-12-22 10:42:56 UTC
+waiting: other processes use 0.24 cores (limit 0.20)
+waiting: other processes use 0.35 cores (limit 0.20)
+waiting: other processes use 0.21 cores (limit 0.20)
+waiting: other processes use 0.36 cores (limit 0.20)
+ak3main n=10 elapsed=0.189 s  cpu=0.189 s  foreign_before=0.14  foreign_during=NA  started=2026-12-22 10:43:14 UTC
+waiting: other processes use 0.22 cores (limit 0.20)
+waiting: other processes use 0.65 cores (limit 0.20)
+ak4 n=10 elapsed=0.281 s  cpu=0.280 s  foreign_before=0.06  foreign_during=NA  started=2026-12-22 10:43:25 UTC
+waiting: other processes use 0.31 cores (limit 0.20)
+ak3main n=10 elapsed=0.187 s  cpu=0.187 s  foreign_before=0.11  foreign_during=NA  started=2026-12-22 10:43:33 UTC
+waiting: other processes use 0.34 cores (limit 0.20)
+waiting: other processes use 0.34 cores (limit 0.20)
+ak4 n=10 elapsed=0.287 s  cpu=0.287 s  foreign_before=0.15  foreign_during=NA  started=2026-12-22 10:43:45 UTC
+ak3pr15 n=10 elapsed=0.784 s  cpu=0.750 s  foreign_before=0.05  foreign_during=NA  started=2026-12-22 10:43:50 UTC
+ak4 n=10 elapsed=0.288 s  cpu=0.287 s  foreign_before=0.13  foreign_during=NA  started=2026-12-22 10:43:56 UTC
+waiting: other processes use 0.35 cores (limit 0.20)
+ak3pr15 n=10 elapsed=0.670 s  cpu=0.667 s  foreign_before=0.16  foreign_during=NA  started=2026-12-22 10:44:05 UTC
+ak3main n=10 elapsed=0.195 s  cpu=0.192 s  foreign_before=0.19  foreign_during=NA  started=2026-12-22 10:44:10 UTC
+waiting: other processes use 0.25 cores (limit 0.20)
+ak3pr15 n=10 elapsed=0.772 s  cpu=0.755 s  foreign_before=0.15  foreign_during=NA  started=2026-12-22 10:44:19 UTC
+waiting: other processes use 0.47 cores (limit 0.20)
+ak3main n=10 elapsed=0.186 s  cpu=0.185 s  foreign_before=0.15  foreign_during=NA  started=2026-12-22 10:44:27 UTC
+waiting: other processes use 0.31 cores (limit 0.20)
+ak4 n=10 elapsed=0.287 s  cpu=0.286 s  foreign_before=0.04  foreign_during=NA  started=2026-12-22 10:44:36 UTC
+ak3pr15 n=100 elapsed=5.028 s  cpu=4.949 s  foreign_before=0.14  foreign_during=0.27  started=2026-12-22 10:44:41 UTC
+ak3main n=100 elapsed=0.917 s  cpu=0.898 s  foreign_before=0.07  foreign_during=NA  started=2026-12-22 10:44:51 UTC
+waiting: other processes use 0.40 cores (limit 0.20)
+waiting: other processes use 0.24 cores (limit 0.20)
+waiting: other processes use 0.99 cores (limit 0.20)
+waiting: other processes use 0.31 cores (limit 0.20)
+ak4 n=100 elapsed=0.633 s  cpu=0.617 s  foreign_before=0.14  foreign_during=NA  started=2026-12-22 10:45:09 UTC
+waiting: other processes use 0.26 cores (limit 0.20)
+waiting: other processes use 0.22 cores (limit 0.20)
+waiting: other processes use 0.78 cores (limit 0.20)
+waiting: other processes use 0.76 cores (limit 0.20)
+ak3main n=100 elapsed=0.921 s  cpu=0.918 s  foreign_before=0.08  foreign_during=NA  started=2026-12-22 10:45:27 UTC
+waiting: other processes use 0.37 cores (limit 0.20)
+ak4 n=100 elapsed=0.627 s  cpu=0.612 s  foreign_before=0.16  foreign_during=NA  started=2026-12-22 10:45:36 UTC
+waiting: other processes use 0.21 cores (limit 0.20)
+waiting: other processes use 0.33 cores (limit 0.20)
+ak3pr15 n=100 elapsed=4.959 s  cpu=4.914 s  foreign_before=0.11  foreign_during=0.20  started=2026-12-22 10:45:48 UTC
+ak4 n=100 elapsed=0.601 s  cpu=0.600 s  foreign_before=0.11  foreign_during=NA  started=2026-12-22 10:45:58 UTC
+waiting: other processes use 0.36 cores (limit 0.20)
+waiting: other processes use 0.35 cores (limit 0.20)
+ak3pr15 n=100 elapsed=4.916 s  cpu=4.861 s  foreign_before=0.05  foreign_during=0.26  started=2026-12-22 10:46:10 UTC
+ak3main n=100 elapsed=0.971 s  cpu=0.916 s  foreign_before=0.09  foreign_during=NA  started=2026-12-22 10:46:19 UTC
+waiting: other processes use 0.40 cores (limit 0.20)
+ak3pr15 n=100 elapsed=5.174 s  cpu=5.041 s  foreign_before=0.09  foreign_during=0.34  started=2026-12-22 10:46:29 UTC
+waiting: other processes use 0.21 cores (limit 0.20)
+ak3main n=100 elapsed=0.908 s  cpu=0.894 s  foreign_before=0.14  foreign_during=NA  started=2026-12-22 10:46:42 UTC
+ak4 n=100 elapsed=0.590 s  cpu=0.590 s  foreign_before=0.18  foreign_during=NA  started=2026-12-22 10:46:48 UTC
+waiting: other processes use 0.31 cores (limit 0.20)
+waiting: other processes use 0.41 cores (limit 0.20)
+ak3main n=100 elapsed=0.925 s  cpu=0.914 s  foreign_before=0.09  foreign_during=NA  started=2026-12-22 10:46:59 UTC
+waiting: other processes use 0.59 cores (limit 0.20)
+ak4 n=100 elapsed=0.601 s  cpu=0.601 s  foreign_before=0.17  foreign_during=NA  started=2026-12-22 10:47:08 UTC
+waiting: other processes use 0.20 cores (limit 0.20)
+ak3pr15 n=100 elapsed=4.966 s  cpu=4.913 s  foreign_before=0.12  foreign_during=0.24  started=2026-12-22 10:47:17 UTC
+waiting: other processes use 0.48 cores (limit 0.20)
+ak4 n=100 elapsed=0.595 s  cpu=0.595 s  foreign_before=0.09  foreign_during=NA  started=2026-12-22 10:47:30 UTC
+waiting: other processes use 0.36 cores (limit 0.20)
+waiting: other processes use 0.39 cores (limit 0.20)
+ak3pr15 n=100 elapsed=4.907 s  cpu=4.860 s  foreign_before=0.09  foreign_during=0.20  started=2026-12-22 10:47:42 UTC
+ak3main n=100 elapsed=0.903 s  cpu=0.894 s  foreign_before=0.10  foreign_during=NA  started=2026-12-22 10:47:52 UTC
+waiting: other processes use 0.61 cores (limit 0.20)
+ak3pr15 n=100 elapsed=5.002 s  cpu=4.894 s  foreign_before=0.07  foreign_during=0.38  started=2026-12-22 10:48:01 UTC
+waiting: other processes use 0.27 cores (limit 0.20)
+ak3main n=100 elapsed=0.919 s  cpu=0.911 s  foreign_before=0.16  foreign_during=NA  started=2026-12-22 10:48:14 UTC
+ak4 n=100 elapsed=0.607 s  cpu=0.604 s  foreign_before=0.10  foreign_during=NA  started=2026-12-22 10:48:20 UTC
+waiting: other processes use 0.28 cores (limit 0.20)
+waiting: other processes use 0.52 cores (limit 0.20)
+ak3pr15 n=1000 elapsed=47.629 s  cpu=46.341 s  foreign_before=0.11  foreign_during=0.28  started=2026-12-22 10:48:32 UTC
+waiting: other processes use 0.35 cores (limit 0.20)
+waiting: other processes use 0.32 cores (limit 0.20)
+waiting: other processes use 0.25 cores (limit 0.20)
+waiting: other processes use 0.26 cores (limit 0.20)
+ak3main n=1000 elapsed=7.109 s  cpu=6.927 s  foreign_before=0.18  foreign_during=0.32  started=2026-12-22 10:49:36 UTC
+ak4 n=1000 elapsed=3.725 s  cpu=3.719 s  foreign_before=0.20  foreign_during=0.06  started=2026-12-22 10:49:48 UTC
+waiting: other processes use 0.23 cores (limit 0.20)
+waiting: other processes use 0.41 cores (limit 0.20)
+waiting: other processes use 0.73 cores (limit 0.20)
+waiting: other processes use 0.61 cores (limit 0.20)
+ak3main n=1000 elapsed=7.231 s  cpu=7.127 s  foreign_before=0.10  foreign_during=0.33  started=2026-12-22 10:50:09 UTC
+ak4 n=1000 elapsed=3.942 s  cpu=3.850 s  foreign_before=0.05  foreign_during=0.36  started=2026-12-22 10:50:22 UTC
+waiting: other processes use 0.37 cores (limit 0.20)
+ak3pr15 n=1000 elapsed=46.690 s  cpu=46.130 s  foreign_before=0.06  foreign_during=0.25  started=2026-12-22 10:50:34 UTC
+ak3pr15 n=10000 elapsed=475.583 s  cpu=462.506 s  foreign_before=0.15  foreign_during=0.29  started=2026-12-22 10:51:26 UTC
+ak3main n=10000 elapsed=71.552 s  cpu=69.510 s  foreign_before=0.07  foreign_during=0.31  started=2026-12-22 10:59:26 UTC
+waiting: other processes use 0.70 cores (limit 0.20)
+ak4 n=10000 elapsed=36.940 s  cpu=36.433 s  foreign_before=0.15  foreign_during=0.22  started=2026-12-22 11:00:46 UTC
+waiting: other processes use 0.24 cores (limit 0.20)
+ak3main n=10000 elapsed=70.290 s  cpu=68.280 s  foreign_before=0.12  foreign_during=0.33  started=2026-12-22 11:01:31 UTC
+waiting: other processes use 0.36 cores (limit 0.20)
+ak4 n=10000 elapsed=36.330 s  cpu=35.721 s  foreign_before=0.09  foreign_during=0.26  started=2026-12-22 11:02:49 UTC
+ak3pr15 n=10000 elapsed=474.539 s  cpu=463.233 s  foreign_before=0.10  foreign_during=0.27  started=2026-12-22 11:03:31 UTC
+end 2026-12-22T11:11:26Z load 1.82 1.55 1.62 1/991 1935062

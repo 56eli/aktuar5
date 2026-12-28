@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>aktuar3 – was aus sicr 1.1.1 wurde</title>
+<style>
+:root{--ink:#1d2330;--mute:#667085;--line:#e4e7ec;--bg:#f6f7f9;--card:#fff;--acc:#1f9d6b}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg)}
+a{color:#3367d6}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+section{margin:34px 0}
+h2{font-size:21px;margin:0 0 6px}
+.lead{color:var(--mute);margin:0 0 16px;max-width:820px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.vc h3{margin:0 0 2px;font-size:16px}.vc .sub{color:var(--mute);font-size:13px;margin-bottom:12px}
+.vc dl{display:grid;grid-template-columns:1fr auto;margin:0;row-gap:6px;font-size:14px}
+.vc dt{color:var(--mute)}.vc dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.cxbar{height:8px;border-radius:4px;background:#eef0f3;margin:10px 0 2px;overflow:hidden}
+.cxbar span{display:block;height:100%;background:linear-gradient(90deg,#c9a400,#d0342c)}
+.rules{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.rule{background:var(--card);border:1px solid var(--line);border-left:4px solid #3367d6;border-radius:8px;padding:10px 14px;font-size:14px}
+.rule b{display:block;margin-bottom:2px}.rule small{color:var(--mute)}
+.mapbox{background:var(--card);border:1px solid var(--line);border-radius:12px}
+.lanebox{border-top:1px solid var(--line)}.lanebox summary{cursor:pointer;padding:12px 16px;list-style:none;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.lanebox summary::before{content:"▸";color:#98a2b3;width:12px}.lanebox[open] summary::before{content:"▾"}
+.lanebox summary b{font-size:14px;margin-right:6px}.lanebox summary:hover{background:#fafbfc}
+.c{font-size:12px;border-radius:10px;padding:1px 9px}.c.ch{background:#e7f6ef;color:#167a53}.c.nw{background:#e9effd;color:#2c58c0}
+.c.wg{background:#fdecea;color:#b42318}.c.sm{background:#f2f4f7;color:#667085}
+.lanescroll{background:#fafbfc;border-top:1px dashed var(--line)}
+.colheads{position:sticky;top:0;z-index:2;display:flex;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);border-radius:12px 12px 0 0}
+.colheads div{font-weight:700;font-size:14px;padding:12px 0}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--mute);margin:10px 0 12px}
+.legend i{display:inline-block;width:22px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.legend .dot{width:10px;height:10px;border-radius:50%}
+#mapwrap svg .n:focus{outline:none}#mapwrap .n:focus-visible rect.box{stroke:#3367d6;stroke-width:3}
+#mapwrap .bug circle{fill:#e08a00;stroke:#fff;stroke-width:1.5}#mapwrap .bug text{font-size:11px;font-weight:700;fill:#1d2330}
+#mapwrap .n rect.box{fill:#fff;stroke:#d0d5dd}
+#mapwrap .n.neu rect.box{fill:#f2f6ff;stroke:#a9c0f2}
+#mapwrap .n.weg rect.box{fill:#fff5f5;stroke:#f0b4b0}
+#mapwrap .n{cursor:pointer}
+#mapwrap .n:hover rect.box,#mapwrap .n.sel rect.box{stroke:#1d2330;stroke-width:2}
+#mapwrap .locbar{fill:#d6dbe3}
+#mapwrap .fn{font:11px ui-monospace,SFMono-Regular,Menlo,monospace;fill:#1d2330}
+#mapwrap .meta{font-size:11px;fill:#98a2b3}
+#mapwrap .meta.gone{fill:#d0342c;font-weight:600}
+#mapwrap .e{fill:none;transition:opacity .15s}
+#mapwrap .same rect{fill:#f2f4f7;stroke:#e4e7ec}#mapwrap .same text{font-size:12px;fill:#667085}#mapwrap .same{cursor:help}
+#mapwrap.focus .e{opacity:.08}#mapwrap.focus .n{opacity:.25}#mapwrap.focus .e.on,#mapwrap.focus .n.on{opacity:1}
+.bugn{display:inline-block;min-width:17px;text-align:center;background:#e08a00;color:#1d2330;border-radius:9px;font-size:11px;font-weight:700;line-height:17px;font-style:normal}
+.price{margin:14px 0 0;font-size:14px;max-width:900px}
+.proof .rule{border-left-color:#1f9d6b}.proof .rule b{font-size:19px}
+.finder{position:relative;max-width:460px;margin:0 0 14px}
+.finder label{display:block;font-weight:600;font-size:14px;margin-bottom:4px}
+.finder input{width:100%;font:inherit;font-size:16px;padding:9px 12px;border:1px solid #98a2b3;border-radius:8px;background:#fff;color:var(--ink)}
+#hits{position:absolute;left:0;right:0;top:100%;z-index:4;background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 12px 40px rgba(16,24,40,.18);max-height:320px;overflow:auto}
+#hits:empty{display:none}#hits button{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 10px;width:100%;text-align:left;border:0;background:none;padding:9px 12px;font:inherit;color:var(--ink);cursor:pointer}
+#hits button:hover,#hits button:focus{background:#eef3fe}#hits code{overflow-wrap:anywhere}#hits small,#hits p{color:var(--mute)}#hits p{margin:0;padding:9px 12px;font-size:14px}
+.stack{display:none;padding:12px;background:#fafbfc;border-top:1px dashed var(--line)}
+.chain{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}
+.step .ver{font-size:12px;color:var(--mute);margin-bottom:4px}.step .none{color:#98a2b3}
+.stack .n{display:flex;align-items:center;gap:8px;width:100%;min-height:40px;margin:0 0 6px;padding:6px 10px;text-align:left;font:inherit;color:var(--ink);background:#fff;border:1px solid #d0d5dd;border-left-width:5px;border-radius:6px}
+.stack .n>i{flex:none;width:9px;height:9px;border-radius:50%}.stack .n code{flex:1;min-width:0;font-size:12.5px;overflow-wrap:anywhere}
+.stack .n small{color:var(--mute);white-space:nowrap}.stack .n .gone{color:#b42318;font-size:12px;font-weight:600;white-space:nowrap}
+.stack .n.sel{box-shadow:0 0 0 2px #1d2330}.samelist{font-size:13px;color:var(--mute);overflow-wrap:anywhere}
+#panel{position:fixed;left:0;right:0;bottom:0;margin:0 auto;max-width:1180px;max-height:42vh;overflow:auto;background:#fff;border:1px solid var(--line);
+  border-radius:14px 14px 0 0;box-shadow:0 -8px 40px rgba(16,24,40,.2);padding:14px 20px 18px;display:none;z-index:5;font-size:14px;overflow-wrap:anywhere}
+#panel:focus{outline:none}#panel .bar{position:sticky;top:-14px;background:#fff;margin:-14px 0 0;padding:12px 0 4px;display:flex;gap:10px;align-items:center}
+#panel .bar h4{flex:1;min-width:0}#panel .copy{flex:none;font:inherit;font-size:13px;color:#3367d6;background:none;border:1px solid var(--line);border-radius:7px;padding:4px 10px;cursor:pointer}
+#panel .cols{columns:320px 3;column-gap:28px}#panel .cols>div{break-inside:avoid}#panel .fix{border-top:1px solid var(--line);padding:8px 0}
+body.open{padding-bottom:44vh}
+#panel h4{margin:0;font:600 15px ui-monospace,monospace}#panel .x{flex:none;cursor:pointer;color:var(--mute);border:0;background:none;font-size:24px;line-height:1;width:36px;height:36px}
+#panel .m{color:var(--mute);font-size:12.5px;margin:2px 0 10px}
+#panel .pr{border-top:1px solid var(--line);padding:8px 0}
+#panel .pr b{font-size:13.5px}#panel .tag{display:inline-block;font-size:11px;border-radius:9px;padding:0 7px;margin-left:6px;color:#fff}
+#panel .src{border-top:1px solid var(--line);padding:8px 0;font-size:13px}#panel .src div{display:grid;grid-template-columns:86px 1fr;gap:8px;margin:3px 0}#panel .src span{color:var(--mute)}
+#panel .gain{color:#1f9d6b;font-weight:600;font-size:13px}
+#tip{position:fixed;pointer-events:none;background:#1d2330;color:#fff;font-size:12px;padding:6px 9px;border-radius:6px;max-width:420px;display:none;z-index:9}
+.bugs{columns:2;column-gap:32px;font-size:14px;padding-left:18px}.bugs li{margin-bottom:8px;break-inside:avoid}.bugs .where{white-space:normal;overflow-wrap:anywhere}
+footer{color:var(--mute);font-size:13px;padding:24px 0 50px;border-top:1px solid var(--line);margin-top:40px}
+@media(max-width:1199px){.lanescroll,.colheads{display:none}.stack{display:block}.lanebox:first-child{border-top:0}}
+@media(max-width:900px){.bugs{columns:1}}
+@media(max-width:700px){.wrap{padding:0 16px}.grid2,.chain{grid-template-columns:1fr}.stack .n{min-height:44px}#panel{max-height:62vh;padding:14px 16px 18px}body.open{padding-bottom:64vh}}
+</style></head><body>
+
+
+<main class="wrap">
+
+<section><h2>sicr 1.1.1 und aktuar3 heute</h2>
+<p class="lead">Links das Original, rechts der heutige Stand mit schnellerer Simulation, mehreren Kernen und exaktem Modus. Wer sicr 1.1.1
+selbst pflegt, findet auf der <a href="studie/">Lernseite</a> zu 21 Änderungen je eine Anleitung mit Code und Begründung.</p>
+<div class="grid2" id="vcards"></div>
+<p class="price">%%PRICE%%</p></section>
+
+<section><h2>Neu in aktuar3</h2>
+<p class="lead">Beides ist voreingestellt aus; ohne die Argumente rechnet <code>sicr()</code> wie bisher.</p>
+<div class="rules">
+<div class="rule"><b>Mehrere Kerne: <code>cores = 4</code></b>10.000 Simulationen in 41 s statt 2:18 min auf einer Cloud-VM mit 4 Kernen. Lohnt sich ab einigen hundert Simulationen.<br><small><a href="https://github.com/56eli/aktuar3#mit-mehreren-kernen">README</a> · <a href="https://github.com/56eli/aktuar3/pull/44">#44</a></small></div>
+<div class="rule"><b>Exakter Modus: <code>exact = TRUE</code></b>Brutto und Quotenanteil werden ausgerechnet, nur der XL-Anteil wird simuliert. Das Netto braucht im Beispieldatensatz rund 17-mal weniger Simulationen für die gleiche Genauigkeit.<br><small><a href="https://github.com/56eli/aktuar3#crashkurs-exakter-modus">Crashkurs</a> · <a href="https://github.com/56eli/aktuar3/pull/69">#69</a></small></div>
+</div></section>
+
+<section class="proof"><h2>Stimmen die Ergebnisse noch?</h2>
+<p class="lead">Vergleich von sicr 1.1.1 mit dem heutigen Stand am 22.12.2026: 40 aus den Beispieldaten erzeugte Portfolios
+mit je zwei Seeds, dazu der ganze Ablauf der Vignette samt Diagrammen und Excel-Export und weitere Eingabevarianten.</p>
+<div class="rules">
+<div class="rule"><b>0 Abweichungen</b>über der Toleranz von 1e-4 in 209 Vergleichen (80 Portfolioläufe, 129 Schritte und Varianten).</div>
+<div class="rule"><b>1,7e-10</b>größte relative Abweichung im Ergebnis.</div>
+<div class="rule"><b>Exakt gleich</b>sind aufbereitete Daten, Pools, Schadenliste, Historie und Zufallszahlenstrom.</div>
+<div class="rule"><b>4 von 80</b>Portfolioläufen waren absichtlich ungültig; beide Versionen lehnen sie mit derselben Meldung ab.</div>
+</div>
+<p class="price"><a href="https://github.com/56eli/aktuar3/tree/main/benchmarks/differential">Portfolios und Skripte</a> · <a href="https://github.com/56eli/aktuar3/actions/runs/51034497098">Lauf vom 22.12.2026</a></p></section>
+
+
+<section><h2>Regeln der Entwicklung</h2>
+<div class="rules">
+<div class="rule" style="border-left-color:#8a63d2"><b>Gleich bis auf Rundung</b>Werte dürfen sich um höchstens 1e-4 relativ verschieben und müssen mit großem n konvergieren; gemessen: 1,7e-10.<br><small>README; Eigentümer 20.12.2026</small></div>
+<div class="rule" style="border-left-color:#1f9d6b"><b>Große n zuerst</b>Gewinne bei 100 bis 10.000 Simulationen wiegen schwerer als kleine Verluste bei 1 bis 10.<br><small>Eigentümer 20.12.2026</small></div>
+<div class="rule" style="border-left-color:#e08a00"><b>Fehler werden behoben</b>Ein Fehler aus 1.1.1 wird korrigiert, nicht nachgebaut.<br><small>Eigentümer 20.12.2026</small></div>
+</div></section>
+
+<section><h2>Funktionskarte</h2>
+<p class="lead">Jede Box ist eine Funktion, nach Fachgebiet gruppiert. Linien zeigen, was aus ihr wurde. Klick auf eine Box
+zeigt die Herkunft, die PRs und den Grund. Eine orange Zahl zählt die dort behobenen Fehler aus 1.1.1. Der Punkt zeigt die Komplexität grob (grün einfach, rot verschachtelt),
+die Zeilenzahl (Z.) die Länge.</p>
+<div class="finder"><label for="q">Funktion suchen</label><input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="z. B. xl_cashflow"><div id="hits"></div></div>
+<div class="legend">%%LEGEND%%<span><i class="dot" style="background:#2a9d5c"></i>einfach</span><span><i class="dot" style="background:#c9a400"></i>mittel</span><span><i class="dot" style="background:#e07b00"></i>komplex</span><span><i class="dot" style="background:#d0342c"></i>sehr komplex</span><span><b class="bugn">1</b> behobene Fehler</span></div>
+<div class="mapbox" id="mapwrap">
+<div class="colheads"><div style="margin-left:28px;width:548px">sicr 1.1.1</div><div>aktuar3 heute</div></div>
+%%MAP%%
+</div></section>
+
+<section><h2>Fehler aus sicr 1.1.1, die aktuar3 behoben hat</h2>
+<p class="lead">Unterwegs gefunden und korrigiert, jeweils mit Test. Der Funktionsname öffnet die Stelle auf der Karte, die Nummer den PR mit Nachweis.</p>
+<h3>Falsche Ergebnisse ohne Meldung</h3>
+<ol class="bugs">%%BUGS_ERG%%</ol>
+<h3>Weitere: ungültige Eingaben, Abbrüche, Meldungen, Ausgabe</h3>
+<ol class="bugs">%%BUGS%%</ol></section>
+
+</main>
+<div id="panel" role="dialog" aria-label="Details zur Funktion" tabindex="-1"></div><div id="tip"></div>
+<footer><div class="wrap">Methode: Funktionen aus <code>R/*.R</code> beider Stände geparst; „geändert“ heißt, der Funktionskörper
+unterscheidet sich (Formatierung und Kommentare zählen nicht). Welche PR welche Funktion berührt hat, ist aus jedem Merge auf
+main gemessen. Komplexität: zyklomatisch, grob gezählt (Verzweigungen + 1). Laufzeit: README von aktuar3.
+Quelle: <a href="https://github.com/56eli/aktuar3">56eli/aktuar3</a>.</div></footer>
+
+<script>
+const D=%%DETAIL%%, S=%%STAT%%;
+const VL={v111:["sicr 1.1.1","Original, Commit c0ad2ad"],now:["aktuar3 heute","22.12.2026, bis PR #70"]};
+const fmt=n=>n.toLocaleString("de-DE"), maxcc=Math.max(...Object.values(S.stat).map(s=>s.cc));
+document.getElementById("vcards").innerHTML=Object.keys(VL).map(v=>{const s=S.stat[v];return `<div class="card vc ${v}">
+<h3>${VL[v][0]}</h3><div class="sub">${VL[v][1]}</div><dl>
+<dt>10.000 Simulationen</dt><dd>${S.speed[v][4]}</dd><dt>R-Zeilen gesamt</dt><dd>${fmt(S.lines[v])}</dd>
+<dt>davon Code</dt><dd>${fmt(s.code)}</dd><dt>Funktionen</dt><dd>${s.fns}</dd><dt>sehr verschachtelte</dt><dd>${s.big}</dd></dl>
+<div class="cxbar"><span style="width:${100*s.cc/maxcc}%"></span></div><div style="font-size:12px;color:#667085">Komplexität gesamt, grob: ${s.cc}</div></div>`}).join("");
+const map=document.getElementById("mapwrap"), panel=document.getElementById("panel"), tip=document.getElementById("tip");
+const edges=[...map.querySelectorAll(".e")], nodes=[...map.querySelectorAll(".n")];
+function lineage(id){const on=new Set([id]);let grow=true;
+ const walk=(a,b)=>{let ch=true;while(ch){ch=false;for(const e of edges){if(on.has(e.dataset[a])&&!on.has(e.dataset[b])){on.add(e.dataset[b]);ch=true}}}};
+ walk("s","d");const down=new Set(on);const up=new Set([id]);on.clear();on.add(id);walk("d","s");for(const x of down)on.add(x);return on}
+const SV={v111:"sicr 1.1.1",now:"heute"};
+const AC={tempo:"#1f9d6b",umbau:"#8a63d2",fehler:"#a35f00",aufraeumen:"#8b6b4a",funktion:"#0e7f95"};
+const AL={tempo:"schneller",umbau:"Umbau",fehler:"Fehler",aufraeumen:"aufgeräumt",funktion:"Erweiterung"};
+const wide=matchMedia("(min-width:1200px)");
+let opener=null;
+// newest version of a function name; links use it, so #sicr_simulate and #.sicr_simulate both work
+const newest=fn=>["now","v111"].map(v=>v+":"+fn).find(i=>D[i]);
+const resolve=h=>D[h]?h:newest(h)||newest("."+h);
+const linkOf=id=>newest(D[id].fn)===id?D[id].fn:id;
+const boxOf=id=>nodes.find(n=>n.dataset.id===id&&!!n.closest("svg")===wide.matches);
+function show(id,jump){const on=lineage(id);const drawn=!!boxOf(id);map.classList.toggle("focus",drawn);
+ nodes.forEach(n=>{n.classList.toggle("on",on.has(n.dataset.id));n.classList.toggle("sel",n.dataset.id===id)});
+ edges.forEach(e=>e.classList.toggle("on",on.has(e.dataset.s)&&on.has(e.dataset.d)));
+ const d=D[id];let h=`<div class="bar"><h4>${d.fn}()</h4><button class="copy" onclick="copyLink(this)">Link kopieren</button><button class="x" aria-label="Schließen" onclick="hide(true)">×</button></div><div class="m">${d.ver} · ${d.file} · ${d.loc} Zeilen · Komplexität ${d.cc}</div>`;
+ if(d.von.length&&d.lane===undefined)h+=`<div>${d.von.map(v=>`${v.k} aus <code>${v.fn}()</code>`).join("<br>")}</div>`;
+ if(d.weg!==null&&d.weg!==undefined)h+=`<div style="color:#d0342c">entfernt${d.weg?` in <a href="https://github.com/56eli/aktuar3/pull/${d.weg}">#${d.weg}</a>`:""}</div>`;
+ if(d.bugs.length)h+=`<div class="fix"><b>Behobene Fehler aus 1.1.1</b>${d.bugs.map(b=>`<div><span class="bugn">!</span> ${esc(b.text)} (<a href="https://github.com/56eli/aktuar3/pull/${b.pr}">#${b.pr}</a>)</div>`).join("")}</div>`;
+ h+=`<div class="cols">`;
+ for(const p of d.prs)h+=`<div class="pr"><b><a href="https://github.com/56eli/aktuar3/pull/${p.pr}">#${p.pr}</a> ${p.titel}</b>${p.art?`<span class="tag" style="background:${AC[p.art]}">${AL[p.art]}</span>`:""}
+ ${p.fn?`<div>${p.fn}</div>`:""}${p.warum?`<div style="color:#475467">${p.warum}</div>`:""}${p.gewinn?`<div class="gain">${p.gewinn}</div>`:""}</div>`;
+ if(d.lane!==undefined)h+=`<div class="m">In aktuar3 unverändert.</div>`;
+ else if(!d.prs.length&&!d.von.length)h+=`<div class="m">Im Original; danach wie die Linien zeigen.</div>`;
+ // source: this function and its direct neighbours on the map, one row per version
+ const nb=new Set([id]);if(d.lane!==undefined)for(const v in VL)nb.add(v+":"+d.fn);for(const e of edges){if(e.dataset.s===id)nb.add(e.dataset.d);if(e.dataset.d===id)nb.add(e.dataset.s)}
+ h+=`<div class="src"><b>Quelltext auf GitHub</b>`+Object.keys(VL).map(v=>{const ls=[...nb].filter(x=>D[x]&&D[x].v===v);
+  return ls.length?`<div><span>${SV[v]}</span><p style="margin:0">${ls.map(x=>`<a href="${D[x].src}" target="_blank"${x===id?' style="font-weight:600"':""}><code>${D[x].fn}()</code></a>`).join(", ")}</p></div>`:""}).join("")+`</div></div>`;
+ panel.innerHTML=h;panel.style.display="block";panel.scrollTop=0;document.body.classList.add("open");
+ history.replaceState(null,"","#"+linkOf(id));
+ const box=boxOf(id);const lane=box?box.closest("details"):map.querySelector(`[data-lane="${d.lane}"]`);
+ if(lane)lane.open=true;
+ const t=box||lane&&(lane.querySelector(wide.matches?".same":".samelist"));
+ if(t){const r=t.getBoundingClientRect(),top=70,free=innerHeight-panel.offsetHeight-20;
+  if(jump||r.bottom>free||r.top<top)scrollBy(0,r.top-Math.max(top,(free-r.height)/2))}}
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+async function copyLink(b){try{await navigator.clipboard.writeText(location.href);b.textContent="Kopiert"}catch(e){prompt("Link zur Funktion:",location.href)}}
+function hide(back){if(panel.style.display!=="block")return;panel.style.display="none";document.body.classList.remove("open");map.classList.remove("focus");
+ nodes.forEach(n=>n.classList.remove("sel"));history.replaceState(null,"",location.pathname+location.search);
+ if(back&&opener)opener.focus({preventScroll:true});opener=null}
+function open_(id,from,jump){show(id,jump);opener=from;panel.focus({preventScroll:true})}
+nodes.forEach(n=>{n.addEventListener("click",ev=>{ev.stopPropagation();closeHits();ev.detail?(show(n.dataset.id),opener=null):open_(n.dataset.id,n)});
+ if(n.closest("svg"))n.addEventListener("keydown",ev=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();open_(n.dataset.id,n)}})});
+document.addEventListener("click",e=>{if(!finder.contains(e.target))closeHits();if(!panel.contains(e.target)&&!finder.contains(e.target))hide()});
+document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;if(hits.innerHTML)closeHits();else hide(true)});
+// search: one entry per function name, newest version
+const q=document.getElementById("q"),hits=document.getElementById("hits"),finder=q.parentNode;
+const names=[...new Set(Object.values(D).map(d=>d.fn))].sort((a,b)=>a.replace(/^\./,"").localeCompare(b.replace(/^\./,"")));
+function closeHits(){hits.innerHTML=""}
+function find(){const t=q.value.trim().toLowerCase().replace(/\(\)$/,"");if(!t)return closeHits();
+ const rank=f=>{const x=f.toLowerCase();return x===t||x==="."+t?0:x.startsWith(t)||x.startsWith("."+t)?1:2};
+ const m=names.filter(f=>f.toLowerCase().includes(t)).sort((a,b)=>rank(a)-rank(b));
+ hits.innerHTML=m.map(f=>{const d=D[newest(f)];return `<button type="button" data-id="${newest(f)}"><code>${f}()</code><small>${d.v==="now"?d.file:"entfernt"}</small></button>`}).join("")||"<p>Keine Funktion gefunden.</p>"}
+q.addEventListener("input",find);q.addEventListener("focus",find);
+hits.addEventListener("click",e=>{const b=e.target.closest("button");if(b){e.stopPropagation();const id=b.dataset.id;closeHits();open_(id,q,true)}});
+finder.addEventListener("keydown",e=>{const bs=[...hits.querySelectorAll("button")],i=bs.indexOf(document.activeElement);
+ if(e.key==="Enter"&&e.target===q&&bs[0]){e.preventDefault();bs[0].click()}
+ if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();const n=i+(e.key==="ArrowDown"?1:-1);if(n<0)q.focus();else if(bs[n])bs[n].focus()}});
+function fromHash(){let h;try{h=decodeURIComponent(location.hash.slice(1))}catch(e){return}const id=h&&resolve(h);if(id)open_(id,null,true)}
+addEventListener("hashchange",fromHash);fromHash();
+map.querySelectorAll(".same").forEach(g=>{g.addEventListener("mousemove",e=>{tip.textContent=g.dataset.tip;tip.style.display="block";tip.style.left=(e.clientX+14)+"px";tip.style.top=(e.clientY+14)+"px"});g.addEventListener("mouseleave",()=>tip.style.display="none")});
+</script></body></html>

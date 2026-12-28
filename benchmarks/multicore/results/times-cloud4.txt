@@ -1,0 +1,22 @@
+Median wall-clock seconds (speed-up against 1 core):
+  sicr_full_n10            1: 0.180 s (x1.00)  2: 0.194 s (x0.93)  4: 0.187 s (x0.96)  identical=TRUE
+  sicr_noann_n10           1: 0.104 s (x1.00)  2: 0.105 s (x0.99)  4: 0.108 s (x0.97)  identical=TRUE
+  sicr_series_full_n10     1: 0.156 s (x1.00)  2: 0.160 s (x0.97)  4: 0.161 s (x0.97)  identical=TRUE
+  sicr_full_n100           1: 0.792 s (x1.00)  2: 0.835 s (x0.95)  4: 0.592 s (x1.34)  identical=TRUE
+  sicr_noann_n100          1: 0.472 s (x1.00)  2: 0.542 s (x0.87)  4: 0.316 s (x1.49)  identical=TRUE
+  sicr_series_full_n100    1: 0.845 s (x1.00)  2: 0.719 s (x1.18)  4: 0.536 s (x1.58)  identical=TRUE
+  sicr_full_n1000          1: 7.128 s (x1.00)  2: 4.550 s (x1.57)  4: 2.523 s (x2.83)  identical=TRUE
+  sicr_noann_n1000         1: 3.838 s (x1.00)  2: 2.777 s (x1.38)  4: 1.541 s (x2.49)  identical=TRUE
+  sicr_series_full_n1000   1: 7.398 s (x1.00)  2: 4.268 s (x1.73)  4: 2.663 s (x2.78)  identical=TRUE
+  sicr_full_n10000         1: 78.617 s (x1.00)  2: 41.325 s (x1.90)  4: 21.707 s (x3.62)  identical=TRUE
+  sicr_noann_n10000        1: 41.211 s (x1.00)  2: 23.427 s (x1.76)  4: 12.676 s (x3.25)  identical=TRUE
+
+Convergence at n = 10000, 1 vs 4 cores: gross total differs by 2.78 standard errors
+                     layer    serial  parallel    rel_diff
+                 Gross_sum 124430536 124720913  0.00233364
+           Reinsurance_sum  47397332  47554049  0.00330644
+            Claim_payments  92657974  92785510  0.00137642
+ Active_annuities_payments   8870502   8862704 -0.00087909
+ Future_annuities_payments   4008735   4035581  0.00669692
+            Reinsurance_xl  10151026  10237550  0.00852361
+   Reinsurance_quota_share  37246306  37316499  0.00188457

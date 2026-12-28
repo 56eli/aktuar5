@@ -1,0 +1,2 @@
+Error in backtesting_multiyears(serie, extended_claims_data) : 
+  extended_claims_data_new must contain a calendar year after last_orig_year of sim_result_series_old

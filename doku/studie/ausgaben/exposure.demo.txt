@@ -1,0 +1,6 @@
+> exposure <- data.frame(Origin_year = c(2021, 2023, 2022), Exposure = c(100, 120, 110))
+> exposure[match(2021:2023, exposure$Origin_year), ]
+  Origin_year Exposure
+1        2021      100
+3        2022      110
+2        2023      120
