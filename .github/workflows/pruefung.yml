@@ -48,7 +48,7 @@ jobs:
     timeout-minutes: 60
     env:
       # aktuar3 (Basis)
-      REFERENZ: 84450c2f55bf03737ba935036eaf15c75ff90bc4
+      REFERENZ: 0733c37a4ebba88f77e48d5031be6225955c92b6
     steps:
       - uses: actions/checkout@v4
         with:

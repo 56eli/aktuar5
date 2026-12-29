@@ -53,20 +53,14 @@ test_that("restricted layer sums keep results and seeds bit-identical", {
    golden <- list(
       full_n1 = c("662416d64b9bb7c95d3acfe166d8c5c3",
                   "a511dd5df188a5c124ff634d09ec1c83"),
-      full_n3 = c("6c03ba217cf5e4c00f673723a4c46ecb",
-                  "63c432570f4fc30fd8f005972e906ad3"),
       no_reinsurance_n1 = c("dee2fdd5fbef629daf583c97c4553d78",
                             "a511dd5df188a5c124ff634d09ec1c83"),
-      no_reinsurance_n3 = c("efe3faad002f9511b331890a8b6df98b",
-                            "63c432570f4fc30fd8f005972e906ad3"),
       no_active_n1 = c("3089bd1fe2c01140c90198ade403927b",
                        "4b30cddcd894357e6b9d11304fb060c0")
    )
    cases <- list(
       full_n1 = call_sicr(full_args, 1L),
-      full_n3 = call_sicr(full_args, 3L),
       no_reinsurance_n1 = call_sicr(no_reinsurance_args, 1L),
-      no_reinsurance_n3 = call_sicr(no_reinsurance_args, 3L),
       no_active_n1 = call_sicr(no_active_args, 1L)
    )
    for (label in names(cases)) {

@@ -31,7 +31,8 @@
 #' Only necessary if annuities shall be considered.
 #' @param reinsurance Dataframe with reinsurance information, see details of [xl_cashflow()] or [reinsurance_xmpl]. Default: NULL\cr
 #' Only necessary if reinsurance shall be considered.
-#' @param seed Default: 12345. Setting a seed makes the simulation reproducible.
+#' @param seed Default: 12345. One whole number; every realisation uses its own seed (`seed - 1 + realisation`),
+#' which makes the simulation reproducible.
 #' @param progress Default: TRUE. Set to FALSE if no progress bar shall be shown during simulation.
 #' @param cores Default: 1, or the option `sicr.cores` if set. Number of processor cores: the realisations are
 #' split over the cores. Every realisation sets its own seed, so the result is the same for any number of cores. \cr
@@ -105,6 +106,7 @@ sicr_series <- function(n,
    cores <- .check_cores(cores)
 
    .check_n(n, sys.call())
+   .check_seed(seed, n, sys.call())
 
    # check if columns contains only valid names
    if (!all(columns %in% .sicr_layer_names)) {

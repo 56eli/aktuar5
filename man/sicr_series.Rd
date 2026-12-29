@@ -69,7 +69,8 @@ Only necessary if annuities shall be considered.}
 \item{reinsurance}{Dataframe with reinsurance information, see details of \code{\link[=xl_cashflow]{xl_cashflow()}} or \link{reinsurance_xmpl}. Default: NULL\cr
 Only necessary if reinsurance shall be considered.}
 
-\item{seed}{Default: 12345. Setting a seed makes the simulation reproducible.}
+\item{seed}{Default: 12345. One whole number; every realisation uses its own seed (\code{seed - 1 + realisation}),
+which makes the simulation reproducible.}
 
 \item{progress}{Default: TRUE. Set to FALSE if no progress bar shall be shown during simulation.}
 

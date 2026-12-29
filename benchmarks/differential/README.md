@@ -1,7 +1,7 @@
 # Differentialgeschirr: aktuar3 (Referenz) gegen diesen Stand
 
 Prüft, ob beliebige Datenbestände dieses Pakets in aktuar3 (Referenzcommit
-`84450c2f55bf03737ba935036eaf15c75ff90bc4`) und im Kandidatenstand dieselben
+`0733c37a4ebba88f77e48d5031be6225955c92b6`) und im Kandidatenstand dieselben
 Pipeline-Zwischenergebnisse und `sicr()`-Resultate liefern. Daten und Szenarien
 entstehen ausschließlich aus Basis-R und den Beispieldatensätzen des Pakets.
 
@@ -80,9 +80,9 @@ Enthalten sind nur Eingaben, die beide Stände annehmen. Gewollte Unterschiede s
 
 ## Automatische Prüfung
 
-`.github/workflows/pruefung.yml` läuft bei jedem Pull Request und auf `main`, außer wenn sich nur `docs/` oder
-`doku/` ändert: `R CMD check` mit Testsuite und Vignette unter Linux und Windows sowie `run.R` und `workflow.R`
-gegen 1.1.1. Die Berichte liegen als Artefakt `vergleich` am Lauf.
+`.github/workflows/pruefung.yml` läuft bei jedem Pull Request und auf `cl1/standalone`, außer wenn sich nur
+`docs/` oder `doku/` ändert: `R CMD check` mit Testsuite und Vignette unter Linux und Windows sowie `run.R` und
+`workflow.R` gegen aktuar3 (Referenzcommit `0733c37`). Die Berichte liegen als Artefakt `vergleich` am Lauf.
 
 ## Portfolios (`portfolios.R`)
 
@@ -129,31 +129,22 @@ gegen 1.1.1. Die Berichte liegen als Artefakt `vergleich` am Lauf.
 
 ## Messergebnis
 
-Gemessen am 2026-12-21 (UTC) auf br1 (aarch64), R 4.3.3, Standardwerte `n = 10`, `seeds = 1,2`.
-Referenz aus `84014856a61ba36bab255d11fbbf1dcc43a441ee`, Kandidat aus diesem
-Arbeitsstand (damals meldeten beide Paketversion 1.1.1; aktuar3 meldet seit #60 1.1.1.3001).
+Gemessen am 2026-12-29 (UTC) auf br1 (aarch64), R 4.3.3, Standardwerte `n = 10`, `seeds = 1,2`.
+Referenz ist aktuar3 `v1.1.1.3008` (`0733c37`), Kandidat aktuar5 `1.1.1.3009`; beide Läufe liefen
+gleichzeitig auf zwei Kernen.
 
-- `run.R` Referenz: 40 Portfolios, 80 Einträge, davon 4 absichtlich ungültige
-  Einträge (2 Portfolios × 2 Seeds), Laufzeit 136,5 s.
-- `run.R` Kandidat: 40 Portfolios, 80 Einträge, 4 ungültige, Laufzeit 30,0 s.
-- `run.R --inputs=ref.rds` Kandidat: 23,4 s reine Laufzeit (Split/Laden der
-  Referenzdatei zusätzlich).
-- `compare.R` Kandidat gegen Referenz (eigene Pipeline): Exit 0, 80 Einträge
-  verglichen, 0 Mismatches, Pipeline-Schritte `prepared`, `pools`,
-  `large_claims_list`, `history` und `.Random.seed` exakt (max. Abweichung 0),
-  größte Abweichung bei `result`: `1,06e-10` bei
-  `combo_threshold_classes_reinsurance/seed_2/result` (Toleranz 1e-4).
-- `compare.R` Kandidat auf Referenz-Pipeline (`--inputs`): Exit 0, gleiche
-  Abweichung `1,06e-10` an derselben Stelle, 0 Mismatches.
-- Ungültige Portfolios: Status und Fehlermeldung stimmen in beiden Läufen überein
-  (`invalid_AGREE`); beide `*_ok`-Begründungen stehen im Vergleichsbericht.
-
-`workflow.R`, Kandidat `main` `3dccfc4` (1.1.1.3001), beide Läufe gleichzeitig auf zwei Kernen:
-
-- 129 Einträge, 0 Fehler, 0 Mismatches, größte Abweichung `1,7e-10` bei `Variante: ohne Exposure`.
-- Laufzeit Referenz 395 s, Kandidat 156 s.
-
-`workflow.R`, `main` `a1205aa` (1.1.1.3002): dieselben 129 Einträge, 0 Mismatches, größte Abweichung `1,7e-10`.
+- `run.R` Referenz: 40 Portfolios, 80 Einträge, davon 4 absichtlich ungültige Einträge
+  (2 Portfolios × 2 Seeds), Laufzeit 48,7 s.
+- `run.R` Kandidat: 40 Portfolios, 80 Einträge, 4 ungültige, Laufzeit 47,1 s.
+- `run.R --inputs=ref.rds` Kandidat: 25,4 s reine Laufzeit (Split/Laden der Referenzdatei zusätzlich).
+- `compare.R` Kandidat gegen Referenz (eigene Pipeline): Exit 0, 80 Einträge verglichen, 0 Mismatches,
+  größte Abweichung 0: Pipeline-Schritte `prepared`, `pools`, `large_claims_list`, `history`,
+  `sicr()`-Resultate und `.Random.seed` sind bitgleich.
+- `compare.R` Kandidat auf Referenz-Pipeline (`--inputs`): Exit 0, 80 Einträge, 0 Mismatches, größte
+  Abweichung 0.
+- `workflow.R`: 129 Einträge, 0 Fehler, 0 Mismatches, größte Abweichung 0.
+- Ungültige Portfolios: Status und Fehlermeldung stimmen in beiden Läufen überein (`invalid_AGREE`); beide
+  `*_ok`-Begründungen stehen im Vergleichsbericht.
 
 Rohausgaben von `run.R`: `results/compare-cand-vs-ref.txt` und
 `results/compare-cand-on-ref-vs-ref.txt`. Die Ausgaben von `workflow.R` liegen im Artefakt `vergleich` des CI-Laufs.

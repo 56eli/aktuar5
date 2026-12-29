@@ -1,4 +1,4 @@
-# Correctness test set for cores > 1 in sicr() and sicr_series(), see README.md in this directory.
+# Correctness test set for the core count in sicr() and sicr_series(), see README.md in this directory.
 #   Rscript benchmarks/multicore/testset.R --lib=<lib> [--parts=portfolios,statistics,faults]
 #      [--only=claims_full,...] [--jobs=<cores>] [--replications=200]
 # One line per check on stdout, exit status 1 if any check fails.
@@ -86,36 +86,38 @@ check_portfolio <- function(name) {
    # several detailed results of the full data in parallel processes used up 16 GB, so only the small
    # portfolios and claims_full use detailed_export
    detailed <- name == "claims_full" || portfolio_specs[[name]](1L)$detailed_export
-   # sicr(): identical for all core counts > 1. n = 1 and 5 give a single block
+   # sicr(): identical for every core count, including one core
    single <- function(n, cores, ...) {
       observe(sicr, sim, n = n, seed = 3, summary = FALSE, detailed_export = detailed, cores = cores, ...)
    }
    for (n in c(1, 5, 50)) {
-      two <- single(n, 2)
-      for (cores in c(3, 4, 8)) same(sprintf("sicr n %d cores %d = 2", n, cores), two, single(n, cores))
+      one <- single(n, 1)
+      for (cores in c(2, 3, 4, 8)) same(sprintf("sicr n %d cores %d = 1", n, cores), one, single(n, cores))
    }
-   same("sicr n 50 PSOCK 3 = 2", two, single(50, 3, type = "PSOCK"))
+   one <- single(50, 1)
+   multi <- single(50, 3)
+   same("sicr n 50 PSOCK 3 = 1", one, single(50, 3, type = "PSOCK"))
 
    # layers, claims and years are labelled as with one core
-   one <- single(50, 1)
    out[[length(out) + 1L]] <- check(paste(name, "sicr attributes as with 1 core"),
-                                    identical(attributes(one$value), attributes(two$value)) &&
-                                       identical(one$warnings, two$warnings))
+                                    identical(attributes(one$value), attributes(multi$value)) &&
+                                       identical(one$warnings, multi$warnings))
    do.call(rbind, out)
 }
 
 
-##### the parallel random streams: right mean, right variance #####
-# The same portfolio with many seeds. With independent block streams the mean of n realisations has
-# the same expectation and the same variance as on one core. Blocks that share random numbers inflate
-# the variance, a wrong weighting of the blocks shifts the mean.
+##### the per-realisation seeds: right mean, right variance #####
+# The same portfolio with many seeds. With independent per-realisation seeds the mean of n realisations
+# has the same expectation and the same variance as on one core. Shared random numbers inflate the
+# variance, a wrong weighting shifts the mean.
 check_statistics <- function(replications) {
    sim <- simulation_args("claims_handful")
    n <- 320
    layers <- c("Gross_sum", "Reinsurance_xl")
    totals <- function(cores, offset) {
       runs <- parallel::mclapply(seq_len(replications), function(i) {
-         res <- do.call(sicr, c(list(n = n, seed = offset + i, cores = cores, progress = FALSE,
+         # seed ranges of the realisations must not overlap between replications
+         res <- do.call(sicr, c(list(n = n, seed = offset + i * n, cores = cores, progress = FALSE,
                                      summary = FALSE), sim))
          vapply(layers, function(l) sum(res[, , l]), numeric(1))
       }, mc.cores = jobs, mc.preschedule = FALSE)
@@ -135,16 +137,15 @@ check_statistics <- function(replications) {
          check(paste("variance", l), p > 5e-4, sprintf("ratio %.2f, p = %.2g", f, p))))
    }
 
-   # the blocks cover every realisation once and use different random numbers
+   # the blocks cover every realisation once and the per-realisation seeds differ
    sizes <- lapply(c(1, 5, 31, 32, 33, 50, 1000), function(n) {
       sicr:::.block_sizes(n, sicr:::.parallel_block_count(n))
    })
    out <- c(out, list(check("block sizes add up to n", identical(vapply(sizes, sum, 1L),
                                                                 c(1L, 5L, 31L, 32L, 33L, 50L, 1000L)) &&
                                                        all(unlist(sizes) > 0))))
-   streams <- sicr:::.rng_streams(1, 32)
-   first <- vapply(streams, function(s) {assign(".Random.seed", s, globalenv()); runif(1000)}, numeric(1000))
-   out <- c(out, list(check("no random number shared between blocks", !anyDuplicated(c(first)))))
+   first <- vapply(1:32, function(r) {set.seed(r); runif(1000)}, numeric(1000))
+   out <- c(out, list(check("no random number shared between realisations", !anyDuplicated(c(first)))))
    RNGkind("Mersenne-Twister")
    do.call(rbind, out)
 }
@@ -189,8 +190,8 @@ check_faults <- function() {
          other <- observe(sicr_series, sim, n = 5, cores = 2, type = type)
          add(paste("series with", kind[1], kind[3], type), identical(one, other), differs(one, other))
       }
-      fork <- observe(sicr, sim, n = 20, cores = 2, summary = FALSE)
-      psock <- observe(sicr, sim, n = 20, cores = 2, summary = FALSE, type = "PSOCK")
+      fork <- observe(sicr, sim, n = 40, cores = 2, summary = FALSE)
+      psock <- observe(sicr, sim, n = 40, cores = 2, summary = FALSE, type = "PSOCK")
       add(paste("sicr with", kind[1], kind[3], "FORK = PSOCK"), identical(fork, psock), differs(fork, psock))
       add(paste("sicr restores", kind[1], kind[3]), identical(RNGkind(), kind), paste(RNGkind(), collapse = " "))
    }
@@ -198,24 +199,24 @@ check_faults <- function() {
 
    # ports in use: the next one is tried; if none is free, the same result without workers
    ports <- 11000L + (Sys.getpid() + 331L * 1:3) %% 1000L
-   fork <- observe(sicr, sim, n = 20, cores = 2, summary = FALSE)
+   fork <- observe(sicr, sim, n = 40, cores = 2, summary = FALSE)
    sockets <- list(serverSocket(ports[1]))
    text <- character()
    listen <- function(expr) withCallingHandlers(expr, message = function(m) {
       text <<- c(text, conditionMessage(m)); invokeRestart("muffleMessage")
    })
-   one_busy <- listen(observe(sicr, sim, n = 20, cores = 2, summary = FALSE, type = "PSOCK"))
+   one_busy <- listen(observe(sicr, sim, n = 40, cores = 2, summary = FALSE, type = "PSOCK"))
    add("PSOCK one port in use", identical(fork, one_busy) && length(text) == 0L, paste(text, collapse = "; "))
    sockets <- c(sockets, lapply(ports[2:3], serverSocket))
-   all_busy <- listen(observe(sicr, sim, n = 20, cores = 2, summary = FALSE, type = "PSOCK"))
+   all_busy <- listen(observe(sicr, sim, n = 40, cores = 2, summary = FALSE, type = "PSOCK"))
    lapply(sockets, close)
    add("PSOCK no port free: same result with a message",
        identical(fork, all_busy) && any(grepl("no worker processes could be started", text)),
        trimws(paste(text, collapse = "; ")))
 
    # sicr() inside a worker of the caller
-   direct <- observe(sicr, sim, n = 20, cores = 2, summary = FALSE)
-   nested <- parallel::mclapply(1:2, function(i) observe(sicr, sim, n = 20, cores = 2, summary = FALSE),
+   direct <- observe(sicr, sim, n = 40, cores = 2, summary = FALSE)
+   nested <- parallel::mclapply(1:2, function(i) observe(sicr, sim, n = 40, cores = 2, summary = FALSE),
                                 mc.cores = 2)
    add("sicr called inside mclapply", identical(nested, list(direct, direct)))
    text <- capture.output(summarised <- do.call(sicr, c(list(n = 40, cores = 2, progress = FALSE), sim)))

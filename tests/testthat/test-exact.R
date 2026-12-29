@@ -91,8 +91,8 @@ test_that("sicr(exact = TRUE) has the format of sicr() and does not depend on se
 })
 
 test_that("sicr(exact = TRUE) does not depend on the number of cores", {
-   # 40 realisations are 32 blocks of one or two, which must fill all groups of the correction
    two <- run_sicr(40, exact = TRUE, cores = 2)
+   expect_identical(run_sicr(40, exact = TRUE, cores = 1), two)
    expect_identical(run_sicr(40, exact = TRUE, cores = 3), two)
    expect_false(identical(two[, , "Reinsurance_xl"], run_sicr(40, cores = 2)[, , "Reinsurance_xl"]))
 })

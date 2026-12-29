@@ -1,16 +1,13 @@
-##### ---------- PARALLEL SIMULATION (cores > 1) ---------- #####
-# sicr(): the n realisations are split into a fixed number of blocks, each with its own random stream
-# (L'Ecuyer-CMRG). The block sums are added along a fixed binary tree, so the result depends on seed and n
-# only, never on the number of workers. It differs from cores = 1, which draws all realisations from one
-# stream, but both converge to the same values for larger n.
-# sicr_series(): every realisation sets its own seed, so the realisations are split over the workers and
-# the result is identical to cores = 1.
-# So the number of workers is free: R/safeguards.R lowers it on small machines and for small n, and what a
+##### ---------- PARALLEL SIMULATION ---------- #####
+# sicr() and sicr_series(): every realisation sets its own seed (seed - 1 + realisation), so the random
+# numbers do not depend on the number of cores or on how the realisations are split. sicr() adds the block
+# sums along a fixed binary tree, so the result is identical for every number of cores.
+# The number of workers is free: R/safeguards.R lowers it on small machines and for small n, and what a
 # lost worker did not deliver is computed in this process. Neither changes a result.
 
 # number of blocks for sicr(): enough to keep up to 32 cores busy, independent of the cores used. Each block
-# has a fixed cost, so for n < 128 there are fewer, with at least 4 realisations each.
-.parallel_block_count <- function(n) as.integer(min(32, max(1, n %/% 4)))
+# has a fixed cost, so for small n there are fewer blocks, with about 32 realisations each; the cap is 32 blocks.
+.parallel_block_count <- function(n) as.integer(min(32, max(1, ceiling(n / 32))))
 
 
 # check the cores argument
@@ -27,18 +24,6 @@
 .block_sizes <- function(n, k) {
    k <- min(n, k)
    as.integer(diff(round(seq(0, n, length.out = k + 1L))))
-}
-
-
-# one independent random stream per block, all derived from seed
-.rng_streams <- function(seed, count) {
-   set.seed(seed, kind = "L'Ecuyer-CMRG")
-   streams <- vector("list", count)
-   streams[[1]] <- get(".Random.seed", envir = globalenv())
-   if (count > 1L) {
-      for (i in 2:count) {streams[[i]] <- parallel::nextRNGStream(streams[[i - 1L]])}
-   }
-   streams
 }
 
 
@@ -87,12 +72,19 @@
 
 
 # the subtree sums of a range of blocks (runs on a worker)
-.sicr_run_blocks <- function(range, prepared, block_sizes, streams, plan) {
-   .tree_sums(1L, length(block_sizes), range, function(block) {
-      assign(".Random.seed", streams[[block]], envir = globalenv())
+.sicr_run_blocks <- function(range, prepared, block_sizes, plan, rng_kind,
+                             progress = FALSE, start_time = NULL) {
+   # a socket worker starts with the default generator; use the one of the main process
+   if (!identical(RNGkind(), rng_kind)) {
+      suppressWarnings(RNGkind(rng_kind[1], rng_kind[2], rng_kind[3]))
+   }
+   sums <- .tree_sums(1L, length(block_sizes), range, function(block) {
       plan$realisations_before <- sum(block_sizes[seq_len(block - 1L)])
-      .sicr_sample_block(prepared, block_sizes[block], plan, progress = FALSE, start_time = NULL)
+      .sicr_sample_block(prepared, block_sizes[block], plan, progress = progress,
+                         start_time = start_time)
    })
+   list(sums = sums,
+        random_seed = if (range[2] == length(block_sizes)) get(".Random.seed", envir = globalenv()) else NULL)
 }
 
 
@@ -104,28 +96,33 @@
 
 
 # sums over n realisations, computed in blocks on several cores
-.sicr_parallel_sums <- function(prepared, n, seed, plan, cores, progress) {
-   # the streams switch the random number generator to L'Ecuyer-CMRG; switch back afterwards
-   old_kind <- RNGkind()
-   on.exit(suppressWarnings(set.seed(seed, kind = old_kind[1], normal.kind = old_kind[2],
-                                     sample.kind = old_kind[3])))
-
+.sicr_parallel_sums <- function(prepared, n, plan, cores, progress, start_time = NULL) {
    block_sizes <- .block_sizes(n, .parallel_block_count(n))
    blocks <- length(block_sizes)
-   streams <- .rng_streams(seed, blocks)
    workers <- .safe_workers(min(cores, blocks), prepared, n)
    plan$setup <- .sicr_block_setup(prepared)
-   if (progress) {
+   plan$total_n <- n
+   single_core <- cores <= 1L
+   show_blocks <- progress && !single_core
+   if (show_blocks) {
       cat(" ", n, " realisations in ", blocks, " blocks on ", workers,
           if (workers == 1L) " core ..." else " cores ...", sep = "")
       flush.console()
    }
+   if (progress && single_core) {
+      plan$progress_state <- new.env(parent = emptyenv())
+      plan$progress_state$shown_at <- -Inf
+   }
 
    parts <- .parallel_lapply(.split_ranges(blocks, workers), .sicr_run_blocks, workers,
                              prepared = prepared, block_sizes = block_sizes,
-                             streams = streams, plan = plan)
-   sums <- .tree_total(1L, blocks, do.call(c, unname(parts)))
-   if (progress) {cat(" done\n")}
+                             plan = plan, rng_kind = RNGkind(),
+                             progress = progress && single_core, start_time = start_time)
+   sums_parts <- lapply(parts, `[[`, "sums")
+   sums <- .tree_total(1L, blocks, do.call(c, unname(sums_parts)))
+   last <- which(vapply(parts, function(p) !is.null(p$random_seed), NA))
+   if (length(last)) {assign(".Random.seed", parts[[last[1]]]$random_seed, envir = globalenv())}
+   if (show_blocks) {cat(" done\n")}
    sums
 }
 

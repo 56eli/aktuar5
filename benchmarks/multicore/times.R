@@ -9,11 +9,11 @@
 #   --min-seconds=1.5: a scenario shorter than this repeats until one timing lasts that long.
 #
 # Each round runs one fresh R process per core count, in rotated order. Round 1 also saves every result
-# and checks that all core counts above 1 give identical sicr() results and that sicr_series() is
-# identical for every core count. At the end the main process compares sicr() at n = 10,000 on one core
-# with the largest core count: the difference of the totals in standard errors. Forked processes (Linux,
-# macOS) are timed; their CPU time counts as our own for the gate. Output: <out>/result.json and a
-# summary on stdout. Keep <out> outside a small /tmp.
+# and checks that all core counts give identical sicr() and sicr_series() results. At the end the main
+# process compares sicr() at n = 10,000 on one core with the largest core count: the difference of the
+# totals in standard errors (0 because the results are identical). Forked processes (Linux, macOS) are
+# timed; their CPU time counts as our own for the gate. Output: <out>/result.json and a summary on
+# stdout. Keep <out> outside a small /tmp.
 args <- commandArgs(trailingOnly = TRUE)
 arg <- function(name, default = "") {
    h <- grep(paste0("^--", name, "="), args, value = TRUE)
@@ -177,17 +177,18 @@ for (r in seq_len(rounds)) {
 d <- do.call(rbind, rows)
 if (is.null(d)) stop("no timings")
 
-# identity: sicr() equal across cores > 1, sicr_series() equal across all core counts
+# identity: sicr() and sicr_series() equal across all core counts
 saved <- function(cores, nm) readRDS(file.path(out, paste0("res-cores", cores), paste0(nm, ".rds")))
 identity <- vapply(scenario_names, function(nm) {
-   compare <- if (grepl("series", nm)) core_counts else core_counts[core_counts > 1L]
+   compare <- core_counts
    if (length(compare) < 2L) return(NA)
    reference <- saved(compare[1], nm)
    all(vapply(compare[-1], function(k) identical(saved(k, nm), reference), logical(1)))
 }, logical(1))
 
 # convergence: sicr() at n = 10,000 on one core against the largest core count, in standard errors of
-# the difference; the standard error comes from 200 sicr_series() realisations of the gross sums
+# the difference (0 because the results are identical); the standard error comes from 200 sicr_series()
+# realisations of the gross sums
 .libPaths(c(lib, .libPaths()))
 suppressPackageStartupMessages(library(sicr))
 source(file.path(here, "..", "setup.R"))

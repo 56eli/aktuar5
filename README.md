@@ -3,7 +3,7 @@
 **Status: aktiv.** Neues Zuhause des R-Pakets `sicr` (vorher [aktuar3](https://github.com/56eli/aktuar3));
 Grundlage von [aktuar4](https://github.com/56eli/aktuar4) (C++-Kern). Wie die aktuar-Repositories zusammenhängen,
 steht in der [Projektkarte](https://github.com/56eli/aktuar4/blob/main/doku/PROJEKTKARTE.md).
-Abgeglichen am 2026-12-28 (UTC) mit `cl1/standalone` `880f9c2`.
+Abgeglichen am 2026-12-29 (UTC) mit aktuar3 `v1.1.1.3008` (`0733c37`).
 
 aktuar5 ist das R-Paket [sicr](https://github.com/dskowasch/sicr) 1.1.1 (Commit `c0ad2ad`, stochastische
 Einzelschadenreservierung nach Skowasch/Grabarz), in reinem R beschleunigt und von Fehlern bereinigt. Aufruf und
@@ -22,10 +22,10 @@ oder aktuar5.
 
 ## Unterschiede zu sicr 1.1.1
 
-- **Ergebnisse:** Bei gültigen Eingaben und gleichem Seed dieselben Zahlen bis auf Rundung. Die CI vergleicht
-  40 Portfolios und den ganzen Ablauf der Vignette samt Diagrammen und Excel-Export gegen aktuar3 (Referenzcommit
-  `84450c2`, [Differentialtest](benchmarks/differential/README.md)); die frühere Prüfung gegen sicr 1.1.1 ergab eine
-  größte relative Abweichung von 1,7e-10. Zugesagt sind höchstens 1e-4.
+- **Ergebnisse:** Bei gültigen Eingaben und gleichem Seed dieselben Zahlen. Die CI vergleicht 40 Portfolios und den
+  ganzen Ablauf der Vignette samt Diagrammen und Excel-Export gegen aktuar3 `v1.1.1.3008` (Referenzcommit
+  `0733c37`, [Differentialtest](benchmarks/differential/README.md)); gemessen wurde bitgleich (Abweichung 0). Die
+  frühere Prüfung gegen sicr 1.1.1 ergab eine größte relative Abweichung von 1,7e-10. Zugesagt sind höchstens 1e-4.
 - **Behobene Fehler:** Drei davon ändern Ergebnisse. Ein vertippter `Rollout_type` ergab künftige Zahlungen von 0
   und wird jetzt linear abgewickelt; Kleinschäden ohne Rückversicherung liefern eine Nullmatrix statt eines leeren
   Vektors; Rückversicherung, Exposure und Historie werden nach Anfalljahr oder Schaden zugeordnet, eine andere
@@ -76,9 +76,9 @@ dieser Tabelle; in Klammern der Faktor gegenüber einem Kern:
 | 1.000 | 12 s | 8,3 s (1,5) | 5,9 s (2,1) | 4,6 s (2,7) |
 | 10.000 | 2 Min. 18 s | 1 Min. 13 s (1,9) | 50 s (2,8) | 41 s (3,3) |
 
-Mehrere Kerne lohnen sich also ab einigen hundert Simulationen. `sicr()` zieht ab 2 Kernen andere Zufallszahlen als
-mit einem; das Ergebnis hängt dann nur von `seed` und der Zahl der Simulationen ab, nicht von der Kernzahl.
-`sicr_series()` liefert mit jeder Kernzahl dieselben Werte. Gemessen am 22.12.2026 mit Version 1.1.1.3004, Median aus 7
+Mehrere Kerne lohnen sich also ab einigen hundert Simulationen. `sicr()` und `sicr_series()` liefern mit jeder
+Kernzahl dieselben Werte: jede Realisation setzt ihren eigenen Seed (`seed - 1 + Realisation`), und `sicr()` summiert
+die Blöcke in fester Reihenfolge. Gemessen am 22.12.2026 mit Version 1.1.1.3004, Median aus 7
 Läufen (1 bis 100 Simulationen), 3 (1.000) und 2 (10.000):
 [`readme-cores-cloud4.txt`](benchmarks/multicore/results/readme-cores-cloud4.txt).
 
@@ -161,7 +161,7 @@ Fehler je Anfalljahr ist über die Jahre summiert und auf die Gesamtsumme bezoge
 | Varianten vergleichen (Pools, Tail, Indizes, Rückversicherung) | `exact = TRUE`: Unterschiede im Brutto sind echt, kein Zufall |
 | Portfolio ohne Rückversicherung | `exact = TRUE`, das Ergebnis steht sofort fest |
 | Verteilung, Quantile, Value at Risk | `sicr_series()`, dort gibt es `exact` nicht |
-| Zahlen aus sicr 1.1.1 mit gleichem Seed nachrechnen | `exact = FALSE` |
+| Zahlen aus sicr 1.1.1 mit gleichem Seed nachrechnen | `exact = FALSE`, `n = 1` |
 
 ### Vor- und Nachteile
 
