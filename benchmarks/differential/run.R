@@ -155,7 +155,8 @@ make_entry <- function(inputs, n, pipeline = NULL, result = NULL,
 }
 
 run_one <- function(inputs, pipeline, n, seed) {
-   result <- tryCatch(call_sicr(inputs, pipeline, n, seed),
+   # space the seeds by n, so the per-realisation seed ranges of two seeds do not overlap
+   result <- tryCatch(call_sicr(inputs, pipeline, n, seed * n),
                       error = function(e) e)
    if (inherits(result, "error")) {
       return(make_entry(inputs, n, pipeline = NULL, result = NULL,

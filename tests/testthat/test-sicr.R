@@ -175,18 +175,12 @@ test_that("sicr golden outputs and RNG streams match the 1.1.1 baseline", {
    expect_identical(run_golden(full_args, 1, detailed_export = TRUE),
                     list(result = "056f6decf414f14d8ef5b74d22c1d533",
                          seed = "a511dd5df188a5c124ff634d09ec1c83"))
-   expect_identical(run_golden(full_args, 3),
-                    list(result = "6c03ba217cf5e4c00f673723a4c46ecb",
-                         seed = "63c432570f4fc30fd8f005972e906ad3"))
    expect_identical(run_golden(min_args, 1),
                     list(result = "c4e8a0bc179401576795dc247132b346",
                          seed = "0c54d1eb89ad262688761db8ef2256e9"))
    expect_identical(run_golden(min_args, 1, detailed_export = TRUE),
                     list(result = "d2a953f02e3d03099a4b13409a0f4f4a",
                          seed = "0c54d1eb89ad262688761db8ef2256e9"))
-   expect_identical(run_golden(min_args, 3),
-                    list(result = "87908c546fa6f83080531d0ea0d626d9",
-                         seed = "5cdeeb4182774a79b3cdf6aa1c153317"))
 
    reinsurance_low <- reinsurance_xmpl
    reinsurance_low$Priority <- 0
@@ -279,12 +273,12 @@ test_that("sicr summary output matches the 1.1.1 baseline", {
       reinsurance = reinsurance_xmpl
    )
    output <- capture.output({
-      result <- do.call(sicr, c(full_args, list(n = 2, seed = 12345,
+      result <- do.call(sicr, c(full_args, list(n = 1, seed = 12345,
                                                  progress = FALSE,
                                                  summary = TRUE,
                                                  detailed_export = FALSE)))
    }, type = "output")
-   expect_identical(golden_hash(output), "28faf95e38a5f26faa881af759cba5a5")
+   expect_identical(golden_hash(output), "c73d80fc0056ddc7e9ca071a5943b27d")
 })
 
 
@@ -313,10 +307,8 @@ test_that("sicr restructured simulation loop matches the 1.1.1 baseline", {
       list(result = golden_hash(result), seed = golden_hash(.Random.seed))
    }
 
-   expect_identical(golden_hash(run_s(full_args, 3, detailed = TRUE)),
-                    "aec01fac960091e48d457f3140d86514")
-   expect_identical(golden_hash(run_s(full_args, 2, detailed = TRUE)),
-                    "fad128823da214a12db68563c82fcfc9")
+   expect_identical(golden_hash(run_s(full_args, 1, detailed = TRUE)),
+                    "09b02b2c1b6a43d082ab22a4d9d0d958")
 
    # without IBNR but with annuities and reinsurance
    no_ibnr_idx <- which(large_claims_list$Dev_year_of_growing_large == 1)
@@ -326,8 +318,6 @@ test_that("sicr restructured simulation loop matches the 1.1.1 baseline", {
    no_ibnr_args$years_for_ibnr_pools <- NULL
    expect_identical(golden_hash(run_s(no_ibnr_args, 1, detailed = TRUE)),
                     "b15590f5c222c50a1483061f2688b59f")
-   expect_identical(golden_hash(run_s(no_ibnr_args, 2)),
-                    "e8a3bcf58b7561fc01c51660311db4e9")
 
    # without annuities but with IBNR and reinsurance
    no_annuity_args <- full_args
@@ -336,16 +326,12 @@ test_that("sicr restructured simulation loop matches the 1.1.1 baseline", {
    no_annuity_args$mortality <- NULL
    expect_identical(golden_hash(run_s(no_annuity_args, 1, detailed = TRUE)),
                     "7e205fa6caee76491f7070f85f009e86")
-   expect_identical(golden_hash(run_s(no_annuity_args, 2)),
-                    "db26985ad66c7da0a93cc5dadee39297")
 
    # without reinsurance but with annuities and IBNR
    no_reinsurance_args <- full_args
    no_reinsurance_args$reinsurance <- NULL
    expect_identical(golden_hash(run_s(no_reinsurance_args, 1)),
                     "c7d828d2ff5244077ff9f4c308855a9f")
-   expect_identical(golden_hash(run_s(no_reinsurance_args, 2, detailed = TRUE)),
-                    "05109807f614cc28a87f1ae5e016a33e")
 
    min_args <- list(
       large_claims_list = large_claims_list,
@@ -357,8 +343,8 @@ test_that("sicr restructured simulation loop matches the 1.1.1 baseline", {
       summary = FALSE,
       progress = FALSE
    )
-   expect_identical(golden_hash(run_s(min_args, 3, detailed = TRUE)),
-                    "6da14ab1466e890ea981a55f3df774e4")
+   expect_identical(golden_hash(run_s(min_args, 1, detailed = TRUE)),
+                    "fc931b086419b6ba53bfd2e176ccd16d")
 })
 
 test_that("sicr_series golden outputs and RNG streams match the 1.1.1 baseline", {
@@ -853,11 +839,11 @@ test_that("ibnr and future-annuity edge cases match the 1.1.1 baseline or stop",
       age_shift = age_shift_xmpl,
       mortality = mortality_xmpl,
       reinsurance = reinsurance_xmpl)
-   result_c_det <- run_prep(prep_no_ibnr, n = 2, detailed = TRUE)
+   result_c_det <- run_prep(prep_no_ibnr, n = 1, detailed = TRUE)
    expect_identical(golden_hash(result_c_det),
-                    "e5fd9876d2d4dfd0ef996c29a47b577c")
+                    "c906f7f3fa3320ccc69e165680fa7372")
    expect_identical(golden_hash(.Random.seed),
-                    "d4dfda56d0f11e498b8944c0b2b74661")
+                    "9037fa9ada5b4812404ad52c6ff7d4dc")
 
    # Candidate C: names on Transition_factor do not change the result.
    pc <- prep_full
@@ -880,7 +866,7 @@ test_that("ibnr and future-annuity edge cases match the 1.1.1 baseline or stop",
                     "Each calendar year of a future annuity must appear in indices")
 })
 
-test_that("sicr golden and RNG hashes for n = 5 and layer variants", {
+test_that("sicr golden and RNG hashes for layer variants match the 1.1.1 baseline", {
    full_args <- list(
       large_claims_list = large_claims_list,
       first_orig_year = 1989,
@@ -923,47 +909,47 @@ test_that("sicr golden and RNG hashes for n = 5 and layer variants", {
            output = result)
    }
 
-   r_full_5 <- run_step2(full_args, 5)
-   expect_identical(r_full_5$result, "4c0b170b014db34ce8e86b05780a3870")
-   expect_identical(r_full_5$seed, "74dd81c447898d42e489543fa33352ca")
+   r_full_1 <- run_step2(full_args, 1)
+   expect_identical(r_full_1$result, "662416d64b9bb7c95d3acfe166d8c5c3")
+   expect_identical(r_full_1$seed, "a511dd5df188a5c124ff634d09ec1c83")
 
-   r_full_5_det <- run_step2(full_args, 5, detailed = TRUE)
-   expect_identical(r_full_5_det$result,
-                    "7812daf82f100c27d05bbc089339a158")
-   expect_identical(r_full_5_det$seed, "74dd81c447898d42e489543fa33352ca")
+   r_full_1_det <- run_step2(full_args, 1, detailed = TRUE)
+   expect_identical(r_full_1_det$result,
+                    "056f6decf414f14d8ef5b74d22c1d533")
+   expect_identical(r_full_1_det$seed, "a511dd5df188a5c124ff634d09ec1c83")
 
-   r_minimal_5 <- run_step2(min_args, 5)
-   expect_identical(r_minimal_5$result,
-                    "1a6aabe475778cfb2a1928c521c83f65")
-   expect_identical(r_minimal_5$seed, "fd269453c337e01913829d1019e0e14f")
-   r_minimal_5_det <- run_step2(min_args, 5, detailed = TRUE)
-   expect_identical(r_minimal_5_det$result,
-                    "fa950c39e9bff6c8d78710533f76bf16")
-   expect_identical(r_minimal_5_det$seed, "fd269453c337e01913829d1019e0e14f")
+   r_minimal_1 <- run_step2(min_args, 1)
+   expect_identical(r_minimal_1$result,
+                    "c4e8a0bc179401576795dc247132b346")
+   expect_identical(r_minimal_1$seed, "0c54d1eb89ad262688761db8ef2256e9")
+   r_minimal_1_det <- run_step2(min_args, 1, detailed = TRUE)
+   expect_identical(r_minimal_1_det$result,
+                    "d2a953f02e3d03099a4b13409a0f4f4a")
+   expect_identical(r_minimal_1_det$seed, "0c54d1eb89ad262688761db8ef2256e9")
 
-   r_noann_5 <- run_step2(noann_args, 5)
-   expect_identical(r_noann_5$result,
-                    "8c06458f5d3230ed0cec0f81a0eed78c")
-   expect_identical(r_noann_5$seed, "b75bcac8104eb1f9fffc4cd89a67d4f0")
-   r_noann_5_det <- run_step2(noann_args, 5, detailed = TRUE)
-   expect_identical(r_noann_5_det$result,
-                    "8b6faa9b1bada748cd70711bd095df79")
-   expect_identical(r_noann_5_det$seed, "b75bcac8104eb1f9fffc4cd89a67d4f0")
+   r_noann_1 <- run_step2(noann_args, 1)
+   expect_identical(r_noann_1$result,
+                    "16348f4044d93d850dc01d487affa32c")
+   expect_identical(r_noann_1$seed, "22f4945e7b741b272994ec7ce1f24738")
+   r_noann_1_det <- run_step2(noann_args, 1, detailed = TRUE)
+   expect_identical(r_noann_1_det$result,
+                    "089419f587bc7383219f0f73b8a259b9")
+   expect_identical(r_noann_1_det$seed, "22f4945e7b741b272994ec7ce1f24738")
 
    # Ausgabeebenen 4/5 bleiben exakt null, wenn die jeweilige Rentenschicht
    # nicht aktiv ist; einzelne Schichten aus muessen bitgleich bleiben.
-   expect_true(all(r_noann_5$output[, , 4] == 0))
-   expect_true(all(r_noann_5$output[, , 5] == 0))
-   r_active_off <- run_step2(active_off_args, 2, detailed = TRUE)
+   expect_true(all(r_noann_1$output[, , 4] == 0))
+   expect_true(all(r_noann_1$output[, , 5] == 0))
+   r_active_off <- run_step2(active_off_args, 1, detailed = TRUE)
    expect_identical(r_active_off$result,
-                    "b4289732857f25bbe0ec4ce905991521")
-   expect_identical(r_active_off$seed, "6fe92546506a5d8ae041c4021396d8e8")
+                    "6d1b0e992da978f09ac791ba6f8d000b")
+   expect_identical(r_active_off$seed, "4b30cddcd894357e6b9d11304fb060c0")
    expect_true(all(r_active_off$output[, , 4] == 0))
    expect_true(any(r_active_off$output[, , 5] != 0))
-   r_future_off <- run_step2(future_off_args, 2, detailed = TRUE)
+   r_future_off <- run_step2(future_off_args, 1, detailed = TRUE)
    expect_identical(r_future_off$result,
-                    "8b497c64a1846314f37a55918ded7e0a")
-   expect_identical(r_future_off$seed, "92fca1a31bd2df5277a67f5bd4b1e53d")
+                    "8c6d2ee11952f3b9f8ba0def7810c79c")
+   expect_identical(r_future_off$seed, "2e882946d17fe35a5a21695d9e1ac7b2")
    expect_true(any(r_future_off$output[, , 4] != 0))
    expect_true(all(r_future_off$output[, , 5] == 0))
 })

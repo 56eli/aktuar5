@@ -1,3 +1,11 @@
+# sicr 1.1.1.3009 (aktuar5)
+
+* Port von aktuar3 1.1.1.3008: Jede Realisation setzt ihren eigenen Seed (`seed - 1 + Realisation`); `sicr()` und
+  `sicr_series()` liefern mit jeder Kernzahl bitgleiche Ergebnisse und denselben `.Random.seed`. Die Blockzahl
+  richtet sich nach `n` (höchstens 32 Blöcke, etwa 32 Realisationen je Block), `seed` muss eine ganze Zahl im
+  gültigen Bereich sein. Mit einem Kern ändern sich die Ergebnisse für `n > 1` wie in aktuar3 1.1.1.3008; mit
+  `n = 1` bleiben sie gleich.
+
 # sicr 1.1.1.3008 (aktuar5)
 
 Gleiche Ergebnisse wie 1.1.1.3007.

@@ -27,11 +27,11 @@ cores <- parallel::detectCores()
 all_runs <- function(seeds, n, exact) {
    simplify2array(parallel::mclapply(seeds, simulate, n = n, exact = exact, mc.cores = cores, mc.preschedule = FALSE))
 }
-reference <- apply(all_runs(1e6 + seq_len(arg("reference", 40L)), 1000L, TRUE), 1:2, mean)
+reference <- apply(all_runs(1e6 + seq_len(arg("reference", 40L)) * 1000L, 1000L, TRUE), 1:2, mean)
 origin_year <- c(prepared$large_claims_list$Origin_year, prepared$ibnr_list$Origin_year)
 levels <- list(total = rep(1, length(origin_year)), origin_year = origin_year, claim = seq_along(origin_year))
 for (exact in c(FALSE, TRUE)) {
-   difference <- all_runs(seq_len(runs), n, exact) - as.vector(reference)
+   difference <- all_runs(seq_len(runs) * n, n, exact) - as.vector(reference)
    cat(sprintf("\nexact = %s, n = %d, %d runs\n", exact, n, runs))
    print(round(vapply(c("gross", "xl", "net"), function(value) {
       x <- difference[, value, ]

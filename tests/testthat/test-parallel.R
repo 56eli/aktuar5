@@ -51,7 +51,7 @@ with_random_seed <- function(expr) {
    list(value = value, seed = get(".Random.seed", envir = globalenv()))
 }
 
-test_that("sicr with cores = 1 is the serial simulation", {
+test_that("sicr with default cores equals cores = 1", {
    set.seed(1)
    default <- with_random_seed(run_sicr(20))
    set.seed(1)
@@ -59,7 +59,7 @@ test_that("sicr with cores = 1 is the serial simulation", {
    expect_identical(one_core, default)
 })
 
-test_that("sicr with several cores depends on seed and n only", {
+test_that("sicr depends on seed and n only, not on cores or parallel type", {
    two <- run_sicr(40, cores = 2)
    three <- run_sicr(40, cores = 3)
    expect_identical(three, two)
@@ -75,17 +75,31 @@ test_that("sicr with several cores depends on seed and n only", {
    expect_identical(RNGkind()[1], "Mersenne-Twister")
 })
 
-test_that("sicr with several cores converges to the serial result", {
-   n <- 200
-   serial <- run_sicr(n)
-   parallel <- run_sicr(n, cores = 2)
-   # standard error of a mean of n realisations, from the realisations of sicr_series
-   gross_series <- do.call(sicr_series, c(list(n = 100, progress = FALSE, columns = "Gross_sum",
-                                               drop_ibnr_claims = FALSE), full_args))
-   totals <- apply(gross_series, 3, sum)
-   se_difference <- stats::sd(totals) * sqrt(2 / n)
-   expect_lt(abs(sum(parallel[, , "Gross_sum"]) - sum(serial[, , "Gross_sum"])), 3 * se_difference)
-   expect_false(identical(parallel, serial))
+test_that("sicr gives the same result and seed for any number of cores", {
+   set.seed(11)
+   one_core <- with_random_seed(run_sicr(200, cores = 1))
+   set.seed(11)
+   two_cores <- with_random_seed(run_sicr(200, cores = 2))
+   expect_identical(two_cores, one_core)
+   with_options(list(sicr.parallel_type = "PSOCK"), {
+      set.seed(11)
+      expect_identical(with_random_seed(run_sicr(200, cores = 3)), one_core)
+   })
+})
+
+test_that("sicr() is the mean of its n = 1 realisations", {
+   n <- 5
+   whole <- run_sicr(n, seed = 12345)
+   single <- lapply(seq_len(n), function(r) run_sicr(1, seed = 12344 + r))
+   mean_single <- Reduce(`+`, single) / n
+   expect_equal(as.vector(whole), as.vector(mean_single), tolerance = 1e-12)
+   # the seed is left where the last realisation leaves it
+   set.seed(1)
+   run_sicr(n, seed = 12345)
+   seed_whole <- .Random.seed
+   set.seed(1)
+   run_sicr(1, seed = 12344 + n)
+   expect_identical(seed_whole, .Random.seed)
 })
 
 test_that("sicr_series gives the same realisations and seed for any number of cores", {
@@ -110,6 +124,18 @@ test_that("invalid cores stop", {
       expect_error(run_sicr(2, cores = cores), "cores must be one whole number")
       expect_error(run_series(2, cores = cores), "cores must be one whole number")
    }
+})
+
+test_that("invalid seeds stop", {
+   for (seed in list(NULL, 1.5, NA, Inf, "a", c(1, 2))) {
+      expect_error(run_sicr(2, seed = seed), "seed must be one whole number")
+      expect_error(run_series(2, seed = seed), "seed must be one whole number")
+   }
+   expect_error(run_sicr(2, seed = .Machine$integer.max), "seed must be between")
+   expect_error(run_series(2, seed = .Machine$integer.max), "seed must be between")
+   expect_error(run_sicr(1, seed = .Machine$integer.max + 1), "seed must be between")
+   expect_error(run_sicr(1, seed = -.Machine$integer.max - 1), "seed must be between")
+   expect_silent(run_sicr(1, seed = .Machine$integer.max))
 })
 
 test_that("the block sums do not depend on how the blocks are split", {

@@ -64,7 +64,8 @@ Only necessary if annuities shall be considered.}
 \item{reinsurance}{Dataframe with reinsurance information, see details of \code{\link[=xl_cashflow]{xl_cashflow()}} or \link{reinsurance_xmpl}. Default: NULL\cr
 Only necessary if reinsurance shall be considered.}
 
-\item{seed}{Default: 12345. Setting a seed makes the simulation reproducible.}
+\item{seed}{Default: 12345. One whole number; every realisation uses its own seed (\code{seed - 1 + realisation}),
+which makes the simulation reproducible.}
 
 \item{progress}{Default: TRUE. Set to FALSE if no progress bar shall be shown during simulation.}
 
@@ -74,10 +75,8 @@ Only necessary if reinsurance shall be considered.}
 about the simulation.}
 
 \item{cores}{Default: 1, or the option \code{sicr.cores} if set. Number of processor cores for the simulation.
-With more than one core the realisations are simulated in up to 32 blocks with their own random streams: the
-result then depends on \code{seed} and \code{n} only, not on the number of cores, but differs from the result with
-one core (both converge to the same values for larger \code{n}). Forked processes are used on Linux and macOS,
-a socket cluster on Windows (or with \code{options(sicr.parallel_type = "PSOCK")}). \cr
+Every realisation sets its own seed, so the result is the same for every number of cores. Forked processes
+are used on Linux and macOS, a socket cluster on Windows (or with \code{options(sicr.parallel_type = "PSOCK")}). \cr
 The number is an upper limit: \code{sicr} uses fewer cores, with the same result, if the machine has fewer or too
 little free memory, or if \code{n} is too small for them to pay; \code{options(sicr.safeguards = FALSE)} turns this off.
 Free memory is read directly on Linux and with the package ps elsewhere; if unknown, at most 2 cores are used.}

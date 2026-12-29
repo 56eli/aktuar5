@@ -1,6 +1,7 @@
-# Testsatz für mehrere Kerne (`cores > 1`, PR #44)
+# Testsatz für die Kernzahl (PR #44)
 
-Prüft `sicr()` und `sicr_series()` mit mehreren Kernen; die Zeiten misst `times.R` (Lastsperre in `gate.R`).
+Prüft, dass `sicr()` und `sicr_series()` mit jeder Kernzahl dieselben Werte, Warnungen und denselben `.Random.seed`
+liefern; die Zeiten misst `times.R` (Lastsperre in `gate.R`).
 
 ```sh
 R CMD INSTALL --library=<lib> .
@@ -14,8 +15,8 @@ Rscript benchmarks/multicore/memory.R --lib=<lib> --n=300 [--series|--detailed]
 `testset.R --parts=` wählt Teile aus:
 
 - `portfolios`: die 38 gültigen Portfolios des Differentialtests. `sicr_series()` ist mit 2, 4 und 8 Kernen
-  identisch zu 1 Kern, `sicr()` mit 3, 4 und 8 identisch zu 2 (n = 1, 5, 50); dazu FORK gegen PSOCK. Verglichen
-  werden Werte, Warnungen, `.Random.seed` und `RNGkind()`.
+  identisch zu 1 Kern, `sicr()` mit 2, 3, 4 und 8 Kernen identisch zu 1 Kern (n = 1, 5, 50); dazu FORK gegen PSOCK.
+  Verglichen werden Werte, Warnungen, `.Random.seed` und `RNGkind()`.
 - `statistics`: 200 Seeds je Seite, `sicr()` mit 1 gegen 2 Kerne: gleicher Mittelwert, gleiche Varianz.
 - `faults`: Fehler und Abbruch eines Workers, belegte Ports, andere Zufallsgeneratoren, Aufruf in `mclapply`.
 
@@ -45,10 +46,9 @@ Die Begrenzung selbst prüft `tests/testthat/test-parallel.R`.
   langsameren Host: `readme-cores.R`, `results/readme-cores-cloud4.txt`.
 - Ein Kern wird nicht langsamer: `sicr()` voll, n = 300, je 36 Läufe abwechselnd, CPU-Median 2,59 s gegen 2,68 s auf
   `main` `0bb196c`.
-- Konvergenz: Mit Seed 12345 und n = 10.000 weicht die Bruttosumme zwischen 1 und 4 Kernen um 0,23 % ab (2,8
-  Standardfehler). Das ist Zufall dieses Seeds: Der Lauf mit einem Kern liegt 2,8 Standardfehler unter dem Mittel vieler
-  Seeds, der mit vier 0,8 darüber. Über 80, 80 und 100 Seeds zu je n = 1.000 beträgt der Abstand -0,030 %, 0,006 % und
-  -0,002 %, und die Varianz passt zu der aus einzelnen Realisationen (`results/convergence-cloud4.txt`: zweite und dritte Runde).
+- Gleiche Ergebnisse: Mit demselben Seed und n = 10.000 sind die Ergebnisse mit 1 und 4 Kernen bitgleich. Mit
+  zwei unabhängigen Seed-Sätzen (80 Seeds zu je n = 1.000) stimmen Mittelwerte und Varianzen innerhalb der
+  Stichprobenfehler überein (`convergence.R`).
 - Spitzenspeicher in MB über alle Prozesse (`memory.R`, n = 300), vorher = #44 `00d3f97` mit `main` `38df717`:
 
 | | 1 Kern | 2 Kerne vorher → jetzt | 4 Kerne vorher → jetzt |
