@@ -17,8 +17,8 @@ remotes::install_github("56eli/aktuar5", dependencies = TRUE)
 ```
 
 Das Paket heißt wie das Original `sicr` und ersetzt es beim Installieren. Welches installiert ist, zeigt
-`packageVersion("sicr")`: `1.1.1` ist das Original oder ein älterer aktuar3-Stand, `1.1.1.3001` und höher ist aktuar3
-oder aktuar5.
+`packageVersion("sicr")`: `1.1.1` ist das Original oder ein älterer aktuar3-Stand, `1.1.1.3001` bis
+`1.1.1.3999` ist aktuar3, `1.1.1.5001` und höher ist aktuar5 (bis 1.1.1.3008 trug aktuar5 wie aktuar3 eine 3xxx-Nummer).
 
 ## Unterschiede zu sicr 1.1.1
 
