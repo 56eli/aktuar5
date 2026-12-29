@@ -130,7 +130,7 @@ Enthalten sind nur Eingaben, die beide Stände annehmen. Gewollte Unterschiede s
 ## Messergebnis
 
 Gemessen am 2026-12-29 (UTC) auf br1 (aarch64), R 4.3.3, Standardwerte `n = 10`, `seeds = 1,2`.
-Referenz ist aktuar3 `v1.1.1.3008` (`0733c37`), Kandidat aktuar5 `1.1.1.3009`; beide Läufe liefen
+Referenz ist aktuar3 `v1.1.1.3008` (`0733c37`), Kandidat aktuar5 `1.1.1.5009`; beide Läufe liefen
 gleichzeitig auf zwei Kernen.
 
 - `run.R` Referenz: 40 Portfolios, 80 Einträge, davon 4 absichtlich ungültige Einträge
